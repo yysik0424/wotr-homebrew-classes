@@ -322,6 +322,36 @@
                               ]
     },
     {
+        "id":  "ManaShifter",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "linkedSources":  [
+                              "DreamThief/CloneKit.cs"
+                          ],
+        "refs":  [
+
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "ManaShifter.Blueprints::BuildAll"
+                              ]
+    },
+    {
         "id":  "ProphecyBreaker",
         "branch":  "mainline",
         "usesCommon":  true,

@@ -37,7 +37,7 @@ $Script:CommonTestSources = @('ReflectionLookupTypes.cs', 'GameGuids.cs', 'Check
 # Info.json ManagerVersion: all 12 branches' tools\build.ps1 (spellfist :46, pack-warden :35).
 $Script:ManagerVersion = '0.27.11'
 # Bundle roster including Sorrow Inquisitor (2026-11-23).
-$Script:ExpectedModCount = 21
+$Script:ExpectedModCount = 22
 
 # Release = without Checks folders / ledger devOnly files, no define, no devRefs.
 $Script:KnownConfigs = @('Dev', 'Release')

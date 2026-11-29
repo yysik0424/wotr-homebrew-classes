@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md)
 
-Twenty-one archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod Manager mod. Command a pack of animals as a hunter, wear your golem as an alchemist, or fight alongside an ancestral weapon as a barbarian.
+A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod Manager mod. Command a pack of animals as a hunter, wear your golem as an alchemist, or fight alongside an ancestral weapon as a barbarian.
 
 > [Download 0.17.39-beta for Unity Mod Manager](https://github.com/yysik0424/wotr-homebrew-classes/releases/download/v0.17.39-beta/HomebrewClasses-0.17.39-beta.zip) · [Release notes and test coverage](release-notes-0.17.39-beta.md)
 
@@ -33,6 +33,7 @@ Twenty-one archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod 
 | 19 | [Falconer](#falconer) | Ranger | Send a hawk to open a shot for your bow while an animal companion drives prey into its path. From level 8, the hawk can dive automatically after your weapon attack. | — |
 | 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Study the power of a prophecy whose message you never learned. Cast divine spells with Intelligence and reserve two divine casts per unlocked tier for arcane research. Inscribe four spells and prepare two per tier. | — |
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
+| 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -77,7 +78,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.17.39-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.18.0-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -3756,5 +3757,43 @@ The nightmare rolls its own 1d4-round breath recharge without spending any entry
 ### Compatibility and notes
 
 A planted standard holds that point for five rounds. From level 14 its accuracy bonus and fear immunity also depend on allies staying inside the radius. A dismounted charge still calls devils when riding is impractical. The nightmare is a controllable companion, apparitions resolve charge and standard strikes, and an ally's firebrand ray spends that ally's brand without drawing from the rider's Hellfire Ray pool.
+
+</details>
+
+## Mana Shifter
+
+<details>
+<summary><b>Mana Shifter</b></summary>
+
+### Character creation
+
+In development build 0.18.0-beta, choose **Shifter**, then **Mana Shifter**. The base class requires *The Last Sarkorians* DLC.
+
+### Aspects and forms
+
+Choose one beast at levels 1, 5, 10, 15 and 20. The ten choices are hydra, Areshkagal's sphinx, purple worm, Wintersun beast bear, venomous giant spider, dweomercat, bulette, hodag, owlbear and unicorn. Each grants a minor aspect with a +2/+4/+6 scaling bonus at levels 1/8/15 and a major form available from level 4. Combine two minor forms at level 9, three at 14 and all five learned forms at 20.
+
+Minor forms use the base shifter activation effect. Major forms use the creature's model and natural weapons.
+
+| Beast | Minor form | Major form |
+|---|---|---|
+| Hydra | Initiative and one extra attack of opportunity per round | Five bites, each carrying the active element |
+| Sphinx | Intelligence, +2 Perception and Knowledge (Arcana) | See invisibility and try to dispel one beneficial spell once per rest |
+| Purple worm | Natural attack damage and 10-foot tremorsense | Grappling bite and venomous tail sting |
+| Wintersun beast bear | Constitution, +1d6 slashing on the second natural hit against each foe per round | Grapple with the forelimbs and bite |
+| Venomous giant spider | Dodge AC and venom on the first natural hit per round | Venomous bite and web |
+| Dweomercat | Wisdom and +2 on saves against hostile spells | Leap to the caster of a hostile spell that targets or catches you |
+| Bulette | Fortitude and +2 enhancement to natural armor | Leap into a group and trip enemies on landing |
+| Hodag | Dexterity and 1d6 piercing retaliation on the first incoming natural or unarmed melee hit per round | Hurl a foe after a successful charge |
+| Owlbear | Strength and +2 to demoralize | Claws, beak and an intimidating roar |
+| Unicorn | Charisma and +2 on saves against poison | Horn and hooves, with three healing touches per rest |
+
+### Elements and techniques
+
+Learn fire, cold, electricity and acid at level 1. Activate one element to deal +1d4 damage on each natural weapon hit, plus 1d4 per five shifter levels, up to 3d4 or 5d4 with Intensify.
+
+Choose one eligible technique at levels 1, 6, 11 and 16. The options are Empower, Reach, Burning, Rime, Flare, Bolster, Piercing, Extend, Heighten, Intensify, Quicken, Persistent and Maximize. Mana replenishes on rest. Your maximum is 3 + half your shifter level + your Wisdom modifier, with a minimum of 1. Maximize spends one point on your next hit.
+
+At level 17, your mana crystal form can combine a learned Empower with an active element. At level 20, once per rest, perfect crystallization maximizes base natural weapon dice and your own elemental mutation dice for one round in crystal form. The archetype exchanges Track, Woodland Grace and the level 17 and 19 claw upgrades. Defensive Instinct, Shifter's Fury and level 13 claw damage remain available.
 
 </details>
