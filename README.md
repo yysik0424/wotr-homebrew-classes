@@ -34,7 +34,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Study the power of a prophecy whose message you never learned. Cast divine spells with Intelligence and reserve two divine casts per unlocked tier for arcane research. Inscribe four spells and prepare two per tier. | — |
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
-| 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.0-beta. Prepare wizard spells and spend a prepared slot to cast a spell witnessed in combat. | — |
+| 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.3-beta. Prepare wizard spells through 9th level, with up to two base slots per spell level. Combat Transcription spends a slot of the same level. | — |
 | 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
@@ -92,7 +92,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.19.2-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.3-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -3892,7 +3892,7 @@ Ability score bonuses from minor forms, including owlbear Strength and dweomerca
 
 ### At a glance
 
-A bard archetype available from development build 0.19.0-beta. Prepare wizard spells at rest and keep one spare line in your grimoire for a spell you witness in combat. When your turn comes, you can still cast the Haste you prepared for the front line or spend that slot on the Fireball you just saw.
+A bard archetype available from development build 0.19.3-beta. Prepare wizard spells at rest and keep one spare line in your grimoire for a spell you witness in combat. When your turn comes, you can still cast the Haste you prepared for the front line or spend that slot on the Fireball you just saw.
 
 | At character creation | What matters |
 |---|---|
@@ -3902,20 +3902,20 @@ A bard archetype available from development build 0.19.0-beta. Prepare wizard sp
 
 ### Growing and preparing your grimoire
 
-At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A character with Intelligence 20 starts with eight. Each later bard level adds two spells of levels you can cast. The table gives your base daily slots before bonus slots from Intelligence.
+At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A character with Intelligence 20 starts with eight. Each later bard level adds two spells of levels you can cast. Each spell level from 1st to 9th opens with one base slot and grows to a maximum of two. Intelligence grants bonus slots on top of that limit. Cantrips are at will. Existing characters use the new allotment after resting and retain the spells in their grimoire.
 
 | Bard level | Highest spell level | Base slots, starting at 1st level | Transcription DC at highest tier |
 |---|---:|---|---:|
 | 1 | 1 | 1 | 16 |
 | 3 | 2 | 2 / 1 | 17 |
-| 5 | 3 | 3 / 2 / 1 | 18 |
-| 7 | 4 | 4 / 3 / 2 / 1 | 19 |
-| 9 | 5 | 4 / 4 / 3 / 2 / 1 | 20 |
-| 11 | 6 | 4 / 4 / 4 / 3 / 2 / 1 | 21 |
-| 13 | 7 | 4 / 4 / 4 / 4 / 3 / 2 / 1 | 22 |
-| 15 | 8 | 4 / 4 / 4 / 4 / 4 / 3 / 2 / 1 | 23 |
-| 17 | 9 | 4 / 4 / 4 / 4 / 4 / 4 / 3 / 2 / 1 | 24 |
-| 20 | 9 | 4 at each level from 1st to 9th | 24 |
+| 5 | 3 | 2 / 2 / 1 | 18 |
+| 7 | 4 | 2 / 2 / 2 / 1 | 19 |
+| 9 | 5 | 2 / 2 / 2 / 2 / 1 | 20 |
+| 11 | 6 | 2 / 2 / 2 / 2 / 2 / 1 | 21 |
+| 13 | 7 | 2 / 2 / 2 / 2 / 2 / 2 / 1 | 22 |
+| 15 | 8 | 2 / 2 / 2 / 2 / 2 / 2 / 2 / 1 | 23 |
+| 17 | 9 | 2 / 2 / 2 / 2 / 2 / 2 / 2 / 2 / 1 | 24 |
+| 20 | 9 | 2 at each level from 1st to 9th | 24 |
 
 **Learning a spell permanently.** Pick it at level-up or copy an eligible wizard scroll into your grimoire from the inventory. Assign learned spells to slots in your spellbook, then finish resting to prepare them. Your level 1 bonus feat **Scribe Scrolls** lets you craft scrolls in camp.
 
@@ -3950,7 +3950,7 @@ These are examples from the wizard list. Prepare the spells you want available b
 | Saw a cast but recorded nothing | The enemy must cast successfully while you are conscious and can see it. Cantrips and spell-like abilities are ineligible. Use the spell’s wizard-list level when checking whether you can record it. |
 | The margin is filled but no cast appears | Expand an **unused, prepared spell of the same tier** on the action bar. A 3rd-level transcription needs an unspent 3rd-level slot. |
 | Saving an entry for the next fight | Casting a prepared spell normally leaves the margin intact. Casting the transcription or completing a rest empties it. Spells copied permanently from scrolls stay in the book. |
-| Daily capacity | Witness checks have no daily pool. The margin holds one spell and casting it consumes one real slot. At level 20 with Intelligence 28 you have 7/6/6/6/6/5/5/5/5 slots across tiers 1–9, for 51 casts. |
+| Daily capacity | Witness checks have no daily pool. The margin holds one spell and casting it consumes one real slot. At level 20 with Intelligence 28 you have 5/4/4/4/4/3/3/3/3 slots across tiers 1–9, for 33 casts. |
 
 ### Equipment, feats and multiclassing
 
@@ -4003,6 +4003,8 @@ Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allow
 | Basic | 1 | Native positive or negative energy, one to six unlocked fixed spells, up to one selected support spell, and the deity blessing. Hallowed Strikes joins at cleric level 2. |
 | With a lower domain spell | 1 | Add one level 1–6 spell from either domain to the basic channel. The spell keeps its native personal, single-target, area or summon targeting. |
 | With a greater spell | 2 | Add one learned greater spell or one spell from either domain at levels 7–9. Greater support spells reach nearby allies. |
+
+**At cleric level 11.** If you learned Prayer and Freedom of Movement, selecting Freedom of Movement delivers it and all six fixed spells to allies within 30 feet. To give them Prayer as well, switch the support selection to Prayer and channel a second time. Freedom of Movement keeps its original duration. You can add the Fire domain’s Fireball to either channel for a total cost of one use for that channel.
 
 Lower domain and greater spells share one extra slot. A support choice lasts until changed. A successful channel clears the extra slot. A spell present in both the basic bundle and the extra slot resolves once. Effects already on recipients keep their individual durations.
 

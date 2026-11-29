@@ -11,8 +11,8 @@ namespace Spellscribe
             var table = new Dictionary<string, (string ko, string en)> {
                 { "Archetype.name", ("스펠스크라이브", "Spellscribe") },
                 { "Archetype.desc", (
-                    "스펠스크라이브는 적의 시전을 관찰하고 그 주문을 마도서에 기록하는 바드입니다. 지능을 바탕으로 위저드 주문을 9단계까지 준비하며, 1레벨에 주문서 작성과 전투 필사를 얻습니다. 경갑과 방패는 바드와 같은 조건으로 사용할 수 있습니다. 악기 연주, 음악과 공연을 사용할 수 없으며 메타매직 특기를 새로 배울 수 없습니다. 기존 메타매직 특기도 이 주문책에 적용할 수 없습니다. 메타매직 막대는 사용할 수 있습니다.",
-                    "A spellscribe studies enemy spellcasting and records the spells in a grimoire. This bard prepares wizard spells up to 9th level using Intelligence and gains Scribe Scrolls and Combat Transcription at 1st level. Their spells follow the bard’s armor and shield rules. A spellscribe cannot play instruments, use music or performances, or acquire new metamagic feats. Existing metamagic feats cannot modify spells in this book. Metamagic rods can be used.") },
+                    "스펠스크라이브는 적의 시전을 관찰하고 그 주문을 마도서에 기록하는 바드입니다. 지능을 바탕으로 위저드 주문을 9단계까지 준비하며, 1레벨에 주문서 작성과 전투 필사를 얻습니다. 각 주문 단계의 기본 준비 슬롯은 최대 2칸이며 지능 보너스 슬롯은 따로 받습니다. 경갑과 방패는 바드와 같은 조건으로 사용할 수 있습니다. 악기 연주, 음악과 공연을 사용할 수 없으며 메타매직 특기를 새로 배울 수 없습니다. 기존 메타매직 특기도 이 주문책에 적용할 수 없습니다. 메타매직 막대는 사용할 수 있습니다.",
+                    "A spellscribe studies enemy spellcasting and records the spells in a grimoire. This bard prepares wizard spells up to 9th level using Intelligence and gains Scribe Scrolls and Combat Transcription at 1st level. Each spell level from 1st to 9th grants at most two base slots, plus bonus slots from Intelligence. Their spells follow the bard’s armor and shield rules. A spellscribe cannot play instruments, use music or performances, or acquire new metamagic feats. Existing metamagic feats cannot modify spells in this book. Metamagic rods can be used.") },
                 { "Book.name", ("스펠스크라이브의 마도서", "Spellscribe’s Grimoire") },
                 { "Restrictions.Music", ("스펠스크라이브는 음악과 공연을 사용할 수 없습니다.", "Spellscribes cannot use music or performances.") },
                 { "Restrictions.Metamagic", ("스펠스크라이브 주문에는 메타매직 막대만 사용할 수 있습니다.", "Spellscribe spells can use metamagic rods only.") },

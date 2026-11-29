@@ -6,6 +6,7 @@ namespace Spellscribe
 {
     internal static class Rules
     {
+        internal const int MaxBaseSlotsPerTier = 2;
         // Native blueprints from the installed Bard and Wizard progressions.
         internal const string Bard = "772c83a25e2268e448e841dcd548235f";
         internal const string WizardBook = "5a38c9ac8607890409fcb8f6342da6f4";

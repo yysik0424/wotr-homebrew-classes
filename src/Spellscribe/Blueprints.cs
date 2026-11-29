@@ -58,10 +58,16 @@ namespace Spellscribe
                 wizard.SpellsPerDay == null || wizard.SpellList == null || wizard.SpellsPerDay.GetCount(17, 9) < 1 ||
                 wizard.SpellsPerDay.GetCount(16, 9) > 0)
                 throw new InvalidOperationException("Spellscribe requires a prepared, nine-level wizard spellbook");
+            var slots = Make<BlueprintSpellsTable>("DailySlots", table => {
+                table.Levels = wizard.SpellsPerDay.Levels.Select(row => new SpellsLevelEntry {
+                    Count = row.Count.Select((count, tier) => tier >= 1 && tier <= 9
+                        ? Math.Min(count, Rules.MaxBaseSlotsPerTier) : count).ToArray()
+                }).ToArray();
+            });
             return Make<BlueprintSpellbook>("Book", b => {
                 b.Name = Strings.L("Book.name");
                 SetField(b, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(Rules.Bard));
-                SetField(b, "m_SpellsPerDay", Ref<BlueprintSpellsTableReference>(wizard.SpellsPerDay.AssetGuid.ToString()));
+                SetField(b, "m_SpellsPerDay", Ref<BlueprintSpellsTableReference>(slots.AssetGuid.ToString()));
                 SetField(b, "m_SpellList", Ref<BlueprintSpellListReference>(wizard.SpellList.AssetGuid.ToString()));
                 b.CastingAttribute = wizard.CastingAttribute;
                 b.CantripsType = wizard.CantripsType;
