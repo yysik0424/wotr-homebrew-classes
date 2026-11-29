@@ -29,9 +29,11 @@ namespace DivineVessel
             internal BlueprintFeature Lesson;
             internal readonly HashSet<BlueprintGuid> Domains = new HashSet<BlueprintGuid>();
 
+            internal bool IsGeneral(UnitEntityData owner) => Fixed || (Lesson != null && owner.HasFact(Lesson));
+
             internal bool Available(UnitEntityData owner, int maximum, HashSet<BlueprintGuid> domains)
             {
-                return Tier <= maximum && (Fixed || (Lesson != null && owner.HasFact(Lesson)) || Domains.Overlaps(domains));
+                return Tier <= maximum && (IsGeneral(owner) || Domains.Overlaps(domains));
             }
         }
 
@@ -189,41 +191,47 @@ namespace DivineVessel
         internal static BlueprintAbility Canonical(BlueprintAbility spell) =>
             spell.GetComponent<AbilityEffectStickyTouch>()?.TouchDeliveryAbility ?? spell;
 
-        static Entry UpperEntry(UnitEntityData caster, DoctrineMemory.Preparation memory, int tier, HashSet<BlueprintGuid> domains)
+        static Entry PreparedEntry(UnitEntityData caster, DoctrineMemory.Preparation memory, int maximum, HashSet<BlueprintGuid> domains)
         {
             if (string.IsNullOrEmpty(memory?.UpperRoot)) return null;
-            return entries.Find(e => e.Tier > 6 && e.Root.AssetGuid.ToString() == memory.UpperRoot &&
-                e.Leaves.Any(l => l.AssetGuid.ToString() == memory.UpperLeaf) && e.Available(caster, tier, domains));
+            return entries.Where(e => e.Root.AssetGuid.ToString() == memory.UpperRoot && e.Tier <= maximum &&
+                e.Leaves.Any(l => l.AssetGuid.ToString() == memory.UpperLeaf) && (memory.LowerDomain
+                    ? e.Tier <= 6 && e.Domains.Overlaps(domains)
+                    : e.Tier > 6 && e.Available(caster, maximum, domains)))
+                .OrderBy(e => e.Tier).FirstOrDefault();
         }
 
-        internal static BlueprintAbility Upper(UnitEntityData caster)
+        internal static BlueprintAbility Prepared(UnitEntityData caster)
         {
             var memory = Memory(caster);
             if (string.IsNullOrEmpty(memory?.UpperRoot)) return null;
-            var e = UpperEntry(caster, memory, Tier(caster), DomainsOf(caster));
+            var e = PreparedEntry(caster, memory, Tier(caster), DomainsOf(caster));
             return e?.Leaves.First(l => l.AssetGuid.ToString() == memory.UpperLeaf);
         }
-        internal static bool HasUpper(UnitEntityData caster) => Upper(caster) != null;
-        internal static void ConsumeUpper(UnitEntityData caster)
+        internal static bool HasUpper(UnitEntityData caster) => Memory(caster)?.LowerDomain == false && Prepared(caster) != null;
+        internal static void ClearPreparation(UnitEntityData caster)
         {
             var memory = Memory(caster);
-            if (memory != null) memory.UpperRoot = memory.UpperLeaf = null;
+            if (memory == null) return;
+            memory.UpperRoot = memory.UpperLeaf = null;
+            memory.LowerDomain = false;
         }
 
-        internal static IEnumerable<(BlueprintAbility spell, int tier)> Payload(UnitEntityData caster)
+        internal static IEnumerable<(BlueprintAbility spell, int tier, bool nativeDomain)> Payload(UnitEntityData caster)
         {
-            var domains = DomainsOf(caster);
             int maximum = Tier(caster);
             var memory = Memory(caster);
-            var payload = new List<(BlueprintAbility spell, int tier)>();
+            var payload = new List<(BlueprintAbility spell, int tier, bool nativeDomain)>();
             foreach (var e in entries)
-                if (e.Tier <= 6 && e.Available(caster, maximum, domains)) payload.Add((Resolve(e, memory), e.Tier));
-            var greater = UpperEntry(caster, memory, maximum, domains);
-            if (greater != null)
-                payload.Add((greater.Leaves.First(l => l.AssetGuid.ToString() == memory.UpperLeaf), greater.Tier));
-            // Sticky touch spells may also occur as their direct delivery blueprint.
+                if (e.Tier <= 6 && e.Tier <= maximum && e.IsGeneral(caster)) payload.Add((Resolve(e, memory), e.Tier, false));
+            if (!string.IsNullOrEmpty(memory?.UpperRoot))
+            {
+                var extra = PreparedEntry(caster, memory, maximum, DomainsOf(caster));
+                if (extra != null) payload.Add((extra.Leaves.First(l => l.AssetGuid.ToString() == memory.UpperLeaf), extra.Tier, memory.LowerDomain));
+            }
+            // Preserve the party-wide cast if the chosen domain spell duplicates a common blessing.
             return payload.GroupBy(item => Canonical(item.spell).AssetGuid)
-                .Select(group => group.OrderByDescending(item => item.tier).First()).ToArray();
+                .Select(group => group.OrderBy(item => item.nativeDomain).ThenByDescending(item => item.tier).First()).ToArray();
         }
 
         internal static void AddStrings(Dictionary<string, (string ko, string en)> table)
@@ -232,18 +240,18 @@ namespace DivineVessel
             {
                 string key = "DoctrineTier" + tier;
                 table.Add(key + ".name", ("전달 주문 " + tier + "단계", "Channel Spells, Tier " + tier));
-                string ko = tier <= 6 ? "배울 보조 주문 하나를 고릅니다. 해금된 고정 마법과 두 도메인의 주문에 더해 매번 자동으로 전달됩니다."
+                string ko = tier <= 6 ? "배울 보조 주문 하나를 고릅니다. 해금된 고정 마법과 함께 매번 자동으로 전달됩니다."
                     : "상급 후보로 배울 주문 하나를 고릅니다. 전달 전에 상급 주문 하나를 준비하면 전달 횟수를 추가로 한 번 소모합니다.";
-                string en = tier <= 6 ? "Learn one supporting spell. Every channel carries it alongside your unlocked common and domain spells."
+                string en = tier <= 6 ? "Learn one supporting spell. Every channel carries it alongside your unlocked common spells."
                     : "Learn one greater spell. Preparing a greater spell for your next channel costs one additional use when you channel.";
                 table.Add(key + ".desc", (ko, en));
             }
             table.Add("DoctrineLower.name", ("전달 주문의 형태 선택", "Choose Channel Spell Forms"));
             table.Add("DoctrineLower.desc", ("변형이 있는 하위 주문의 원소나 형태를 고릅니다. 다음에 바꿀 때까지 적용됩니다.", "Choose the element or form of a lesser channel spell. The choice persists until changed."));
-            table.Add("DoctrineUpper.name", ("다음 전달의 상급 주문", "Prepare Greater Channel Spell"));
-            table.Add("DoctrineUpper.desc", ("다음 전달에 추가할 상급 주문 하나를 선택합니다. 선택하면 전달 총 2회를 사용하며 한 번 발동하면 선택이 해제됩니다.", "Choose one greater spell for your next channel. That channel costs two uses and clears your greater selection."));
-            table.Add("DoctrineClear.name", ("상급 주문 준비 취소", "Clear Greater Spell"));
-            table.Add("DoctrineClear.desc", ("준비한 상급 주문을 해제합니다. 다음 일반 전달은 1회만 소모합니다.", "Clear the prepared greater spell. Your next ordinary channel costs one use."));
+            table.Add("DoctrineUpper.name", ("다음 전달의 추가 주문", "Prepare Channel Spell"));
+            table.Add("DoctrineUpper.desc", ("다음 전달 한 번에 실을 주문 하나를 고릅니다. 두 도메인의 1~6단계 주문은 총 1회, 7~9단계 주문은 총 2회를 사용합니다.", "Choose one spell for your next channel. A level 1–6 domain spell costs one channel use in total. A level 7–9 spell costs two."));
+            table.Add("DoctrineClear.name", ("추가 주문 준비 취소", "Clear Prepared Spell"));
+            table.Add("DoctrineClear.desc", ("준비한 추가 주문을 해제합니다. 다음 일반 전달은 1회만 소모합니다.", "Clear the prepared spell. Your next ordinary channel costs one use."));
             table.Add("Doctrine.Selected", ("이미 선택한 형태입니다.", "This form is already selected."));
             table.Add("Doctrine.Aura", ("신격이 허용하는 성향 오라", "Alignment aura permitted by your deity"));
         }
@@ -253,6 +261,8 @@ namespace DivineVessel
     {
         public sealed class Preparation
         {
+            // Keep the original save keys. Old preparations are always greater spells.
+            [JsonProperty] public bool LowerDomain;
             [JsonProperty] public string UpperRoot;
             [JsonProperty] public string UpperLeaf;
             [JsonProperty] public Dictionary<string,string> Variants = new Dictionary<string,string>();

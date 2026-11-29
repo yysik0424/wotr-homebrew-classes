@@ -61,7 +61,7 @@ namespace DivineVessel
                 a.Range = personal ? AbilityRange.Personal : AbilityRange.Long;
                 a.CanTargetSelf = true;
                 a.CanTargetEnemies = a.CanTargetPoint = !personal;
-                a.CanTargetFriends = false;
+                a.CanTargetFriends = !personal;
                 a.SpellResistance = false;
             });
             AddComponents(ability, new ChangeChannelFocus { PrepareSwift = personal });

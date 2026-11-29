@@ -35,7 +35,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
 | 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.0-beta. Prepare wizard spells and spend a prepared slot to cast a spell witnessed in combat. | — |
-| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.0-beta. Channel the spells of two domains, bless nearby allies and ready one greater spell at a time. | — |
+| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.1-beta. Bless nearby allies and add one lower domain spell or one greater spell per channel. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -92,7 +92,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.19.0-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.1-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -3923,7 +3923,7 @@ At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A 
 
 ### At a glance
 
-A Charisma-based cleric available from development build 0.19.0-beta. A vessel with the Fire and Healing domains can heal nearby allies and send a Fireball into enemy ranks with the same channel. Your deity determines the blessing allies receive. Your two domains determine which spells accompany a channel.
+In 0.19.1-beta, this Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
 
 | At character creation | What matters |
 |---|---|
@@ -3935,7 +3935,7 @@ A Charisma-based cleric available from development build 0.19.0-beta. A vessel w
 
 ### Channel spells by level
 
-Tiers 1–6 each add the **fixed spell, one supporting spell you learn and the spells from both domains** to every normal channel. At tiers 7–9, the greater spells you learn and the greater spells of both domains share one list. You can add **one** of them to a channel. A spell that appears on multiple lists is delivered once.
+Each of tiers 1–6 adds its **fixed spell and one learned supporting spell** to every channel. Add one unlocked lower spell from either chosen domain for one use in total, or one learned or domain spell of tiers 7–9 for two uses in total. These options share a single slot. A spell already in the common bundle resolves once.
 
 | Cleric level | Spell tier | Fixed spell | Choose one at level-up |
 |---:|---:|---|---|
@@ -3954,12 +3954,12 @@ Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allow
 ### How to channel
 
 1. **Set the lower spell variants.** Open **Choose Channel Spell Forms** to select an element or form for each eligible spell. Resist Energy and Protection from Energy default to fire. Protection from Alignment defaults to evil. Change Resist Energy to acid, for example, and it keeps that choice until you change it again.
-2. **Aim your attacks and summons.** Use **Designate Channel Target** as a free action to mark a foe or a location. Target yourself to clear it. With no mark, the closest visible enemy in combat takes priority. With no target for a summon, it appears at your position. A lower attack with no legal target is skipped while the supporting spells still go out.
-3. **Choose how many uses to spend.** Press a normal channel button to spend **one use** and deliver all lower spells. Select a spell under **Prepare Greater Channel Spell**, then channel to spend **two uses total** in the same action. The greater selection clears after delivery. Use **Clear Greater Spell** to drop it beforehand. If the prepared greater attack has no legal target, designate one or clear the spell to channel.
+2. Use **Designate Channel Target** to mark an ally, enemy or point. A touch heal needs an ally within reach. A Fireball or summon uses its native area. Target yourself to clear the mark. Friendly spells then default to yourself and hostile spells prefer the nearest visible opponent in combat.
+3. Channel immediately or select one spell under **Prepare Channel Spell**. A normal or lower-domain channel costs **one use**. A greater channel costs **two uses**. The choice clears on successful delivery. If the target is invalid, change it or use **Clear Prepared Spell**.
 
 | Spell type | Where it goes |
 |---|---|
-| Buffs and healing | To allies within 30 feet, including the caster, animal companions and allied summons. Touch buffs such as Death Ward also reach these recipients. |
+| Common, learned and greater support spells | Allies within 30 feet, including the caster, companions and allied summons. Lower domain spells retain their native personal, single-target or area targeting. |
 | Attacks, debuffs and ground effects | Resolve once, using the spell’s normal range, line of sight and area. Prayer aids your allies and also debuffs enemies in its original area. |
 | Summons | Produce the spell’s normal number of creatures once at the chosen location. |
 
@@ -3967,7 +3967,7 @@ Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allow
 
 Base uses per rest equal **3 + half cleric level (rounded down) + Charisma modifier**, minimum one. The native **Extra Channel** feat adds two uses to the same pool. Delivered spells use cleric level as caster level and a base save DC of **10 + spell tier + Charisma modifier**.
 
-**Level 17, Charisma 18, Fire and Healing domains.** Start with 15 uses. Designate an enemy group and channel normally. Among the lower spells, Fireball fires once at the marked location and Heal reaches nearby allies. You have 14 uses left. Prepare **Mass Heal** and channel again. The same lower spells go out together with Mass Heal, leaving 12 uses. A third channel without a greater spell spends one and leaves 11.
+**Level 17, Charisma 18, Fire and Healing domains.** Start with 15 uses. An ordinary channel leaves 14. Preparing Fireball for the next channel leaves 13 after casting. Following it with Mass Heal leaves 11. The Mass Heal channel includes the common blessings and uses the single extra spell slot.
 
 **At level 20**, once per combat, activate **Ready Swift Channel** to use your next standard-action healing channel as a swift action. You can spend your standard action elsewhere that turn. The channel still costs one use, or two with a greater spell.
 

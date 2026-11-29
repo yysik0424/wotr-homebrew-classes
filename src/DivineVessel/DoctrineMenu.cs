@@ -38,20 +38,20 @@ namespace DivineVessel
                 string key = greater ? "DoctrineUpper" : "DoctrineLower";
                 var root = Ability(key, null);
                 var choices = new List<BlueprintAbility>();
-                var candidates = entries.Where(e => greater ? e.Tier > 6 : e.Tier <= 6 && e.Leaves.Length > 1).ToArray();
+                var candidates = entries.Where(e => greater ? e.Tier > 6 || e.Domains.Count > 0 : e.Tier <= 6 && e.Leaves.Length > 1).ToArray();
                 if (greater)
                 {
                     var clear = Ability("DoctrineClear", null);
                     AddComponents(clear, new DoctrineChoice { Greater = true, Clear = true });
                     choices.Add(clear);
                 }
-                foreach (var group in candidates.GroupBy(e => e.Root))
+                foreach (var group in candidates.GroupBy(e => (e.Root, Domain: greater && e.Tier <= 6)))
                 {
                     var sources = group.ToArray();
                     foreach (var leaf in sources[0].Leaves)
                     {
-                        var choice = Ability(key + group.Key.AssetGuid + leaf.AssetGuid, leaf);
-                        AddComponents(choice, new DoctrineChoice { Greater = greater, Sources = sources, Leaf = leaf });
+                        var choice = Ability((group.Key.Domain ? "DoctrineDomain" : key) + group.Key.Root.AssetGuid + leaf.AssetGuid, leaf);
+                        AddComponents(choice, new DoctrineChoice { Greater = greater && !group.Key.Domain, Domain = group.Key.Domain, Sources = sources, Leaf = leaf });
                         choices.Add(choice);
                     }
                 }
@@ -59,7 +59,7 @@ namespace DivineVessel
                     SetField(choice, "m_Parent", Ref<BlueprintAbilityReference>(root.AssetGuid.ToString()));
                 var variants = new AbilityVariants();
                 SetField(variants, "m_Variants", choices.Select(c => Ref<BlueprintAbilityReference>(c.AssetGuid.ToString())).ToArray());
-                AddComponents(root, variants, new DoctrineMenuVisibility { Candidates = candidates });
+                AddComponents(root, variants, new DoctrineMenuVisibility { Candidates = candidates, Preparation = greater });
                 Blueprints.Grant(Blueprints.Training, root);
             }
         }
@@ -83,13 +83,14 @@ namespace DivineVessel
     public sealed class DoctrineMenuVisibility : BlueprintComponent, IAbilityVisibilityProvider
     {
         internal Doctrine.Entry[] Candidates;
+        internal bool Preparation;
         public bool IsAbilityVisible(AbilityData ability)
         {
             var owner = ability.Caster?.Unit;
             if (owner == null) return false;
             int tier = Doctrine.Tier(owner);
             var domains = Doctrine.DomainsOf(owner);
-            return Candidates.Any(e => e.Available(owner, tier, domains));
+            return Candidates.Any(e => e.Tier <= tier && (Preparation ? e.Tier > 6 ? e.Available(owner, tier, domains) : e.Domains.Overlaps(domains) : e.IsGeneral(owner)));
         }
     }
 
@@ -97,22 +98,22 @@ namespace DivineVessel
     {
         internal Doctrine.Entry[] Sources;
         internal BlueprintAbility Leaf;
-        internal bool Greater, Clear;
+        internal bool Greater, Domain, Clear;
 
         bool Available(UnitEntityData owner)
         {
             if (owner == null) return false;
-            if (Clear) return Doctrine.Tier(owner) >= 7;
+            if (Clear) return !string.IsNullOrEmpty(Doctrine.Memory(owner)?.UpperRoot);
             int tier = Doctrine.Tier(owner);
             var domains = Doctrine.DomainsOf(owner);
-            return Sources.Any(e => e.Available(owner, tier, domains));
+            return Sources.Any(e => e.Tier <= tier && (Domain ? e.Domains.Overlaps(domains) : Greater ? e.Available(owner, tier, domains) : e.IsGeneral(owner)));
         }
 
         bool Current(DoctrineMemory.Preparation memory)
         {
             if (Clear) return string.IsNullOrEmpty(memory.UpperRoot);
             var e = Sources[0];
-            return Greater ? memory.UpperRoot == e.Root.AssetGuid.ToString() && memory.UpperLeaf == Leaf.AssetGuid.ToString()
+            return Greater || Domain ? memory.LowerDomain == Domain && memory.UpperRoot == e.Root.AssetGuid.ToString() && memory.UpperLeaf == Leaf.AssetGuid.ToString()
                 : Doctrine.Resolve(e, memory) == Leaf;
         }
 
@@ -130,9 +131,10 @@ namespace DivineVessel
             var owner = context.MaybeCaster;
             var state = Doctrine.Memory(owner);
             if (state == null || !Available(owner)) return;
-            if (Clear) Doctrine.ConsumeUpper(owner);
-            else if (Greater)
+            if (Clear) Doctrine.ClearPreparation(owner);
+            else if (Greater || Domain)
             {
+                state.LowerDomain = Domain;
                 state.UpperRoot = Sources[0].Root.AssetGuid.ToString();
                 state.UpperLeaf = Leaf.AssetGuid.ToString();
             }

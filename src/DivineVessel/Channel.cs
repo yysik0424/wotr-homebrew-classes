@@ -24,7 +24,7 @@ namespace DivineVessel
         [JsonProperty] public bool SwiftReady, SwiftUsed;
         [JsonProperty] public string TargetId, AreaId;
         [JsonProperty] public Vector3? Ground;
-        [NonSerialized] internal AbilityData PaidUpper;
+        [NonSerialized] internal AbilityData PendingPayment;
 
         internal void ClearTarget() { TargetId = AreaId = null; Ground = null; }
     }
@@ -65,29 +65,35 @@ namespace DivineVessel
         internal static bool IsVesselChannel(AbilityData data)
             => IsChannel(data) && SpellbookGuards.Vessel(data.Caster?.Unit);
 
-        internal static TargetWrapper Focus(UnitEntityData caster)
+        internal static TargetWrapper Focus(UnitEntityData caster, bool allied = false)
         {
             var state = caster.Get<ChannelState>();
             if (state != null && state.AreaId != null && state.AreaId == Game.Instance.CurrentlyLoadedArea?.AssetGuid.ToString())
             {
                 if (state.TargetId != null)
                 {
-                    var marked = Game.Instance.State.Units.FirstOrDefault(u => u.UniqueId == state.TargetId && u.IsInGame && !u.State.IsDead && caster.IsEnemy(u));
+                    var marked = Game.Instance.State.Units.FirstOrDefault(u => u.UniqueId == state.TargetId && u.IsInGame && (!u.State.IsDead || caster.IsAlly(u)));
                     if (marked != null) return new TargetWrapper(marked);
                     state.ClearTarget();
                 }
                 if (state.Ground.HasValue) return new TargetWrapper(state.Ground.Value);
             }
+            if (allied) return caster;
             if (!caster.IsInCombat) return null;
             var target = Game.Instance.State.Units.Where(u => u.IsInGame && u.IsInCombat && !u.State.IsDead &&
                 caster.IsEnemy(u) && caster.Memory.ContainsVisible(u)).OrderBy(u => caster.SqrDistanceTo(u)).ThenBy(u => u.UniqueId).FirstOrDefault();
             return target == null ? null : new TargetWrapper(target);
         }
 
-        internal static bool CanSendUpper(UnitEntityData caster)
+        static TargetWrapper SelectedDomainTarget(UnitEntityData caster, Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility spell)
+            => Delivery.DomainTarget(caster, spell, Focus(caster, Delivery.UsesAllyFocus(spell)));
+
+        internal static bool CanSendPrepared(UnitEntityData caster)
         {
-            var upper = Doctrine.Upper(caster);
-            return upper == null || Delivery.CanDeliver(caster, upper, Focus(caster));
+            var spell = Doctrine.Prepared(caster);
+            if (spell == null) return true;
+            if (!Doctrine.Memory(caster).LowerDomain) return Delivery.CanDeliver(caster, spell, Focus(caster));
+            return !Doctrine.Payload(caster).Any(entry => entry.nativeDomain) || SelectedDomainTarget(caster, spell) != null;
         }
 
         public void CalculateMaxResourceAmount(BlueprintAbilityResource resource, ref int bonus)
@@ -101,7 +107,7 @@ namespace DivineVessel
         public void OnEventAboutToTrigger(RuleCastSpell evt)
         {
             if (!IsChannel(evt.Spell) || evt.IsDuplicateSpellApplied) return;
-            if (!CanSendUpper(Owner)) evt.ForceFail = true;
+            if (!CanSendPrepared(Owner)) evt.ForceFail = true;
         }
 
         public void OnEventDidTrigger(RuleCastSpell evt)
@@ -113,14 +119,22 @@ namespace DivineVessel
                 state.SwiftReady = false;
                 state.SwiftUsed = true;
             }
-            state.PaidUpper = Doctrine.HasUpper(Owner) ? evt.Spell : null;
+            state.PendingPayment = Doctrine.Prepared(Owner) != null ? evt.Spell : null;
             var spells = Doctrine.Payload(Owner).ToArray();
             var focus = Focus(Owner);
             var radius = new Feet(Rules.ChannelRadiusFeet).Meters;
             var allies = Game.Instance.State.Units.Where(u => u.IsInGame && !u.Destroyed && Owner.IsAlly(u) &&
                 Owner.DistanceTo(u) <= radius + u.Corpulence + Owner.Corpulence).Concat(new[]{ Owner }).Distinct().ToArray();
             foreach (var entry in spells)
-                if (Delivery.CanDeliver(Owner, entry.spell, focus)) Delivery.Cast(Owner, entry.spell, entry.tier, allies, focus);
+            {
+                if (entry.nativeDomain)
+                {
+                    var target = SelectedDomainTarget(Owner, entry.spell);
+                    if (target != null) Delivery.CastDomain(Owner, entry.spell, entry.tier, target);
+                }
+                else if (Delivery.CanDeliver(Owner, entry.spell, focus))
+                    Delivery.Cast(Owner, entry.spell, entry.tier, allies, focus);
+            }
             Faith.Apply(Owner, allies.Where(u => !u.State.IsDead).ToArray(), focus?.Unit, evt.Context);
         }
 
@@ -140,7 +154,7 @@ namespace DivineVessel
             var state = unit.Get<ChannelState>();
             if (state == null) return;
             state.SwiftReady = false;
-            state.PaidUpper = null;
+            state.PendingPayment = null;
             state.ClearTarget();
         }
     }
@@ -164,9 +178,9 @@ namespace DivineVessel
             if (!VesselChannel.IsVesselChannel(__instance)) return;
             var caster = __instance.Caster.Unit;
             var state = caster.Get<ChannelState>();
-            if (state?.PaidUpper != __instance) return;
-            state.PaidUpper = null;
-            Doctrine.ConsumeUpper(caster);
+            if (state?.PendingPayment != __instance) return;
+            state.PendingPayment = null;
+            Doctrine.ClearPreparation(caster);
         }
     }
 
@@ -175,7 +189,7 @@ namespace DivineVessel
     {
         static void Postfix(AbilityData __instance, ref bool __result)
         {
-            if (__result && VesselChannel.IsVesselChannel(__instance)) __result = VesselChannel.CanSendUpper(__instance.Caster.Unit);
+            if (__result && VesselChannel.IsVesselChannel(__instance)) __result = VesselChannel.CanSendPrepared(__instance.Caster.Unit);
         }
     }
 
@@ -184,7 +198,7 @@ namespace DivineVessel
     {
         static void Postfix(AbilityData __instance, ref string __result)
         {
-            if (VesselChannel.IsVesselChannel(__instance) && !VesselChannel.CanSendUpper(__instance.Caster.Unit))
+            if (VesselChannel.IsVesselChannel(__instance) && !VesselChannel.CanSendPrepared(__instance.Caster.Unit))
                 __result = Strings.L("MissingTarget").ToString();
         }
     }

@@ -120,6 +120,29 @@ namespace DivineVessel
             return Focus(caster, spell, DeliveryCatalog.Route(spell), focus) != null;
         }
 
+        internal static bool UsesAllyFocus(BlueprintAbility entry) => DeliveryCatalog.Route(Native(entry)) == DeliveryRoute.Allies;
+
+        internal static TargetWrapper DomainTarget(UnitEntityData caster, BlueprintAbility entry, TargetWrapper focus)
+        {
+            var spell = Native(entry);
+            var route = DeliveryCatalog.Route(spell);
+            if (route != DeliveryRoute.Allies || spell.Range == AbilityRange.Personal)
+                return Focus(caster, spell, route, focus);
+            var target = focus ?? new TargetWrapper(caster);
+            if (target.Unit != null && caster.IsEnemy(target.Unit)) return null;
+            var original = new AbilityData(spell, caster.Descriptor);
+            if (target.Unit != null && !spell.CanTargetFriends && spell.CanTargetPoint) target = new TargetWrapper(target.Point);
+            return original.CanTarget(target) && InReach(caster, original, target) ? target : null;
+        }
+
+        internal static void CastDomain(UnitEntityData caster, BlueprintAbility entry, int tier, TargetWrapper target)
+        {
+            // Launch a single native cast: single targets, bursts, projectiles and summons
+            // each keep their native execution process. Spell() resolves held touch delivery.
+            var data = Spell(caster, entry, tier);
+            data.Cast(Context(data, target));
+        }
+
         static readonly MethodInfo CloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
         static T Copy<T>(T source) where T : class => (T)CloneMethod.Invoke(source, null);
         static AbilityApplyEffect cometImpact;
