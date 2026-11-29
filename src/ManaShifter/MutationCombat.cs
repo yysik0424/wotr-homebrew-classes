@@ -16,6 +16,7 @@ using Kingmaker.PubSubSystem;
 using Kingmaker.RuleSystem;
 using Kingmaker.RuleSystem.Rules;
 using Kingmaker.RuleSystem.Rules.Damage;
+using Kingmaker.UI.UnitSettings;
 using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Abilities.Components.Base;
@@ -28,6 +29,17 @@ using WotrClassMod.Common;
 
 namespace ManaShifter
 {
+    [HarmonyPatch(typeof(MechanicActionBarSlot), nameof(MechanicActionBarSlot.IsActive))]
+    internal static class ElementSlotIndicator
+    {
+        static void Postfix(MechanicActionBarSlot __instance, ref bool __result)
+        {
+            var ability = (__instance as MechanicActionBarSlotAbility)?.Ability;
+            if (ability?.Blueprint != null && Mutations.ElementIndicators.TryGetValue(ability.Blueprint, out var buff))
+                __result = ability.Caster?.Buffs?.HasFact(buff) == true;
+        }
+    }
+
     public sealed class MutationCommand : AbilityApplyEffect, IAbilityCasterRestriction
     {
         internal MutationKind Kind;

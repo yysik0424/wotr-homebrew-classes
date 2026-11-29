@@ -27,6 +27,8 @@ namespace Falconer
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "StartingIncrease"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "LevelStep"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "PerStepIncrease"),
+            F("Kingmaker.Blueprints.UnitVisualParams", "m_Barks"),
+            F("Kingmaker.Visual.Animation.UnitAnimationCallbackReceiver", "m_UnitView"),
             F("Kingmaker.Blueprints.BlueprintUnit", "m_Faction"),
             F("Kingmaker.Blueprints.BlueprintUnit", "m_Brain"),
             F("Kingmaker.UnitLogic.FactLogic.AddMechanicsFeature", "m_Feature"),

@@ -117,6 +117,9 @@ namespace Falconer
             SetField(ignored, "m_Feature", AddMechanicsFeature.MechanicsFeatureType.IsIgnoredByCombat);
             AddComponents(shell, new Untargetable(), new MarkPassive(), ignored, new HawkStrikeEffects());
             Bird = CloneUnit(Get<BlueprintUnit>(Rules.Eagle), "Falconer_HuntingHawk", Rules.Id("Bird"));
+            // CloneUnit shares the source's visual parameters. Detach this copy before removing Roc_Barks.
+            Bird.Visual = (UnitVisualParams)HarmonyLib.AccessTools.Method(typeof(object), "MemberwiseClone").Invoke(Bird.Visual, null);
+            SetField(Bird.Visual, "m_Barks", null);
             Bird.ComponentsArray = new BlueprintComponent[0];
             SetField(Bird, "m_AddFacts", new[] { Ref<BlueprintUnitFactReference>(shell.AssetGuid.ToString()) });
             SetField(Bird, "m_Faction", Ref<BlueprintFactionReference>("72f240260881111468db610b6c37c099"));

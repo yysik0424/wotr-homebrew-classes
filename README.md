@@ -92,7 +92,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.19.3-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.4-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -3444,6 +3444,8 @@ After seasons spent hunting side by side, a turn of the hawk’s wing is enough 
 
 Let the wolf drive prey into the open, send the hawk in from its blind side, then loose an arrow as the target turns. The hawk responds to your commands and attacks. You can position your companion on the ground and choose a different enemy for the hawk to dive on this round.
 
+The hawk circles above the ranger while you stand or travel. When it dives, it strikes with its talons and returns to its circuit. It flies quietly and stays outside the selection outline when you click the ranger.
+
 ### What you give up
 
 | Level | Feature exchanged | What remains |
@@ -3803,6 +3805,8 @@ Available from development build 0.18.0-beta. Choose Shifter with *The Last Sark
 | Key abilities | Strength supports ordinary melee natural attacks. Wisdom sets mutation save DCs, mana capacity and daily major forms. |
 | Beast aspect | Pick your first of ten beasts. By level 20 you know five. |
 | Element and technique | You learn fire, cold, electricity and acid together at level 1. Separately, pick **Empowering** or **Reaching Mutation** as the first of four techniques. |
+
+The active elemental mutation lights up on the action bar. Its icon appears among the character’s active effects as **Active Element** with the element’s name. Select a different element to switch, or press the lit button again to turn it off.
 
 ### What changes from Shifter
 

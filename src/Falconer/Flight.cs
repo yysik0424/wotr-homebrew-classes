@@ -4,6 +4,11 @@ using System.Linq;
 using Kingmaker;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.Enums;
+using Kingmaker.EntitySystem.Persistence;
+using HarmonyLib;
+using Kingmaker.View;
+using Kingmaker.Visual.Animation;
+using Kingmaker.Visual.Animation.Kingmaker.Actions;
 using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Buffs;
@@ -39,7 +44,7 @@ namespace Falconer
                 return;
             next = Time.unscaledTime + .25f;
             var game = Game.Instance;
-            if (game?.Player == null || game.LoadedAreaState?.MainState == null || game.CurrentlyLoadedArea?.HideParty != false)
+            if (LoadingProcess.Instance?.IsLoadingInProcess == true || game?.Player == null || game.LoadedAreaState?.MainState == null || game.CurrentlyLoadedArea?.HideParty != false)
                 return;
             foreach (var owner in game.Player.Party)
                 if (owner.IsInGame && owner.View != null && !owner.State.IsDead && owner.Descriptor.HasFact(Blueprints.Hawk))
@@ -90,22 +95,71 @@ namespace Falconer
     {
         internal UnitEntityData Owner, Bird;
         readonly Dictionary<Buff, Buff> mirrors = new Dictionary<Buff, Buff>();
-        Vector3 baseScale, launch, impact;
-        float elapsed = 1f;
-        bool swung;
+        // Attack03 is the third Claw entry in Eagle_AnimationSet. Its airborne strike lasts 1.57 seconds.
+        const float Approach = .65f, LeaveTarget = 1.05f, ReturnHome = 1.85f;
+        const int FlyingClaw = 2;
+        Vector3 baseScale, launch, impact, approachDirection;
+        UnitEntityData quarry;
+        float phase, diveTime = ReturnHome;
+        Behaviour outline;
+        float nextOutlineCheck;
+
         internal void Init(UnitEntityData owner, UnitEntityData bird)
         {
             Owner = owner;
             Bird = bird;
             baseScale = transform.localScale;
+            Bird.Position = Orbit(owner.Position, phase);
+            HideOutline();
+        }
+
+        internal static Vector3 Orbit(Vector3 center, float angle)
+        {
+            return center + new Vector3(2.1f * Mathf.Cos(angle), 2.65f + .22f * Mathf.Sin(2f * angle), 2.1f * Mathf.Sin(angle));
+        }
+
+        internal static Vector3 DivePosition(float time, Vector3 start, Vector3 contact, Vector3 home)
+        {
+            if (time < Approach)
+            {
+                float t = Mathf.Clamp01(time / Approach);
+                return Vector3.Lerp(start, contact, t) + Vector3.up * (.6f * Mathf.Sin(Mathf.PI * t));
+            }
+            if (time <= LeaveTarget)
+                return contact;
+            float back = Mathf.Clamp01((time - LeaveTarget) / (ReturnHome - LeaveTarget));
+            return Vector3.Lerp(contact, home, back) + Vector3.up * (.7f * Mathf.Sin(Mathf.PI * back));
         }
 
         internal void DiveAt(UnitEntityData foe)
         {
             launch = Bird.Position;
-            impact = foe.Position + Vector3.up;
-            elapsed = 0f;
-            swung = false;
+            quarry = foe;
+            var toward = foe.Position - launch;
+            toward.y = 0;
+            approachDirection = toward.sqrMagnitude > .001f ? toward.normalized : Owner.View.transform.forward;
+            impact = foe.Position + Vector3.up - approachDirection * .55f;
+            diveTime = 0f;
+            Bird.ForceLookAt(foe.Position);
+            var manager = Bird.View.AnimationManager;
+            var swing = manager.CreateSpecialAttackHandle(UnitAnimationSpecialAttackType.Claw);
+            if (swing != null)
+            {
+                swing.SpecialAttackCount = FlyingClaw;
+                manager.Execute(swing);
+            }
+        }
+
+        void HideOutline()
+        {
+            // MultiHighlighter can create or re-enable this renderer when the selection changes.
+            if (outline == null && Time.unscaledTime >= nextOutlineCheck)
+            {
+                nextOutlineCheck = Time.unscaledTime + .5f;
+                outline = GetComponent("Highlighter") as Behaviour;
+            }
+            if (outline != null && outline.enabled)
+                outline.enabled = false;
         }
 
         void LateUpdate()
@@ -117,24 +171,24 @@ namespace Falconer
                 Bird.MarkForDestroy();
                 return;
             }
-
-            var body = Owner.View.transform;
-            var perch = Owner.Position + Vector3.up * 2f - body.right * 1.1f;
+            HideOutline();
+            var dt = Game.Instance.TimeController.DeltaTime;
+            if (dt <= 0f)
+                return;
+            phase = (phase + dt * 1.25f) % (Mathf.PI * 2f);
+            var home = Orbit(Owner.Position, phase);
+            var previous = Bird.Position;
+            diveTime = Mathf.Min(ReturnHome, diveTime + dt);
+            if (diveTime <= LeaveTarget && quarry != null && !quarry.IsDisposed && !quarry.DestroyMark)
+                impact = quarry.Position + Vector3.up - approachDirection * .55f;
+            var position = diveTime < ReturnHome ? DivePosition(diveTime, launch, impact, home) : home;
+            // Hold the attack facing during contact. Taking flight again uses the actual return direction.
+            if ((position - previous).sqrMagnitude > .0001f)
+                Bird.ForceLookAt(position);
+            Bird.Position = position;
             transform.localScale = baseScale * (.42f * Rules.Scale(Flight.Level(Owner)));
-            elapsed += Game.Instance.TimeController.DeltaTime;
-            Vector3 pos = elapsed < .25f ? Vector3.Lerp(launch, impact, elapsed / .25f) : Vector3.Lerp(impact, perch, Mathf.Clamp01((elapsed - .25f) / .38f));
-            if (!swung && elapsed >= .22f && elapsed < .65f)
-            {
-                swung = true;
-                var animator = Bird.View.AnimationManager;
-                var swing = animator.CreateSpecialAttackHandle(UnitAnimationSpecialAttackType.Bite);
-                if (swing != null)
-                    animator.Execute(swing);
-            }
-
-            if ((pos - Bird.Position).sqrMagnitude > .0001f)
-                Bird.ForceLookAt(pos);
-            Bird.Position = pos;
+            if (diveTime >= ReturnHome)
+                quarry = null;
         }
 
         internal static bool IsBeneficialSpell(Buff b)
@@ -206,4 +260,27 @@ namespace Falconer
             }
         }
     }
+
+    [HarmonyPatch(typeof(UnitAnimationManager), nameof(UnitAnimationManager.Tick))]
+    static class HawkWingbeats
+    {
+        // The disabled navmesh agent reports zero speed to the animation controller immediately before Tick.
+        static void Prefix(UnitAnimationManager __instance)
+        {
+            if (Blueprints.Bird == null || __instance.View?.EntityData?.Blueprint != Blueprints.Bird) return;
+            __instance.WalkSpeedType = UnitAnimationActionLocoMotion.WalkSpeedType.Normal;
+            __instance.Speed = 3.3f; // Eagle_AnimationSet_LocoMotion.DefaultSpeedMps
+        }
+    }
+
+    [HarmonyPatch(typeof(UnitAnimationCallbackReceiver), "PostEvent", typeof(string), typeof(float), typeof(bool))]
+    static class HawkAnimationAudio
+    {
+        // Roc_Idle_Foley and Roc_Run_Foley are embedded in the clips separately from the voice bank.
+        static bool Prefix(UnitEntityView ___m_UnitView)
+        {
+            return Blueprints.Bird == null || ___m_UnitView?.EntityData?.Blueprint != Blueprints.Bird;
+        }
+    }
+
 }

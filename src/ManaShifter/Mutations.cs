@@ -34,6 +34,7 @@ namespace ManaShifter
         internal static BlueprintAbilityResource Mana, PerfectUses;
         internal static readonly Dictionary<MutationKind, BlueprintFeature> Learned = new Dictionary<MutationKind, BlueprintFeature>();
         internal static readonly Dictionary<MutationKind, BlueprintBuff> Active = new Dictionary<MutationKind, BlueprintBuff>();
+        internal static readonly Dictionary<BlueprintAbility, BlueprintBuff> ElementIndicators = new Dictionary<BlueprintAbility, BlueprintBuff>();
         internal static BlueprintBuff RimeEffect, FlareEffect, FireBurn, AcidBurn;
 
         static BlueprintBuff Buff(string key, string label, Sprite icon)
@@ -144,14 +145,20 @@ namespace ManaShifter
             B.Text("Mutation" + kind, "원소 변이 · " + ko, "Elemental Mutation · " + en,
                 "자연 공격 적중 시 " + ko + " 피해를 추가합니다. 다시 사용하면 해제합니다.",
                 "Add " + en.ToLowerInvariant() + " damage to natural weapon hits. Activate again to turn it off.");
+            B.Text("Active" + kind, "활성 원소 · " + ko, "Active Element · " + en,
+                "현재 자연 공격에 " + ko + " 피해를 더합니다. 같은 원소 변이를 다시 누르면 꺼집니다.",
+                "Your natural attacks currently deal additional " + en.ToLowerInvariant() + " damage. Use the same elemental mutation again to turn it off.");
         }
 
         static void Element(MutationKind kind, string iconId)
         {
             string key = "Mutation" + kind;
             var icon = Get<BlueprintAbility>(iconId).Icon;
-            Active.Add(kind, Buff(key + "Buff", key, icon));
-            B.Grant(Elemental, Command(kind, key, icon, null));
+            var buff = Buff(key + "Buff", "Active" + kind, icon);
+            var command = Command(kind, key, icon, null);
+            Active.Add(kind, buff);
+            ElementIndicators.Add(command, buff);
+            B.Grant(Elemental, command);
         }
 
         internal static void RegisterText()
