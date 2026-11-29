@@ -35,7 +35,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
 | 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.0-beta. Prepare wizard spells and spend a prepared slot to cast a spell witnessed in combat. | — |
-| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.1-beta. Bless nearby allies and add one lower domain spell or one greater spell per channel. | — |
+| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -92,7 +92,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.19.1-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.2-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -3856,6 +3856,26 @@ The first column shows the **first level at which you have a selection available
 | 11 | Persistent | An enemy that succeeds on a form or mutation save must save a second time to resist. Requires a form or mutation with a saving throw. |
 | 16 | Maximizing | Spend a swift action and 1 mana to maximize base weapon and elemental mutation dice on your **next natural weapon hit**. |
 
+### Building around a form
+
+| Role | Example picks | What to do on your turn |
+|---|---|---|
+| Cold control | Learn hydra. Take Reaching at 1, Rime at 6, Persistent at 11 and Intensifying at 16. | Turn on cold and Rime, then full attack. Five hits on one foe give it one entangle attempt. With Persistent, a successful first save requires a second success. |
+| Front-line damage | Start with owlbear, then learn purple worm. Take Empowering at 1, Piercing at 6, Intensifying at 11 and Maximizing at 16. | At 17, Mana Crystal lets you combine Empowering with an element. The owlbear minor form adds Strength and the worm minor form adds damage to each natural attack. |
+| Disrupt enemy casters | Learn dweomercat, pick Reaching at 1 and Quickening at 11. | Leap as a swift action if an enemy spell targeted or caught you within the last round and there is a clear landing space. Already in reach? Spend that swift action on one primary natural attack. |
+
+Ability score bonuses from minor forms, including owlbear Strength and dweomercat Wisdom, are **inherent bonuses**. An enhancement belt can add to them. The spider grants dodge AC, the hydra grants initiative and the worm adds damage directly to natural attacks.
+
+### Actions and rest resources
+
+| Resource or action | Example |
+|---|---|
+| Minor-form minutes | At level 9 you have 12 minutes per day. Spending one minute with two minor aspects combined uses one minute from the pool. |
+| Major-form uses | At level 9 with Wisdom 18, you have 13 uses per day. Taking the major form costs a standard action and uses a separate pool from minor aspects. |
+| Mana | At level 16 with Wisdom 18, you have 15 mana per rest. If you learned Maximizing, spend one point to arm your next hit. A miss leaves it armed. |
+| Swift action | A Quickening attack, arming Maximizing, activating Perfect Crystallization and a dweomercat leap compete for the same swift action. |
+| Beast powers | Sphinx dispel has one use per rest and unicorn healing has three. Shifting out and back preserves the remaining uses. |
+
 ### Two combat examples
 
 **Level 6 hydra.** Take Reaching at 1 and Rime at 6. Activate cold and Rime, then bite with all five heads. Each hit adds 2d4 cold. If all five hit the same enemy, they add 10d4 cold before resistance, but that enemy rolls only one save against entanglement. Hitting a second enemy gives it a separate save.
@@ -3907,6 +3927,31 @@ At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A 
 
 **Level 5 example.** With Intelligence 20, you prepare Haste in your base 3rd-level slot and your bonus slot. You pass DC 18 to record an enemy Fireball. Choose the second Haste slot’s transcription entry to cast Fireball and keep the first Haste for an ally. If you cast the first Haste normally, the Fireball stays in the margin for the next encounter. Completing a rest clears the margin. Permanently learned spells stay in your grimoire.
 
+### Choosing spells for the grimoire
+
+These are examples from the wizard list. Prepare the spells you want available before seeing an enemy cast. Combat Transcription gives an unused slot one alternative when you witness a useful spell you left out.
+
+| Bard level | Tier | Example preparations | Why prepare them |
+|---:|---:|---|---|
+| 1 | 1 | Grease, Magic Missile | Block a choke point or damage one foe directly. |
+| 3 | 2 | Glitterdust, Mirror Image | Reveal a concealed enemy or protect yourself. |
+| 5 | 3 | Haste, Fireball | Support weapon users or punish enemies that cluster. |
+| 7 | 4 | Dimension Door, Greater Invisibility | Reposition or conceal an allied attacker. |
+| 9 | 5 | Icy Prison, Baleful Polymorph | Restrict a dangerous individual enemy. |
+| 11 | 6 | Hellfire Ray, Greater Dispel Magic | Focus rays on a boss or remove a dangerous spell effect. |
+| 13 | 7 | Legendary Proportions, Waves of Exhaustion | Enlarge a front-line ally or weaken a group of enemies. |
+| 15 | 8 | Frightful Aspect, Horrid Wilting | Strengthen yourself or damage a group. |
+| 17 | 9 | Foresight, Weird | Protect a key ally or threaten a group with an illusion. |
+
+### Finding a transcription and budgeting slots
+
+| Situation | What to check |
+|---|---|
+| Saw a cast but recorded nothing | The enemy must cast successfully while you are conscious and can see it. Cantrips and spell-like abilities are ineligible. Use the spell’s wizard-list level when checking whether you can record it. |
+| The margin is filled but no cast appears | Expand an **unused, prepared spell of the same tier** on the action bar. A 3rd-level transcription needs an unspent 3rd-level slot. |
+| Saving an entry for the next fight | Casting a prepared spell normally leaves the margin intact. Casting the transcription or completing a rest empties it. Spells copied permanently from scrolls stay in the book. |
+| Daily capacity | Witness checks have no daily pool. The margin holds one spell and casting it consumes one real slot. At level 20 with Intelligence 28 you have 7/6/6/6/6/5/5/5/5 slots across tiers 1–9, for 51 casts. |
+
 ### Equipment, feats and multiclassing
 
 - For this book, light armor, bucklers, light shields and heavy shields enjoy the usual bard exemption from arcane spell failure. Other classes’ books follow their own armor rules.
@@ -3923,7 +3968,7 @@ At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A 
 
 ### At a glance
 
-In 0.19.1-beta, this Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
+In 0.19.2-beta, this Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
 
 | At character creation | What matters |
 |---|---|
@@ -3935,7 +3980,7 @@ In 0.19.1-beta, this Charisma-based cleric can channel a Fireball into a group o
 
 ### Channel spells by level
 
-Each of tiers 1–6 adds its **fixed spell and one learned supporting spell** to every channel. Add one unlocked lower spell from either chosen domain for one use in total, or one learned or domain spell of tiers 7–9 for two uses in total. These options share a single slot. A spell already in the common bundle resolves once.
+A basic channel carries **every unlocked fixed spell and at most one selected support spell**. Gain a fixed spell at cleric levels 1, 3, 5, 7, 9 and 11. The support spell learned at each of those levels joins the list you can switch between. A basic channel carries up to four spells at cleric level 5 and seven from level 11.
 
 | Cleric level | Spell tier | Fixed spell | Choose one at level-up |
 |---:|---:|---|---|
@@ -3951,9 +3996,77 @@ Each of tiers 1–6 adds its **fixed spell and one learned supporting spell** to
 
 Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allows Holy Aura and Shield of Law. A true neutral deity allows any axis that does not oppose the worshipper’s own alignment.
 
+### What one channel delivers
+
+| Channel | Total uses | Effects |
+|---|---:|---|
+| Basic | 1 | Native positive or negative energy, one to six unlocked fixed spells, up to one selected support spell, and the deity blessing. Hallowed Strikes joins at cleric level 2. |
+| With a lower domain spell | 1 | Add one level 1–6 spell from either domain to the basic channel. The spell keeps its native personal, single-target, area or summon targeting. |
+| With a greater spell | 2 | Add one learned greater spell or one spell from either domain at levels 7–9. Greater support spells reach nearby allies. |
+
+Lower domain and greater spells share one extra slot. A support choice lasts until changed. A successful channel clears the extra slot. A spell present in both the basic bundle and the extra slot resolves once. Effects already on recipients keep their individual durations.
+
+### Choosing a general support spell
+
+- **Tiers 1–2.** Pick the defense your party needs. Shield of Faith raises AC against any attacker. Protection from Alignment helps AC and saves against one alignment. Aid and Bless grant overlapping morale bonuses to attacks and fear saves, so temporary hit points are the main gain from channeling them together.
+- **Tiers 3–4.** Prayer helps allies and penalizes nearby enemies. Delay Poison covers a poison encounter. Freedom of Movement helps against grapples and movement restrictions. Greater Magic Weapon suits a front line whose weapons still need a higher enhancement bonus.
+- **Tiers 5–6.** Choose Spell Resistance against hostile spells, Life Bubble for environmental protection, or a mass ability buff for Constitution or Strength. Bear’s Endurance and Bull’s Strength grant enhancement bonuses, so check the recipient’s existing equipment.
+- **Tiers 7–9.** Circle of Clarity helps with illusions and concealment, Repulsion checks approaching enemies, and Bestow Grace of the Champion protects allies and improves saves. At tier 8 choose an eligible alignment aura or Frightful Aspect. At tier 9 learn Winds of Vengeance or revisit one unlearned tier 7 or 8 option.
+
+### Domain spell lookup
+
+Only your two selected domains supply spells to the preparation menu. A level 5 vessel of Sarenrae with Fire and Healing can choose Fireball or Cure Serious Wounds. At level 11 the same character can choose Summon Huge Fire Elemental or Heal. At level 17, Mass Heal is a greater option costing two uses in total. Domain powers have their own actions and uses.
+
+<details>
+<summary>Show spells of levels 1–9 for all 37 domains and subdomains</summary>
+
+Numbers indicate spell levels. Your deity and domain prerequisites determine which lists your character can select.
+
+| Domain | Levels 1–3 · lower | Levels 4–6 · lower | Levels 7–9 · greater |
+|---|---|---|---|
+| Air Domain | 1. Shocking Grasp<br>2. Protection from Arrows<br>3. Lightning Bolt | 4. Shout<br>5. Cloudkill<br>6. Chain Lightning | 7. Elemental Body IV (Air)<br>8. Shout, Greater<br>9. Elemental Swarm: Air |
+| Animal Domain | 1. Magic Fang<br>2. Hold Animal<br>3. Dominate Animal | 4. Summon Nature's Ally IV<br>5. Beast Shape III<br>6. Summon Nature's Ally VI | 7. Animal Shapes<br>8. Summon Nature's Ally VIII<br>9. Shapechange |
+| Artifice Domain | 1. Lead Blades<br>2. Effortless Armor<br>3. Magical Vestment | 4. Restoration<br>5. Waves of Fatigue<br>6. Disintegrate | 7. Waves of Exhaustion<br>8. Protection from Spells<br>9. Clashing Rocks |
+| Chaos Domain | 1. Protection from Law<br>2. Protection from Law, Communal<br>3. Dispel Magic | 4. Freedom of Movement<br>5. Acidic Spray<br>6. Banshee Blast | 7. Word of Chaos<br>8. Cloak of Chaos<br>9. Summon Monster IX |
+| Charm Domain | 1. Hypnotism<br>2. Hideous Laughter<br>3. Deep Slumber | 4. Rainbow Pattern<br>5. Dominate Person<br>6. Eagle's Splendor, Mass | 7. Insanity<br>8. Euphoric Tranquility<br>9. Dominate Monster |
+| Community Domain | 1. Bless<br>2. Protection from Alignment, Communal<br>3. Prayer | 4. Protection from Energy, Communal<br>5. Burst of Glory<br>6. Stoneskin, Communal | 7. Restoration, Greater<br>8. Legendary Proportions<br>9. Heal, Mass |
+| Darkness Domain | 1. Sleep<br>2. Blindness<br>3. Vampiric Touch | 4. Shadow Conjuration<br>5. Mind Fog<br>6. Umbral Strike | 7. Power Word Blind<br>8. Shadow Evocation, Greater<br>9. Polar Midnight |
+| Death Domain | 1. Cause Fear<br>2. Boneshaker<br>3. Bestow Curse | 4. Enervation<br>5. Slay Living<br>6. Circle of Death | 7. Destruction<br>8. Horrid Wilting<br>9. Wail of the Banshee |
+| Destruction Domain | 1. True Strike<br>2. Boneshaker<br>3. Rage | 4. Fear<br>5. Boneshatter<br>6. Harm | 7. Disintegrate<br>8. Horrid Wilting<br>9. Tsunami |
+| Earth Domain | 1. Stone Fist<br>2. Acid Arrow<br>3. Soothing Mud | 4. Spike Stones<br>5. Acidic Spray<br>6. Stoneskin | 7. Elemental Body IV (Earth)<br>8. Iron Body<br>9. Elemental Swarm: Earth |
+| Evil Domain | 1. Ray of Sickening<br>2. Boneshaker<br>3. Contagion | 4. Unholy Blight<br>5. Slay Living<br>6. Create Undead | 7. Blasphemy<br>8. Unholy Aura<br>9. Summon Monster IX |
+| Fire Domain | 1. Burning Hands<br>2. Scorching Ray<br>3. Fireball | 4. Controlled Fireball<br>5. Flame Strike<br>6. Summon Huge Fire Elemental | 7. Elemental Body IV (Fire)<br>8. Summon Elder Fire Elemental<br>9. Fiery Body |
+| Glory Domain | 1. Shield of Faith<br>2. Bless Weapon<br>3. Searing Light | 4. Divine Power<br>5. Burst of Glory<br>6. Inspiring Recovery | 7. Holy Sword<br>8. Holy Aura<br>9. Overwhelming Presence |
+| Good Domain | 1. Protection from Evil<br>2. Protection from Evil, Communal<br>3. Prayer | 4. Forced Repentance<br>5. Burst of Glory<br>6. Summon Monster VI | 7. Holy Word<br>8. Holy Aura<br>9. Summon Monster IX |
+| Healing Domain | 1. Remove Sickness<br>2. Restoration, Lesser<br>3. Cure Serious Wounds | 4. Neutralize Poison<br>5. Breath of Life<br>6. Heal | 7. Restoration, Greater<br>8. Protection from Spells<br>9. Heal, Mass |
+| Ice Subdomain | 1. Snowball<br>2. Scorching Ray (Cold)<br>3. Vengeful Comets | 4. Freedom of Movement<br>5. Ice Storm<br>6. Cone of Cold | 7. Elemental Body IV (Water)<br>8. Polar Ray<br>9. Icy Prison, Mass |
+| Knowledge Domain | 1. True Strike<br>2. Fox's Cunning<br>3. See Invisibility, Communal | 4. Death Ward<br>5. True Seeing<br>6. Fox's Cunning, Mass | 7. Power Word Blind<br>8. Power Word Stun<br>9. Power Word Kill |
+| Law Domain | 1. Protection from Chaos<br>2. Protection from Chaos, Communal<br>3. Prayer | 4. Protection from Energy, Communal<br>5. Dominate Person<br>6. Blade Barrier | 7. Dictum<br>8. Shield of Law<br>9. Dominate Monster |
+| Liberation Domain | 1. Remove Fear<br>2. Remove Paralysis<br>3. Remove Curse | 4. Freedom of Movement<br>5. Break Enchantment<br>6. Dispel Magic, Greater | 7. Elemental Body IV<br>8. Mind Blank<br>9. Mind Blank, Communal |
+| Luck Domain | 1. True Strike<br>2. Aid<br>3. Protection From Energy | 4. Protection from Energy, Communal<br>5. Break Enchantment<br>6. Cat's Grace, Mass | 7. Restoration, Greater<br>8. Euphoric Tranquility<br>9. Heal, Mass |
+| Madness Domain | 1. Cause Fear<br>2. Cacophonous Call<br>3. Rage | 4. Confusion<br>5. Feeblemind<br>6. Phantasmal Killer | 7. Insanity<br>8. Scintillating Pattern<br>9. Weird |
+| Magic Domain | 1. Color Spray<br>2. Resist Energy<br>3. Dispel Magic | 4. Protection from Energy, Communal<br>5. Spell Resistance<br>6. Dispel Magic, Greater | 7. Power Word Blind<br>8. Protection from Spells<br>9. Clashing Rocks |
+| Murder Subdomain | 1. Cause Fear<br>2. Ghoul Touch<br>3. Bestow Curse | 4. Death Ward<br>5. Slay Living<br>6. Circle of Death | 7. Destruction<br>8. Horrid Wilting<br>9. Energy Drain |
+| Nobility Domain | 1. Divine Favor<br>2. Grace<br>3. Magical Vestment | 4. Heroism<br>5. Dominate Person<br>6. Brilliant Inspiration | 7. Heroism, Greater<br>8. Frightful Aspect<br>9. Overwhelming Presence |
+| Plant Domain | 1. Entangle<br>2. Barkskin<br>3. Contagion | 4. Thorn Body<br>5. Vinetrap<br>6. Beast Shape IV (Shambling Mound) | 7. Changestaff<br>8. Mind Blank<br>9. Mind Blank, Communal |
+| Protection Domain | 1. Protection from Alignment<br>2. Barkskin<br>3. Protection From Energy | 4. Protection from Energy, Communal<br>5. Spell Resistance<br>6. Stoneskin, Communal | 7. Restoration, Greater<br>8. Protection from Spells<br>9. Seamantle |
+| Repose Domain | 1. Doom<br>2. Scare<br>3. Vampiric Touch | 4. Death Ward<br>5. Slay Living<br>6. Undeath to Death | 7. Destruction<br>8. Waves of Exhaustion<br>9. Wail of the Banshee |
+| Rune Domain | 1. Protection from Alignment<br>2. Protection from Arrows<br>3. Protection from Arrows, Communal | 4. Protection from Energy, Communal<br>5. Spell Resistance<br>6. Dispel Magic, Greater | 7. Power Word Blind<br>8. Power Word Stun<br>9. Power Word Kill |
+| Scalykind Domain | 1. Magic Fang<br>2. Hold Animal<br>3. Magic Fang, Greater | 4. Poison<br>5. Animal Growth<br>6. Eyebite | 7. Creeping Doom<br>8. Animal Shapes<br>9. Shapechange |
+| Strength Domain | 1. Enlarge Person<br>2. Bull's Strength<br>3. Magical Vestment | 4. Enlarge Person, Mass<br>5. Righteous Might<br>6. Stoneskin | 7. Legendary Proportions<br>8. Frightful Aspect<br>9. Transformation |
+| Sun Domain | 1. Faerie Fire<br>2. See Invisibility<br>3. Searing Light | 4. Shield of Dawn<br>5. Flame Strike<br>6. Chains of Light | 7. Sunbeam<br>8. Sunburst<br>9. Elemental Swarm: Fire |
+| Travel Domain | 1. Longstrider<br>2. Grace<br>3. Feather Step, Mass | 4. Dimension Door, Mass<br>5. Break Enchantment<br>6. Elemental Body III (Air) | 7. Summon Greater Air Elemental<br>8. Protection from Spells<br>9. Elemental Swarm: Air |
+| Trickery Domain | 1. Sleep<br>2. Invisibility<br>3. Dispel Magic | 4. Confusion<br>5. Mind Fog<br>6. Cloak of Dreams | 7. Insanity<br>8. Invisibility, Mass<br>9. Weird |
+| Undead Subdomain | 1. Cause Fear<br>2. Ghoul Touch<br>3. Bestow Curse | 4. Death Ward<br>5. Slay Living<br>6. Circle of Death | 7. Destruction<br>8. Horrid Wilting<br>9. Energy Drain |
+| War Domain | 1. Magic Weapon<br>2. Aid<br>3. Magical Vestment | 4. Divine Power<br>5. Flame Strike<br>6. Blade Barrier | 7. Power Word Blind<br>8. Power Word Stun<br>9. Power Word Kill |
+| Water Domain | 1. Ray of Sickening<br>2. Scorching Ray (Cold)<br>3. Stinking Cloud | 4. Freedom of Movement<br>5. Ice Storm<br>6. Cone of Cold | 7. Elemental Body IV (Water)<br>8. Horrid Wilting<br>9. Tsunami |
+| Weather Domain | 1. Snowball<br>2. Summon Small Elemental<br>3. Call Lightning | 4. Slowing Mud<br>5. Ice Storm<br>6. Sirocco | 7. Fire Storm<br>8. Sunburst<br>9. Tsunami |
+
+</details>
+
 ### How to channel
 
-1. **Set the lower spell variants.** Open **Choose Channel Spell Forms** to select an element or form for each eligible spell. Resist Energy and Protection from Energy default to fire. Protection from Alignment defaults to evil. Change Resist Energy to acid, for example, and it keeps that choice until you change it again.
+1. Open **Choose Support Spell and Forms** to select one learned support spell. Switching from Prayer to Freedom of Movement changes the next channel. Set fixed spell variants separately. Changing Resist Energy to acid keeps your support selection. **Clear Support Spell** leaves the slot empty. Existing vessels start with their lowest-tier learned support spell selected.
 2. Use **Designate Channel Target** to mark an ally, enemy or point. A touch heal needs an ally within reach. A Fireball or summon uses its native area. Target yourself to clear the mark. Friendly spells then default to yourself and hostile spells prefer the nearest visible opponent in combat.
 3. Channel immediately or select one spell under **Prepare Channel Spell**. A normal or lower-domain channel costs **one use**. A greater channel costs **two uses**. The choice clears on successful delivery. If the target is invalid, change it or use **Clear Prepared Spell**.
 

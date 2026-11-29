@@ -6,7 +6,7 @@ namespace DivineVessel
     {
         internal static readonly Dictionary<string,(string ko,string en)> Table = new Dictionary<string,(string,string)> {
             { "Archetype.name", ("디바인 베슬", "Divine Vessel") },
-            { "Archetype.desc", ("신격의 두 도메인 권능을 배우고, 준비 주문을 포기하는 대신 매력으로 에너지를 전달합니다. 전달할 때마다 해금된 1~6단계 공통·보조 마법이 함께 발동합니다. 1~6단계 도메인 주문 하나를 무료로 싣거나, 전달 횟수 하나를 더 써서 7~9단계 주문 하나를 실을 수 있습니다.", "Trade cleric spellcasting for Charisma-based channeling and retain the powers of two domains. Each channel carries all unlocked common and learned support spells of levels 1–6. Add one lower domain spell at no extra cost or one greater spell for one extra use.") },
+            { "Archetype.desc", ("신격의 두 도메인 권능을 배우고, 준비 주문을 포기하는 대신 매력으로 에너지를 전달합니다. 전달할 때마다 해금된 1~6단계 고정 주문과 선택한 보조 주문 최대 하나가 발동합니다. 1~6단계 도메인 주문 하나를 무료로 싣거나, 전달 횟수 하나를 더 써서 7~9단계 주문 하나를 실을 수 있습니다.", "Trade cleric spellcasting for Charisma-based channeling and retain the powers of two domains. Each channel carries all unlocked fixed spells and up to one selected support spell of levels 1–6. Add one lower domain spell at no extra cost or one greater spell for one extra use.") },
             { "Training.name", ("신성 전달", "Divine Channel") },
             { "Training.desc", ("본래 클레릭 방출 능력을 사용하세요. 휴식당 전달 횟수는 3 + 클레릭 레벨의 절반 + 매력 수정치(최소 1)입니다. 공통·보조 버프는 30피트 안의 모든 아군에게 전달됩니다. 도메인 주문은 미리 지정한 아군·적·지점에 원래 범위로 한 번 발동합니다.", "Use your cleric channel abilities. You have 3 + half your cleric level + your Charisma modifier uses per rest (minimum 1). Common and learned support spells affect all allies within 30 feet. Designate an ally, foe, or point for a lower domain spell with its original targeting.") },
             { "Focus.name", ("전달 표적 지정", "Designate Channel Target") },

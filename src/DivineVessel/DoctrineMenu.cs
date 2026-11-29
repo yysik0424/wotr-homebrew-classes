@@ -38,20 +38,17 @@ namespace DivineVessel
                 string key = greater ? "DoctrineUpper" : "DoctrineLower";
                 var root = Ability(key, null);
                 var choices = new List<BlueprintAbility>();
-                var candidates = entries.Where(e => greater ? e.Tier > 6 || e.Domains.Count > 0 : e.Tier <= 6 && e.Leaves.Length > 1).ToArray();
-                if (greater)
-                {
-                    var clear = Ability("DoctrineClear", null);
-                    AddComponents(clear, new DoctrineChoice { Greater = true, Clear = true });
-                    choices.Add(clear);
-                }
+                var candidates = entries.Where(e => greater ? e.Tier > 6 || e.Domains.Count > 0 : e.Tier <= 6 && (e.Lesson != null || e.Leaves.Length > 1)).ToArray();
+                var clear = Ability(greater ? "DoctrineClear" : "DoctrineNoSupport", null);
+                AddComponents(clear, new DoctrineChoice { Greater = greater, Clear = true });
+                choices.Add(clear);
                 foreach (var group in candidates.GroupBy(e => (e.Root, Domain: greater && e.Tier <= 6)))
                 {
                     var sources = group.ToArray();
                     foreach (var leaf in sources[0].Leaves)
                     {
                         var choice = Ability((group.Key.Domain ? "DoctrineDomain" : key) + group.Key.Root.AssetGuid + leaf.AssetGuid, leaf);
-                        AddComponents(choice, new DoctrineChoice { Greater = greater && !group.Key.Domain, Domain = group.Key.Domain, Sources = sources, Leaf = leaf });
+                        AddComponents(choice, new DoctrineChoice { Greater = greater && !group.Key.Domain, Domain = group.Key.Domain, Support = !greater && sources.Any(e => e.Lesson != null), Sources = sources, Leaf = leaf });
                         choices.Add(choice);
                     }
                 }
@@ -98,21 +95,23 @@ namespace DivineVessel
     {
         internal Doctrine.Entry[] Sources;
         internal BlueprintAbility Leaf;
-        internal bool Greater, Domain, Clear;
+        internal bool Greater, Domain, Support, Clear;
 
         bool Available(UnitEntityData owner)
         {
             if (owner == null) return false;
-            if (Clear) return !string.IsNullOrEmpty(Doctrine.Memory(owner)?.UpperRoot);
+            if (Clear) return Greater ? !string.IsNullOrEmpty(Doctrine.Memory(owner)?.UpperRoot)
+                : Doctrine.ActiveSupport(owner, Doctrine.Memory(owner), Doctrine.Tier(owner)) != null;
             int tier = Doctrine.Tier(owner);
             var domains = Doctrine.DomainsOf(owner);
             return Sources.Any(e => e.Tier <= tier && (Domain ? e.Domains.Overlaps(domains) : Greater ? e.Available(owner, tier, domains) : e.IsGeneral(owner)));
         }
 
-        bool Current(DoctrineMemory.Preparation memory)
+        bool Current(UnitEntityData owner, DoctrineMemory.Preparation memory)
         {
-            if (Clear) return string.IsNullOrEmpty(memory.UpperRoot);
+            if (Clear) return false;
             var e = Sources[0];
+            if (Support && Doctrine.ActiveSupport(owner, memory, Doctrine.Tier(owner))?.Root != e.Root) return false;
             return Greater || Domain ? memory.LowerDomain == Domain && memory.UpperRoot == e.Root.AssetGuid.ToString() && memory.UpperLeaf == Leaf.AssetGuid.ToString()
                 : Doctrine.Resolve(e, memory) == Leaf;
         }
@@ -122,7 +121,7 @@ namespace DivineVessel
         {
             var owner = ability.Caster?.Unit;
             var state = Doctrine.Memory(owner);
-            return state != null && Available(owner) && !Current(state);
+            return state != null && Available(owner) && !Current(owner, state);
         }
         public string GetAbilityRestrictionUIText() => Strings.L("Doctrine.Selected").ToString();
 
@@ -131,14 +130,23 @@ namespace DivineVessel
             var owner = context.MaybeCaster;
             var state = Doctrine.Memory(owner);
             if (state == null || !Available(owner)) return;
-            if (Clear) Doctrine.ClearPreparation(owner);
+            if (Clear)
+            {
+                if (Greater) Doctrine.ClearPreparation(owner);
+                else state.SupportRoot = string.Empty;
+            }
             else if (Greater || Domain)
             {
                 state.LowerDomain = Domain;
                 state.UpperRoot = Sources[0].Root.AssetGuid.ToString();
                 state.UpperLeaf = Leaf.AssetGuid.ToString();
             }
-            else state.Variants[Sources[0].Root.AssetGuid.ToString()] = Leaf.AssetGuid.ToString();
+            else
+            {
+                string rootId = Sources[0].Root.AssetGuid.ToString();
+                if (Support) state.SupportRoot = rootId;
+                if (Sources[0].Leaves.Length > 1) state.Variants[rootId] = Leaf.AssetGuid.ToString();
+            }
             EventBus.RaiseEvent<IUnitActionBarUpdateHandler>(h => h.HandleActionBarUpdated());
         }
     }

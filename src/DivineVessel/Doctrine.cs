@@ -37,6 +37,7 @@ namespace DivineVessel
             }
         }
 
+        static Entry[] supportLessons;
         static readonly List<Entry> entries = new List<Entry>();
         static readonly Dictionary<BlueprintGuid, BlueprintSpellList> domainLists = new Dictionary<BlueprintGuid, BlueprintSpellList>();
         static readonly Dictionary<int, BlueprintFeatureSelection> selections = new Dictionary<int, BlueprintFeatureSelection>();
@@ -107,6 +108,7 @@ namespace DivineVessel
                 });
             }
             AddComponents(Blueprints.Training, new DoctrineMemory());
+            supportLessons = entries.Where(e => e.Tier <= 6 && e.Lesson != null).OrderBy(e => e.Tier).ToArray();
             DoctrineMenu.Build(entries);
         }
 
@@ -217,13 +219,28 @@ namespace DivineVessel
             memory.LowerDomain = false;
         }
 
+        internal static Entry ActiveSupport(UnitEntityData caster, DoctrineMemory.Preparation memory, int maximum)
+        {
+            if (memory == null || memory.SupportRoot == string.Empty) return null;
+            Entry firstLearned = null;
+            foreach (var lesson in supportLessons)
+            {
+                if (lesson.Tier > maximum || !caster.HasFact(lesson.Lesson)) continue;
+                if (lesson.Root.AssetGuid.ToString() == memory.SupportRoot) return lesson;
+                if (firstLearned == null) firstLearned = lesson;
+            }
+            // Old saves and new vessels start with the lowest-tier learned support.
+            return firstLearned;
+        }
+
         internal static IEnumerable<(BlueprintAbility spell, int tier, bool nativeDomain)> Payload(UnitEntityData caster)
         {
             int maximum = Tier(caster);
             var memory = Memory(caster);
             var payload = new List<(BlueprintAbility spell, int tier, bool nativeDomain)>();
+            var support = ActiveSupport(caster, memory, maximum);
             foreach (var e in entries)
-                if (e.Tier <= 6 && e.Tier <= maximum && e.IsGeneral(caster)) payload.Add((Resolve(e, memory), e.Tier, false));
+                if (e.Tier <= 6 && e.Tier <= maximum && (e.Fixed || e == support)) payload.Add((Resolve(e, memory), e.Tier, false));
             if (!string.IsNullOrEmpty(memory?.UpperRoot))
             {
                 var extra = PreparedEntry(caster, memory, maximum, DomainsOf(caster));
@@ -240,14 +257,16 @@ namespace DivineVessel
             {
                 string key = "DoctrineTier" + tier;
                 table.Add(key + ".name", ("전달 주문 " + tier + "단계", "Channel Spells, Tier " + tier));
-                string ko = tier <= 6 ? "배울 보조 주문 하나를 고릅니다. 해금된 고정 마법과 함께 매번 자동으로 전달됩니다."
+                string ko = tier <= 6 ? "보조 주문 하나를 배웁니다. 해금된 고정 주문과 함께 전달할 보조 주문은 배운 것 중 하나만 선택합니다."
                     : "상급 후보로 배울 주문 하나를 고릅니다. 전달 전에 상급 주문 하나를 준비하면 전달 횟수를 추가로 한 번 소모합니다.";
-                string en = tier <= 6 ? "Learn one supporting spell. Every channel carries it alongside your unlocked common spells."
+                string en = tier <= 6 ? "Learn one supporting spell. Select one of your learned supporting spells to accompany your unlocked fixed spells."
                     : "Learn one greater spell. Preparing a greater spell for your next channel costs one additional use when you channel.";
                 table.Add(key + ".desc", (ko, en));
             }
-            table.Add("DoctrineLower.name", ("전달 주문의 형태 선택", "Choose Channel Spell Forms"));
-            table.Add("DoctrineLower.desc", ("변형이 있는 하위 주문의 원소나 형태를 고릅니다. 다음에 바꿀 때까지 적용됩니다.", "Choose the element or form of a lesser channel spell. The choice persists until changed."));
+            table.Add("DoctrineLower.name", ("보조 주문과 전달 형태 선택", "Choose Support Spell and Forms"));
+            table.Add("DoctrineLower.desc", ("전달할 보조 주문 하나 또는 고정 주문의 원소·형태를 고릅니다. 선택은 다음에 바꿀 때까지 유지됩니다.", "Select one learned support spell or set a fixed spell’s variant. Both choices persist until changed."));
+            table.Add("DoctrineNoSupport.name", ("보조 주문 비우기", "Clear Support Spell"));
+            table.Add("DoctrineNoSupport.desc", ("고정 주문만 기본 전달에 싣습니다. 추가 주문 준비는 따로 유지됩니다.", "Leave the support slot empty. Your fixed spells still channel and your extra spell stays prepared."));
             table.Add("DoctrineUpper.name", ("다음 전달의 추가 주문", "Prepare Channel Spell"));
             table.Add("DoctrineUpper.desc", ("다음 전달 한 번에 실을 주문 하나를 고릅니다. 두 도메인의 1~6단계 주문은 총 1회, 7~9단계 주문은 총 2회를 사용합니다.", "Choose one spell for your next channel. A level 1–6 domain spell costs one channel use in total. A level 7–9 spell costs two."));
             table.Add("DoctrineClear.name", ("추가 주문 준비 취소", "Clear Prepared Spell"));
@@ -262,6 +281,7 @@ namespace DivineVessel
         public sealed class Preparation
         {
             // Keep the original save keys. Old preparations are always greater spells.
+            [JsonProperty] public string SupportRoot; // null = first learned, empty = explicitly cleared
             [JsonProperty] public bool LowerDomain;
             [JsonProperty] public string UpperRoot;
             [JsonProperty] public string UpperLeaf;
