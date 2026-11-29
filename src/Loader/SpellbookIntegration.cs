@@ -21,12 +21,14 @@ namespace HomebrewClasses.Loader
 {
     internal static class SpellbookIntegration
     {
-        // Archetype IDs come from the three modules. Donor IDs are the stock books they copy or reuse.
+        // Module archetypes and the native books used as templates for prestige advancement.
         internal const string Prophecy = "09cc446731088be7719c00cb30609661", Research = "3475e29082e736adda61bc596f0f97d2";
         internal const string Fist = "06c043db412b4e0d930d37ab19146992", Pact = "d74096f01a884dd5b33aff12cb86b36f";
         internal const string Oracle = "6c03364712b415941a98f74522a81273", Magus = "5d8d04e76dff6c5439de99af0d57be63";
         internal const string Stigma = "b897fe0947e4b804082b1a687c21e6e2", StigmaArchetype = "c5f6e53e71059fb4d802ce81a277a12d";
         internal const string Witch = "dd04f9239f655ea438976742728e4909";
+        internal const string Scribe = "e70d751ea371c0a12b3a49dada565a45", Bard = "bc04fc157a8801d41b877ad0d9af03dd";
+        const string Wizard = "5a38c9ac8607890409fcb8f6342da6f4";
         const string LegacyArcanist = "33903fe5c4abeaa45bc249adb9d98848";
         const string Angel = "e1fbb0e0e610a3a4d91e5e5284587939", Lich = "3f16e9caf7c683c40884c7c455ed26af";
 
@@ -50,7 +52,7 @@ namespace HomebrewClasses.Loader
         internal static void Install(IEnumerable<string> modules, Action<string> logError)
         {
             enabled = new HashSet<string>(modules);
-            if (!enabled.Overlaps(new[] {"ProphecyBreaker","Spellfist","Warlock"})) return;
+            if (!enabled.Overlaps(new[] {"ProphecyBreaker","Spellfist","Warlock","Spellscribe"})) return;
             error = logError;
             var h = new Harmony(BundlePatches.Owner + ".Spellbooks");
             h.Patch(AccessTools.Method(typeof(StartGameLoader), "LoadAllJson", new[] { typeof(string) }),
@@ -100,6 +102,7 @@ namespace HomebrewClasses.Loader
             Collect(families, "ProphecyBreaker", Prophecy, Oracle);
             Collect(families, "Spellfist", Fist, Magus);
             Collect(families, "Warlock", Pact, Stigma);
+            Collect(families, "Spellscribe", Scribe, Bard);
             if (families.Count == 0) return;
             var mythics = new HashSet<BlueprintFeatureSelectMythicSpellbook> {
                 Get<BlueprintFeatureSelectMythicSpellbook>(Angel), Get<BlueprintFeatureSelectMythicSpellbook>(Lich)
@@ -229,6 +232,15 @@ namespace HomebrewClasses.Loader
         {
             var templates = options.Where(o => o.Spellbook == f.Donor).ToArray();
             if (templates.Length == 0) return;
+            // A multiclass Spellscribe can enter Dragon Disciple through another spontaneous class.
+            // Its prepared book cannot be advanced via a spontaneous-only Bard choice.
+            if (f.Archetype.AssetGuid == BlueprintGuid.Parse(Scribe) &&
+                !options.Any(o => o.Spellbook?.AssetGuid == BlueprintGuid.Parse(Wizard)))
+            {
+                foreach (var template in templates.Where(t => !t.ComponentsArray.OfType<PrerequisiteArchetypeLevel>().Any()))
+                    ExcludeArchetype(template, f);
+                return;
+            }
             if (!f.Warlock && options.Any(o => o.Spellbook == f.Main)) return;
             foreach (var template in templates)
             {

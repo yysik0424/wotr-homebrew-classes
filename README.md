@@ -34,6 +34,8 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Study the power of a prophecy whose message you never learned. Cast divine spells with Intelligence and reserve two divine casts per unlocked tier for arcane research. Inscribe four spells and prepare two per tier. | — |
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
+| 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.0-beta. Prepare wizard spells and spend a prepared slot to cast a spell witnessed in combat. | — |
+| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.0-beta. Channel the spells of two domains, bless nearby allies and ready one greater spell at a time. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -52,6 +54,18 @@ When choosing an action, read its **forecast**. After it resolves, read the **re
 **Reading the percentages.** At +12 against AC 20, an 8 or higher on a d20 hits, giving 65%. With 20% concealment this falls to 52%. With three mirror images as well, the estimate for hitting the real target is 13%. Flanking, flat-footed AC and supported rerolls use the state at hover time. “Conditional modifiers pending” means a modifier will be settled during execution. An image lost to an earlier strike or a parry can change the outcome. After the roll, “single d20 at resolved modifiers” gives the chance for one d20 using the attack bonus and AC the engine actually applied.
 
 The panel moves with the combat log and wraps to its width. It uses 80% of the log’s scaled font size and overlaps the top edge when space above the log runs out.
+
+## Restoring animal relics with the Storyteller
+
+From development build **0.17.59-beta**, Bismuth's statuette and Tiger the cat can each be restored three times. Speak to the Storyteller in Drezen in Act 3, in the Mage's Tower in the Midnight Isles in Act 4, and during the post-battle banner conversation in the crusader camp at Iz in Act 5. Each relic costs **1,000 / 3,000 / 5,000 gold** across its three stages. Later chapters let you catch up in order. After the banner conversation at Iz, the final restoration is available in Drezen too.
+
+| Stage | Bismuth | Tiger |
+|---|---|---|
+| 1 | Owner's level −2 | +4 morale to both Perception and Lore (Nature) |
+| 2 | Owner's level −1, +2d6 piercing on the first successful gore of each charge | Once per rest, reroll a failed Perception check to find a trap or hidden door |
+| 3 | Owner's level (maximum 20), celestial creature and Smite Evil | Once per rest, survive a weapon hit that would bring you down with 1 HP |
+
+Restoration belongs to the individual item. The Storyteller recognizes relics in the party inventory or a companion's belt. Switching owners or resummoning keeps spent uses until the next rest.
 
 ## Requirements
 
@@ -78,14 +92,18 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.18.0-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.0-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
 
 Open the Unity Mod Manager window in game (Ctrl+F10). Every class has its own on/off switch. All are on by default; changes apply after a restart.
 
-In the PC class picker, click a category to expand it and click again to collapse it. Bubble Buffs 5.2.3 recognizes Pack Empowerment, Golem Overdrive and spirit possession. Collapsing and reopening a category and the buff recast comparison still await an in-game check.
+**Reserve companion XP** is available in development build **0.17.54-beta**. Enable the game’s active-companions-only XP setting, then choose **25%, 50%, or 75%** in the mod settings. The default is **Off**. If each adventuring member earns 120 base XP from a party reward, each recruited companion on standby earns 60 at 50%. Fractions carry over per companion. Changes apply from the next reward. The game keeps its usual rules for full-party awards at headquarters and individual-only skill checks.
+
+In the PC class picker, click a category to expand it and click again to collapse it. Starting with development build **0.17.53-beta**, look under **Other** (formerly Alternate) for mod-added regular classes such as the Brawler during character creation and level-up. Mod-added prestige classes appear under **Prestige**, and archetypes appear under their parent class.
+
+Bubble Buffs 5.2.3 recognizes Pack Empowerment, Golem Overdrive and spirit possession. Collapsing and reopening a category and the buff recast comparison still await an in-game check.
 
 ## Language
 
@@ -2110,6 +2128,7 @@ Tail, Bite, Claw, Horns and Extra Arm each add one natural attack. Your hands re
 
 - Choose one of the shifter's ten minor aspects (it cannot be changed later). You gain a toggle that turns that aspect on and off. Turning it on is a swift action, with no limit on uses or duration.
 - **Partial Aspect II** becomes available at monk level 8 and grants a second, different aspect. Both can be active together.
+- In development build 0.17.55-beta, the Bear aspect targets its own character when playing its activation effect, including during level-up.
 - All aspects you have can be active at the same time.
 - The aspect's numbers are computed from monk level instead of shifter level. The tiers are tier 1 at monk levels 1–7, tier 2 at 8–14 and tier 3 at 15–20.
 - While mutated every active aspect gets the values of the next tier up (a fourth tier's worth from level 15).
@@ -2686,6 +2705,8 @@ At level 1, a Grey Seer can toggle **Automatic Spell and Sword** or **Automatic 
 
 A chosen light or one-handed weapon can go in either hand. From 0.17.41-beta, you can also wield a regular two-handed melee weapon, such as a greatsword, greataxe or longspear, in your primary hand with a quarterstaff in your off hand. The linked strike uses your chosen weapon. A spell stored in the off-hand staff releases when that staff scores a melee hit. On a normal full attack, the Two-Weapon Fighting feats govern your off-hand attacks.
 
+From development build **0.17.58-beta**, attacks with your chosen two-handed melee weapon take a −2 penalty while you wield it in one hand alongside a quarterstaff. The quarterstaff is exempt from the Grey Seer penalty. The penalty stacks with two-weapon fighting penalties and applies only once if you also have the titan fighter’s Giant Weapon Wielder feature.
+
 | Arcanist level | 1 | 5 | 10 | 15 | 20 |
 |---|---|---|---|---|---|
 | Normal base attack bonus | +0 | +2 | +5 | +7 | +10 |
@@ -2700,6 +2721,10 @@ Mark the enemy beside you and cast at an archer behind it. Even if the archer sa
 #### Storing a spell in your staff (from 0.17.40-beta)
 
 Equip an uncharged quarterstaff, open **Store a Spell in Your Staff** and choose one of your prepared arcanist spells or cantrips. You can charge it before or during combat. Charging takes a standard action at arcanist levels 1–14 and a swift action from level 15. The maximum slot level, including metamagic, is **half the spell’s caster level, rounded down**. Pay the spell slot and any material cost when charging. Cantrips use no slot. **From 0.17.44-beta, storing a spell costs 1 arcane reservoir point, including for cantrips.** An empty reservoir prevents a new charge. An already stored spell still fires on a staff hit at 0 points.
+
+From development build **0.17.57-beta**, unequipping the charged staff or switching to a different weapon set clears your stored spell so you can charge another staff. Loading an older save clears a charge tied to a stowed or missing staff. An implanted wand core keeps its remaining charges when you change equipment.
+
+From development build **0.17.56-beta**, hover over the charged quarterstaff in your inventory or inspect the Grey Seer's **Staff Spell Stored** effect. The **Stored spell** line names the spell, including charges from earlier saves.
 
 In development build **0.17.47-beta**, equip a quarterstaff at level 1 and click **Store a Spell in Your Staff** on the action bar to see eligible cantrips from your arcanist spellbook, including Ray of Frost and Acid Splash. You can choose a cantrip even with no eligible 1st-level spell prepared.
 
@@ -3132,6 +3157,8 @@ When the character feat and inscription apply to the same weapon category, count
 #### Receiving the weapon
 
 An exotic choice such as a fauchard is usable from level 1. If a hand is free, the weapon can be equipped immediately. Otherwise, find it in your inventory. Category proficiency lets you use other weapons of that type, but equip the ancestral item itself to use its inscriptions and spirit tactics.
+
+Starting with development build **0.17.54-beta**, loading a save or reapplying the bond feature preserves the existing weapon and its equipment slot. On an older save, a loose bonded weapon in party inventory is equipped once if the required hands are free and the wielder can use it. Weapons in another weapon set or in personal storage stay there.
 
 #### Pairing the weapon with its inscriptions
 
@@ -3760,6 +3787,7 @@ A planted standard holds that point for five rounds. From level 14 its accuracy 
 
 </details>
 
+
 ## Mana Shifter
 
 <details>
@@ -3795,5 +3823,73 @@ Learn fire, cold, electricity and acid at level 1. Activate one element to deal 
 Choose one eligible technique at levels 1, 6, 11 and 16. The options are Empower, Reach, Burning, Rime, Flare, Bolster, Piercing, Extend, Heighten, Intensify, Quicken, Persistent and Maximize. Mana replenishes on rest. Your maximum is 3 + half your shifter level + your Wisdom modifier, with a minimum of 1. Maximize spends one point on your next hit.
 
 At level 17, your mana crystal form can combine a learned Empower with an active element. At level 20, once per rest, perfect crystallization maximizes base natural weapon dice and your own elemental mutation dice for one round in crystal form. The archetype exchanges Track, Woodland Grace and the level 17 and 19 claw upgrades. Defensive Instinct, Shifter's Fury and level 13 claw damage remain available.
+
+</details>
+
+
+## Spellscribe
+
+<details>
+<summary><b>Spellscribe</b></summary>
+
+### Spellbook and training
+
+Choose Spellscribe under Bard. Intelligence governs a prepared arcane spellbook that uses the wizard spell list and daily slot progression. Learn higher spell levels at odd bard levels, reaching 9th-level spells at bard level 17. Copy scrolls into the book and prepare spells when resting. At level 1, Scribe Scrolls also lets you craft scrolls in camp.
+
+### Combat Transcription
+
+From level 1, whenever you witness an enemy complete a wizard spell of a level you can cast, roll Knowledge (Arcana) against DC 15 + its base wizard spell level. The check costs no action. Keep one spell in the margin of your book. On another success, you can keep your record or replace it. The record survives combat and expires on rest.
+
+To cast the recorded spell, expand an unused prepared spell of the same level and select its Combat Transcription entry. This spends the specific slot you opened. For instance, a level 5 Spellscribe who prepared Haste can record Fireball at DC 18 and spend the Haste slot on Fireball instead. Casting consumes the record. Your caster level, Intelligence and the spell's normal casting time apply. The margin records levels 1–9 and copies the base spell when an enemy uses metamagic.
+
+### Equipment and restrictions
+
+Light armor and bard shields follow the normal bard rules for arcane spell failure with this book. Spellscribes give up bardic performances, musical abilities and the use of instruments. They cannot learn new metamagic feats or apply previously learned ones to this spellbook. Metamagic rods work within their normal limits.
+
+</details>
+
+
+## Divine Vessel
+
+<details>
+<summary><b>Divine Vessel</b></summary>
+
+### Deity and channeling
+
+Choose Divine Vessel under Cleric, then choose a deity and two domains. Each domain grants its powers at the usual levels. Powers that used Wisdom for daily uses or save DCs use Charisma. The archetype gives up its cleric spellbook and slots. You must worship a deity with a registered alignment.
+
+Use the regular positive or negative channel buttons. Base uses per rest equal 3 + half cleric level (rounded down) + Charisma modifier, to a minimum of one. Each odd cleric level unlocks the next spell tier. Delivered spells use cleric level as caster level and a base save DC of 10 + spell level + Charisma modifier.
+
+| Tier | Always carried | Choose one at level-up |
+|---|---|---|
+| 1 | Bless | Shield of Faith, Protection from Alignment |
+| 2 | Resist Energy | Aid, Protection from Alignment (Communal) |
+| 3 | Protection from Energy | Prayer, Delay Poison (Communal) |
+| 4 | Death Ward | Freedom of Movement, Greater Magic Weapon |
+| 5 | Burst of Glory | Spell Resistance, Life Bubble |
+| 6 | True Seeing (Communal) | Mass Bear’s Endurance, Mass Bull’s Strength |
+| 7 | Greater choice | Circle of Clarity, Repulsion, Bestow Grace of the Champion |
+| 8 | Greater choice | A ward aura compatible with your deity, or Frightful Aspect |
+| 9 | Greater choice | Winds of Vengeance or an unlearned tier 7 or 8 option |
+
+**A normal channel costs one use.** Each unlocked tier from 1 through 6 contributes its fixed spell, your learned spell and the spells from both domains. A Fire and Healing vessel can send a Fireball at a designated foe while healing allies within 30 feet. Overlapping spells are delivered once. Use the channel settings to change a lower spell’s variant, such as the element for Resist Energy.
+
+**A greater channel costs two uses.** Open the greater spell menu, prepare one learned or domain spell of levels 7–9, then channel as usual. The next channel returns to its normal cost. Support spells reach every ally in range, including the caster. Offensive spells use their normal range and area, and a summoning spell summons once. Designate a foe or location as a free action. From level 20, once per combat you can ready the next standard-action healing channel as a swift action.
+
+### One-round deity blessings
+
+| Deity alignment | Benefit to recipients |
+|---|---|
+| Lawful good | +2 AC, including when standing alone |
+| Neutral good | Temporary hit points equal to the caster’s Charisma modifier (minimum 1) |
+| Chaotic good | +10-foot enhancement bonus to speed |
+| Lawful neutral | +2 CMD against all maneuvers |
+| True neutral | +1 on all saving throws |
+| Chaotic neutral | +2 on Reflex saves |
+| Lawful evil | +1d6 negative energy damage on each weapon or natural weapon hit |
+| Neutral evil | Acid, cold, electricity, fire and sonic resistance 5 each |
+| Chaotic evil | Weapon hits bypass up to 5 points of physical damage reduction |
+
+Starting at level 2, each recipient’s first successful weapon or natural attack within one round deals an extra 1d6 divine damage. This increases to 2d6 at level 10 and 3d6 at level 18. This damage does not multiply on a critical hit.
 
 </details>

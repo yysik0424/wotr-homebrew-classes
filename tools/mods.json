@@ -557,6 +557,60 @@
                               ]
     },
     {
+        "id":  "Spellscribe",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "refs":  [
+                     "Unity.TextMeshPro.dll"
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "Spellscribe.Blueprints::BuildAll"
+                              ]
+    },
+    {
+        "id":  "DivineVessel",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "refs":  [
+
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "DivineVessel.Blueprints::BuildAll"
+                              ]
+    },
+    {
         "id":  "Spiritsteel",
         "branch":  "mainline",
         "usesCommon":  true,
