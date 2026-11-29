@@ -3793,36 +3793,74 @@ A planted standard holds that point for five rounds. From level 14 its accuracy 
 <details>
 <summary><b>Mana Shifter</b></summary>
 
-### Character creation
+### At a glance
 
-In development build 0.18.0-beta, choose **Shifter**, then **Mana Shifter**. The base class requires *The Last Sarkorians* DLC.
+Available from development build 0.18.0-beta. Choose Shifter with *The Last Sarkorians* DLC. You fight with a magical beast’s body and attack routine. A hydra can carry cold on all five bites and entangle several enemies, or concentrate on one foe with larger natural weapon dice.
 
-### Aspects and forms
+| At character creation | What to choose |
+|---|---|
+| Base progression | d10 Hit Die, full base attack bonus and good Fortitude and Reflex saves. |
+| Key abilities | Strength supports ordinary melee natural attacks. Wisdom sets mutation save DCs, mana capacity and daily major forms. |
+| Beast aspect | Pick your first of ten beasts. By level 20 you know five. |
+| Element and technique | You learn fire, cold, electricity and acid together at level 1. Separately, pick **Empowering** or **Reaching Mutation** as the first of four techniques. |
 
-Choose one beast at levels 1, 5, 10, 15 and 20. The ten choices are hydra, Areshkagal's sphinx, purple worm, Wintersun beast bear, venomous giant spider, dweomercat, bulette, hodag, owlbear and unicorn. Each grants a minor aspect with a +2/+4/+6 scaling bonus at levels 1/8/15 and a major form available from level 4. Combine two minor forms at level 9, three at 14 and all five learned forms at 20.
+### What changes from Shifter
 
-Minor forms use the base shifter activation effect. Major forms use the creature's model and natural weapons.
+Magical beasts and their combined aspects replace the standard animal and chimeric aspects. You give up Track at 2, Woodland Grace at 3 and the claw upgrades at 17 and 19. You keep Defensive Instinct, Shifter’s Fury and claw progression through level 13.
+
+| Shifter level | What you gain |
+|---|---|
+| 1 | Use your first beast’s minor form and select an element to add damage to natural attacks. |
+| 4, 5, 6 | Take a learned beast’s major form at 4. Learn a second beast at 5 and a second technique at 6. |
+| 8, 9, 10, 11 | The scaling minor bonus reaches +4 at 8. Combine two minor forms at 9. Learn a third beast at 10 and a third technique at 11. |
+| 14, 15, 16 | Combine three minor forms at 14. Learn a fourth beast and gain the +6 minor bonus at 15. Pick the last technique at 16. |
+| 17 | Activate **Mana Crystal** to keep a learned Empowering Mutation active alongside one element. |
+| 20 | Learn a fifth beast, use minor and major forms at will, combine all five minor aspects and gain **Perfect Crystallization**. |
+
+### The ten magical beasts
+
+Activate a minor form as a swift action and end it as a free action. Before level 20, you have **3 + shifter level** minutes per day, spent in one-minute increments. Expand **Combine Beast Aspects**, choose the learned forms you want and activate the combination. The whole combination spends one minute together. A major form takes a standard action, normally lasts an hour and has **shifter level + Wisdom modifier** uses per day.
+
+The first bonus in each minor-form entry scales to +2/+4/+6 at levels 1/8/15. For instance, the level 8 owlbear grants +4 Strength and +2 to demoralize.
 
 | Beast | Minor form | Major form |
 |---|---|---|
 | Hydra | Initiative and one extra attack of opportunity per round | Five bites, each carrying the active element |
-| Sphinx | Intelligence, +2 Perception and Knowledge (Arcana) | See invisibility and try to dispel one beneficial spell once per rest |
+| Areshkagal’s sphinx | Intelligence, +2 Perception and Knowledge (Arcana) | See invisibility and try to dispel one beneficial spell once per rest |
 | Purple worm | Natural attack damage and 10-foot tremorsense | Grappling bite and venomous tail sting |
 | Wintersun beast bear | Constitution, +1d6 slashing on the second natural hit against each foe per round | Grapple with the forelimbs and bite |
 | Venomous giant spider | Dodge AC and venom on the first natural hit per round | Venomous bite and web |
-| Dweomercat | Wisdom and +2 on saves against hostile spells | Leap to the caster of a hostile spell that targets or catches you |
-| Bulette | Fortitude and +2 enhancement to natural armor | Leap into a group and trip enemies on landing |
+| Dweomercat | Wisdom and +2 on saves against hostile spells | Use a swift action to leap to a hostile caster whose spell targeted or caught you in the last round |
+| Bulette | Fortitude and +2 enhancement to natural armor | Leap to a foe within 30 feet, attempt to trip enemies within 10 feet of landing, then bite your chosen target |
 | Hodag | Dexterity and 1d6 piercing retaliation on the first incoming natural or unarmed melee hit per round | Hurl a foe after a successful charge |
-| Owlbear | Strength and +2 to demoralize | Claws, beak and an intimidating roar |
-| Unicorn | Charisma and +2 on saves against poison | Horn and hooves, with three healing touches per rest |
+| Owlbear | Strength and +2 to demoralize | Claws and beak, plus a roar to demoralize enemies within 30 feet |
+| Unicorn | Charisma and +2 on saves against poison | Horn and hooves. Three times per rest, heal yourself or an adjacent ally for 1d8 + shifter level (maximum +5) |
 
-### Elements and techniques
+### The thirteen metamorphic techniques
 
-Learn fire, cold, electricity and acid at level 1. Activate one element to deal +1d4 damage on each natural weapon hit, plus 1d4 per five shifter levels, up to 3d4 or 5d4 with Intensify.
+The first column shows the **first level at which you have a selection available** for that technique. You can spend a later pick on an earlier option. One of Burning, Rime and Flaring can be active at a time. A matching elemental hit attempts its save once per target per round. Purple worm, venomous giant spider or any one of the three elemental riders qualifies you for Heightening and Persistent. The base DC is **10 + half shifter level (rounded down) + Wisdom modifier**.
 
-Choose one eligible technique at levels 1, 6, 11 and 16. The options are Empower, Reach, Burning, Rime, Flare, Bolster, Piercing, Extend, Heighten, Intensify, Quicken, Persistent and Maximize. Mana replenishes on rest. Your maximum is 3 + half your shifter level + your Wisdom modifier, with a minimum of 1. Maximize spends one point on your next hit.
+| First pick | Technique | Effect on your attacks |
+|---|---|---|
+| 1 | Empowering | Toggle to increase natural weapon base damage dice by one size step. Before Mana Crystal at 17, activating Empowering switches off your element and vice versa. |
+| 1 | Reaching | Melee natural weapons gain 5 feet of reach. |
+| 6 | Burning | Fire or acid hit, Reflex save. On failure, the target takes 1d4 of the same element next round. |
+| 6 | Rime | Cold hit, Fortitude save. On failure, the target is entangled for 1 round. |
+| 6 | Flaring | Fire or electricity hit, Fortitude save. On failure, the target is dazzled for 1 round. |
+| 6 | Bolstering | On the first elemental hit each round, other enemies within 5 feet of the target take 2 damage of that element per elemental die. |
+| 6 | Piercing | Your mutation damage bypasses up to 5 points of energy resistance. Immunity still applies. |
+| 11 | Extending | Doubles the duration of Burning, Rime and Flaring effects. Requires one of the three. |
+| 11 | Heightening | +2 to form and mutation save DCs. Requires a form or mutation with a saving throw. |
+| 11 | Intensifying | Raises the elemental damage cap from 3d4 to 5d4 per hit. |
+| 11 | Quickening | Make one attack with your primary natural weapon against an enemy in reach as a swift action. |
+| 11 | Persistent | An enemy that succeeds on a form or mutation save must save a second time to resist. Requires a form or mutation with a saving throw. |
+| 16 | Maximizing | Spend a swift action and 1 mana to maximize base weapon and elemental mutation dice on your **next natural weapon hit**. |
 
-At level 17, your mana crystal form can combine a learned Empower with an active element. At level 20, once per rest, perfect crystallization maximizes base natural weapon dice and your own elemental mutation dice for one round in crystal form. The archetype exchanges Track, Woodland Grace and the level 17 and 19 claw upgrades. Defensive Instinct, Shifter's Fury and level 13 claw damage remain available.
+### Two combat examples
+
+**Level 6 hydra.** Take Reaching at 1 and Rime at 6. Activate cold and Rime, then bite with all five heads. Each hit adds 2d4 cold. If all five hit the same enemy, they add 10d4 cold before resistance, but that enemy rolls only one save against entanglement. Hitting a second enemy gives it a separate save.
+
+**Level 20 crystal.** Elemental damage starts at 1d4 and gains 1d4 every five levels, capped at 3d4 normally or 5d4 with Intensifying. In crystal form, use **Perfect Crystallization** as a swift action to maximize base weapon and elemental mutation dice on every natural hit for one round. With Intensifying, that is 20 elemental damage per hit before resistance. Perfect Crystallization has its own use once per rest. Ordinary Maximizing draws on mana equal to **3 + half shifter level (rounded down) + Wisdom modifier** per rest, minimum 1.
 
 </details>
 
@@ -3832,19 +3870,48 @@ At level 17, your mana crystal form can combine a learned Empower with an active
 <details>
 <summary><b>Spellscribe</b></summary>
 
-### Spellbook and training
+### At a glance
 
-Choose Spellscribe under Bard. Intelligence governs a prepared arcane spellbook that uses the wizard spell list and daily slot progression. Learn higher spell levels at odd bard levels, reaching 9th-level spells at bard level 17. Copy scrolls into the book and prepare spells when resting. At level 1, Scribe Scrolls also lets you craft scrolls in camp.
+A bard archetype available from development build 0.19.0-beta. Prepare wizard spells at rest and keep one spare line in your grimoire for a spell you witness in combat. When your turn comes, you can still cast the Haste you prepared for the front line or spend that slot on the Fireball you just saw.
 
-### Combat Transcription
+| At character creation | What matters |
+|---|---|
+| Key abilities | **Intelligence** governs spell save DCs and bonus slots. **Knowledge (Arcana)** is the skill you roll to transcribe a spell in combat. |
+| What you keep | The bard’s d8 Hit Die, three-quarter base attack progression, good Reflex and Will saves, Bardic Knowledge, Lore Master and bard talents at levels 2, 6, 10, 14 and 18. |
+| Level 1 exchange | Give up spontaneous bard spellcasting, bard cantrips and the performance line. Gain an Intelligence-based grimoire, wizard cantrips, Scribe Scrolls and Combat Transcription. |
 
-From level 1, whenever you witness an enemy complete a wizard spell of a level you can cast, roll Knowledge (Arcana) against DC 15 + its base wizard spell level. The check costs no action. Keep one spell in the margin of your book. On another success, you can keep your record or replace it. The record survives combat and expires on rest.
+### Growing and preparing your grimoire
 
-To cast the recorded spell, expand an unused prepared spell of the same level and select its Combat Transcription entry. This spends the specific slot you opened. For instance, a level 5 Spellscribe who prepared Haste can record Fireball at DC 18 and spend the Haste slot on Fireball instead. Casting consumes the record. Your caster level, Intelligence and the spell's normal casting time apply. The margin records levels 1–9 and copies the base spell when an enemy uses metamagic.
+At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A character with Intelligence 20 starts with eight. Each later bard level adds two spells of levels you can cast. The table gives your base daily slots before bonus slots from Intelligence.
 
-### Equipment and restrictions
+| Bard level | Highest spell level | Base slots, starting at 1st level | Transcription DC at highest tier |
+|---|---:|---|---:|
+| 1 | 1 | 1 | 16 |
+| 3 | 2 | 2 / 1 | 17 |
+| 5 | 3 | 3 / 2 / 1 | 18 |
+| 7 | 4 | 4 / 3 / 2 / 1 | 19 |
+| 9 | 5 | 4 / 4 / 3 / 2 / 1 | 20 |
+| 11 | 6 | 4 / 4 / 4 / 3 / 2 / 1 | 21 |
+| 13 | 7 | 4 / 4 / 4 / 4 / 3 / 2 / 1 | 22 |
+| 15 | 8 | 4 / 4 / 4 / 4 / 4 / 3 / 2 / 1 | 23 |
+| 17 | 9 | 4 / 4 / 4 / 4 / 4 / 4 / 3 / 2 / 1 | 24 |
+| 20 | 9 | 4 at each level from 1st to 9th | 24 |
 
-Light armor and bard shields follow the normal bard rules for arcane spell failure with this book. Spellscribes give up bardic performances, musical abilities and the use of instruments. They cannot learn new metamagic feats or apply previously learned ones to this spellbook. Metamagic rods work within their normal limits.
+**Learning a spell permanently.** Pick it at level-up or copy an eligible wizard scroll into your grimoire from the inventory. Assign learned spells to slots in your spellbook, then finish resting to prepare them. Your level 1 bonus feat **Scribe Scrolls** lets you craft scrolls in camp.
+
+### How to use Combat Transcription
+
+1. **Watch the caster.** While conscious in combat, see an enemy successfully cast a spell. You make a Knowledge (Arcana) check at no action cost. The spell must be on the wizard list, of a level you can cast, from 1st to 9th. Blindness or total concealment prevents you from witnessing it.
+2. **Keep one entry.** The check is **DC 15 + the spell’s base wizard level**. Your first success fills the margin automatically. On a different success, choose **Record new spell** or **Keep current spell**. Enemy metamagic is stripped. When a spell has distinct variants, such as a choice of element, you record the variant you saw.
+3. **Pick the slot to spend.** Expand an **unused prepared spell of the same level** on the action bar. Select the **Combat Transcription** entry showing the prepared spell and slot number. You cast with your own caster level and Intelligence, using the recorded spell’s normal action. Casting spends that slot and clears the margin. The spell’s base save DC against enemies is 10 + spell level + your Intelligence modifier.
+
+**Level 5 example.** With Intelligence 20, you prepare Haste in your base 3rd-level slot and your bonus slot. You pass DC 18 to record an enemy Fireball. Choose the second Haste slot’s transcription entry to cast Fireball and keep the first Haste for an ally. If you cast the first Haste normally, the Fireball stays in the margin for the next encounter. Completing a rest clears the margin. Permanently learned spells stay in your grimoire.
+
+### Equipment, feats and multiclassing
+
+- For this book, light armor, bucklers, light shields and heavy shields enjoy the usual bard exemption from arcane spell failure. Other classes’ books follow their own armor rules.
+- You give up performances such as Inspire Courage, Fascinate and Dirge of Doom, as well as musical abilities and playing instruments. Bard talents and knowledge features continue to advance.
+- After taking Spellscribe, you cannot learn new metamagic feats through multiclassing or bonus feat selections. Previously learned metamagic feats cannot modify this grimoire’s spells. **Metamagic rods** work within their normal spell-level and charge limits.
 
 </details>
 
@@ -3854,29 +3921,59 @@ Light armor and bard shields follow the normal bard rules for arcane spell failu
 <details>
 <summary><b>Divine Vessel</b></summary>
 
-### Deity and channeling
+### At a glance
 
-Choose Divine Vessel under Cleric, then choose a deity and two domains. Each domain grants its powers at the usual levels. Powers that used Wisdom for daily uses or save DCs use Charisma. The archetype gives up its cleric spellbook and slots. You must worship a deity with a registered alignment.
+A Charisma-based cleric available from development build 0.19.0-beta. A vessel with the Fire and Healing domains can heal nearby allies and send a Fireball into enemy ranks with the same channel. Your deity determines the blessing allies receive. Your two domains determine which spells accompany a channel.
 
-Use the regular positive or negative channel buttons. Base uses per rest equal 3 + half cleric level (rounded down) + Charisma modifier, to a minimum of one. Each odd cleric level unlocks the next spell tier. Delivered spells use cleric level as caster level and a base save DC of 10 + spell level + Charisma modifier.
+| At character creation | What matters |
+|---|---|
+| Base progression | d8 Hit Die, three-quarter base attack bonus and good Fortitude and Will saves. |
+| Key ability | Charisma sets channel uses and the save DCs of delivered spells. Powers from your two chosen domains also use Charisma for daily uses and save DCs that normally depend on Wisdom. |
+| Level 1 choices | Choose a deity with a registered alignment, two domains it allows and one 1st-tier supporting spell. Use the regular positive or negative channel buttons. |
+| What you give up | The cleric spellbook, orisons, normal and domain spell slots, and spontaneous cure or inflict conversion. |
+| What you keep | The healing and damage of your native channel, plus both domains’ own powers. Active domain powers can be used separately at their normal levels, with their own actions and resources. |
 
-| Tier | Always carried | Choose one at level-up |
-|---|---|---|
-| 1 | Bless | Shield of Faith, Protection from Alignment |
-| 2 | Resist Energy | Aid, Protection from Alignment (Communal) |
-| 3 | Protection from Energy | Prayer, Delay Poison (Communal) |
-| 4 | Death Ward | Freedom of Movement, Greater Magic Weapon |
-| 5 | Burst of Glory | Spell Resistance, Life Bubble |
-| 6 | True Seeing (Communal) | Mass Bear’s Endurance, Mass Bull’s Strength |
-| 7 | Greater choice | Circle of Clarity, Repulsion, Bestow Grace of the Champion |
-| 8 | Greater choice | A ward aura compatible with your deity, or Frightful Aspect |
-| 9 | Greater choice | Winds of Vengeance or an unlearned tier 7 or 8 option |
+### Channel spells by level
 
-**A normal channel costs one use.** Each unlocked tier from 1 through 6 contributes its fixed spell, your learned spell and the spells from both domains. A Fire and Healing vessel can send a Fireball at a designated foe while healing allies within 30 feet. Overlapping spells are delivered once. Use the channel settings to change a lower spell’s variant, such as the element for Resist Energy.
+Tiers 1–6 each add the **fixed spell, one supporting spell you learn and the spells from both domains** to every normal channel. At tiers 7–9, the greater spells you learn and the greater spells of both domains share one list. You can add **one** of them to a channel. A spell that appears on multiple lists is delivered once.
 
-**A greater channel costs two uses.** Open the greater spell menu, prepare one learned or domain spell of levels 7–9, then channel as usual. The next channel returns to its normal cost. Support spells reach every ally in range, including the caster. Offensive spells use their normal range and area, and a summoning spell summons once. Designate a foe or location as a free action. From level 20, once per combat you can ready the next standard-action healing channel as a swift action.
+| Cleric level | Spell tier | Fixed spell | Choose one at level-up |
+|---:|---:|---|---|
+| 1 | 1 | Bless | Shield of Faith, Protection from Alignment |
+| 3 | 2 | Resist Energy | Aid, Protection from Alignment (Communal) |
+| 5 | 3 | Protection from Energy | Prayer, Delay Poison (Communal) |
+| 7 | 4 | Death Ward | Freedom of Movement, Greater Magic Weapon |
+| 9 | 5 | Burst of Glory | Spell Resistance, Life Bubble |
+| 11 | 6 | True Seeing (Communal) | Mass Bear’s Endurance, Mass Bull’s Strength |
+| 13 | 7 | — | Circle of Clarity, Repulsion, Bestow Grace of the Champion |
+| 15 | 8 | — | An eligible ward from Holy Aura, Unholy Aura, Shield of Law and Cloak of Chaos, or Frightful Aspect |
+| 17 | 9 | — | Winds of Vengeance or one unlearned tier 7 or 8 option |
 
-### One-round deity blessings
+Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allows Holy Aura and Shield of Law. A true neutral deity allows any axis that does not oppose the worshipper’s own alignment.
+
+### How to channel
+
+1. **Set the lower spell variants.** Open **Choose Channel Spell Forms** to select an element or form for each eligible spell. Resist Energy and Protection from Energy default to fire. Protection from Alignment defaults to evil. Change Resist Energy to acid, for example, and it keeps that choice until you change it again.
+2. **Aim your attacks and summons.** Use **Designate Channel Target** as a free action to mark a foe or a location. Target yourself to clear it. With no mark, the closest visible enemy in combat takes priority. With no target for a summon, it appears at your position. A lower attack with no legal target is skipped while the supporting spells still go out.
+3. **Choose how many uses to spend.** Press a normal channel button to spend **one use** and deliver all lower spells. Select a spell under **Prepare Greater Channel Spell**, then channel to spend **two uses total** in the same action. The greater selection clears after delivery. Use **Clear Greater Spell** to drop it beforehand. If the prepared greater attack has no legal target, designate one or clear the spell to channel.
+
+| Spell type | Where it goes |
+|---|---|
+| Buffs and healing | To allies within 30 feet, including the caster, animal companions and allied summons. Touch buffs such as Death Ward also reach these recipients. |
+| Attacks, debuffs and ground effects | Resolve once, using the spell’s normal range, line of sight and area. Prayer aids your allies and also debuffs enemies in its original area. |
+| Summons | Produce the spell’s normal number of creatures once at the chosen location. |
+
+### Uses per rest and a combat example
+
+Base uses per rest equal **3 + half cleric level (rounded down) + Charisma modifier**, minimum one. The native **Extra Channel** feat adds two uses to the same pool. Delivered spells use cleric level as caster level and a base save DC of **10 + spell tier + Charisma modifier**.
+
+**Level 17, Charisma 18, Fire and Healing domains.** Start with 15 uses. Designate an enemy group and channel normally. Among the lower spells, Fireball fires once at the marked location and Heal reaches nearby allies. You have 14 uses left. Prepare **Mass Heal** and channel again. The same lower spells go out together with Mass Heal, leaving 12 uses. A third channel without a greater spell spends one and leaves 11.
+
+**At level 20**, once per combat, activate **Ready Swift Channel** to use your next standard-action healing channel as a swift action. You can spend your standard action elsewhere that turn. The channel still costs one use, or two with a greater spell.
+
+### Deity blessings and Hallowed Strikes
+
+These blessings last **one round** on allies in range. They follow the deity’s alignment. For example, a neutral good cleric of Iomedae grants the lawful good +2 AC blessing.
 
 | Deity alignment | Benefit to recipients |
 |---|---|
@@ -3890,6 +3987,6 @@ Use the regular positive or negative channel buttons. Base uses per rest equal 3
 | Neutral evil | Acid, cold, electricity, fire and sonic resistance 5 each |
 | Chaotic evil | Weapon hits bypass up to 5 points of physical damage reduction |
 
-Starting at level 2, each recipient’s first successful weapon or natural attack within one round deals an extra 1d6 divine damage. This increases to 2d6 at level 10 and 3d6 at level 18. This damage does not multiply on a critical hit.
+**Hallowed Strikes** applies regardless of deity. Each recipient’s first successful weapon or natural attack within one round adds **1d6** divine damage at level 2, **2d6** at 10 and **3d6** at 18. This damage does not multiply on a critical hit. If an archer blessed by a level 10 lawful evil vessel lands two arrows that round, the first adds 2d6 divine and 1d6 negative energy damage. The second adds 1d6 negative energy damage. Another ally still gets 2d6 divine damage on their own first hit.
 
 </details>
