@@ -12,8 +12,8 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 
 | No | Archetype | Base class | What it does | Needs |
 |---|---|---|---|---|
-| 1 | [Pack Warden](#pack-warden) | Hunter | Commands a pack: entering combat on foot or mounted calls one auxiliary at level 7 and two at level 13, and pack-only spell effects replace spellcasting | — |
-| 2 | [Phantom Blade](#phantom-blade) | Fighter | A guardian phantom strikes alongside you and absorbs 25% of the damage you take | — |
+| 1 | [Pack Warden](#pack-warden) | Hunter | Auxiliaries join at levels 7 and 13. In development build 0.19.11-beta, two of five pack aspects can be active from hunter level 15. | — |
+| 2 | [Phantom Blade](#phantom-blade) | Fighter | A guardian phantom adds force strikes to your melee attacks. In the development build, damage sharing is removed and fist damage grows from 1d4 at fighter level 3 to 2d6 at level 15, adding your Charisma modifier on each hit. | — |
 | 3 | [Blast Magus](#blast-magus) | Magus | Picks an element, fires blasts with Intelligence and detonates them through weapon hits | *KineticistElementsExpanded* (optional: 5 more elements) |
 | 4 | [Spellfist](#spellfist) | Brawler | Unarmed brawler who casts up to 6th-level magus spells from chosen schools | **BrawlerClassWrath** |
 | 5 | [Golemancer](#golemancer) | Alchemist | Builds a golem tank, changes its material, and later wears it | DLC 3 |
@@ -180,7 +180,7 @@ Every Hunter feature not listed here is kept as in the base game, including Hunt
 | Level | Feature | Effect |
 |---|---|---|
 | 1 | Pack's Main Animal Companion | Choose one of the base-game animal companions whose base size is Medium or larger. Its advancement, the mount toggle and the animal companion archetype choice work as for a base Hunter |
-| 1 | Aspects of the Pack | Two toggles, Fierce Aspect and Tough Aspect. The active aspect gives the main companion and every auxiliary a bonus equal to your Wisdom modifier. Switching is a free action with no limit |
+| 1 | Aspects of the Pack | Choose Fierce, Tough, Swift, Indomitable or Keen for your main companion and auxiliaries. Switching is a free action with no limit |
 | 4 | Tandem Executioner base feature | The base feature a Tandem Executioner receives at level 4, which the techniques below build on |
 | 4 | Tandem Executioner technique (1st) | Pick one technique from the Tandem Executioner list |
 | 4 | Pack Empowerment (1st) | Pick one pack empowerment, at this point from the six that correspond to Hunter spells of levels 1–2. Each one you pick can be used twice per day as a move action |
@@ -190,10 +190,10 @@ Every Hunter feature not listed here is kept as in the base game, including Hunt
 | 10 | Pack Empowerment (2nd) | One not yet chosen from the seven up to Hunter spell level 3 |
 | 13 | Call the Pack | A second auxiliary joins the pack |
 | 13 | Tandem Executioner technique (4th) | |
+| 15 | Dual Aspects | Any two of the five pack aspects can be active together |
 | 16 | Tandem Executioner technique (5th) | |
 | 16 | Pack Empowerment (3rd) | One not yet chosen from all ten, up to Hunter spell level 5 |
 | 19 | Tandem Executioner technique (6th) | |
-| 20 | Both Aspects | Fierce Aspect and Tough Aspect can be active at the same time |
 
 ### Abilities in detail
 
@@ -238,13 +238,16 @@ An auxiliary must reach the target with its own melee weapon before it can join 
 
 #### Aspects of the Pack
 
-- **Activation**: two toggles. Turning one on or off is a free action with no limit on uses. They cost no resource and resting does not turn them off.
-- **Fierce Aspect**: the main companion and the auxiliaries gain a bonus on attack and damage rolls equal to your Wisdom modifier.
+- **Activation**: five toggles as of 0.19.11-beta. Turning one on or off is a free action with no limit on uses. They cost no resource and resting does not turn them off.
+- **Fierce Aspect**: the main companion and the auxiliaries gain a bonus on attack damage equal to your Wisdom modifier.
+- **Keen Aspect**: your main companion and auxiliaries add your Wisdom modifier to attack rolls. From hunter level 15, activating Keen and Fierce together adds the bonus to both attack rolls and damage.
 - **Tough Aspect**: the main companion and the auxiliaries gain an AC bonus equal to your Wisdom modifier. Each auxiliary also receives temporary hit points equal to your Wisdom modifier × Hunter level, once, when it appears.
-- A Wisdom modifier of 0 or lower gives a bonus of 0. It never becomes a penalty.
+- **Swift Aspect**: the pack gains 10 feet of movement speed regardless of your Wisdom.
+- **Indomitable Aspect**: the pack adds your Wisdom modifier to Fortitude, Reflex and Will saving throws.
+- For the aspects that scale with Wisdom, a modifier of 0 or lower gives a bonus of 0. It never becomes a penalty.
 - The bonuses are untyped and stack.
-- You yourself gain nothing from either aspect.
-- Through level 19 only one aspect can be active; turning one on turns the other off. Both Aspects at level 20 lets you run the two together.
+- You yourself gain nothing from these aspects.
+- Through hunter level 14 only one aspect can be active; turning one on turns the other off. Dual Aspects at hunter level 15 lets you run any two. Activating a third switches off the oldest active aspect.
 - The Tough Aspect's temporary hit points are granted only if Tough Aspect is active at the moment the auxiliary appears. Switching to Tough Aspect in the middle of a fight does not grant them, and lost temporary hit points are never refilled.
 - If the main companion is revived or joins in the middle of a fight, the active aspect is applied to it again.
 
@@ -311,7 +314,7 @@ You gain the Tandem Executioner’s base feature at level 4 and choose technique
 
 ### Resources
 
-- Call the Pack and both aspects are unlimited. A fallen auxiliary returns at once in the next combat, so there is no recall delay either.
+- Call the Pack and all five aspects are unlimited. A fallen auxiliary returns at once in the next combat, so there is no recall delay either.
 - **Pack Empowerment**: 2 uses per day for each chosen ability, counted separately, returning on rest. The number does not grow with Hunter level or ability scores.
 
 ### Compatibility and notes
@@ -353,7 +356,7 @@ You gain the Tandem Executioner’s base feature at level 4 and choose technique
 
 ### Overview
 
-The Phantom Blade is a fighter bound to a Guardian Phantom. You fight in melee as usual while a shadowy figure overlapping your body drives force fists into whatever you attack. The same phantom soaks 25% of the damage you take into its own absorption pool. The pool refills when you finish a rest or gain a level. Ghost Slash, your ranged attack, does not draw on it: it shares daily uses with Guardian Phantom Full Assault. In exchange you give up bravery, armor training and armor mastery; bonus feats, weapon training and weapon mastery are untouched.
+The Phantom Blade is a fighter bound to a Guardian Phantom. You fight in melee as usual while a shadowy figure overlapping your body drives force fists into whatever you attack. In development build 0.19.6-beta the fighter takes incoming damage directly. Ghost Slash shares daily uses with Guardian Phantom Full Assault. In exchange you give up bravery, armor training and armor mastery; bonus feats, weapon training and weapon mastery are untouched.
 
 ### What you give up
 
@@ -369,9 +372,9 @@ Fighter bonus feats (levels 1, 2, 4, 6, … 20), Weapon Training (5, 9, 13, 17),
 
 | Level | Feature | Effect |
 |---|---|---|
-| 2 | Phantom Blade — the Guardian Phantom and its absorption pool | Grants the Manifest Guardian Phantom toggle (free action, no cost, on by default). While it is manifest, the pool takes 25% of the damage you would suffer. Pool maximum = Phantom Blade level × Charisma modifier (minimum 1) × 2. The pool refills only when you finish a rest or gain a level |
+| 2 | Phantom Blade | Grants Manifest Guardian Phantom, a free-action toggle that starts active and has no cost. |
 | 3 | Guardian Phantom Rush — once per round | When one of your melee attacks hits, the phantom strikes the same target once with its fist. Up to 1 time per round. Damage = fist dice + Charisma modifier, force |
-| 5 | Ghost Slash: 1 Projectile | Standard action, 30 ft., 1 force projectile (ranged touch). Usable Charisma modifier times per day (minimum 1). Does not spend the absorption pool |
+| 5 | Ghost Slash: 1 Projectile | Standard action, 30 ft., 1 force projectile (ranged touch). Usable Charisma modifier times per day (minimum 1). |
 | 6 | Guardian Phantom Ranged Guard | +2 AC against ranged attacks while the phantom is manifest |
 | 7 | Guardian Phantom Rush — twice per round | The per-round limit rises to 2 (still one blow per attack) |
 | 10 | Ghost Slash: 2 Projectiles | Ghost Slash fires 2 projectiles |
@@ -389,18 +392,8 @@ Fighter bonus feats (levels 1, 2, 4, 6, … 20), Weapon Training (5, 9, 13, 17),
 #### Manifest Guardian Phantom
 
 - A toggle. Turning it on or off is a free action, it costs nothing, and it stays on through rest. It is already on when you gain it at level 2.
-- Rush, absorption, Ranged Guard, Ghost Slash and Full Assault all work **only while the phantom is manifest**.
+- Rush, Ranged Guard, Ghost Slash and Full Assault all work **only while the phantom is manifest**.
 - While manifest, a shadowy figure overlaps your character, follows you, swings along with Rush and Full Assault, and on a Ghost Slash dashes up to the target, swings and returns. When you walk, it plays a walking animation at your speed. It is purely cosmetic: it cannot be selected or attacked, takes no part in combat, does not block movement and is never written to your save. It hides when you are stealthed or invisible.
-
-#### Absorption pool (Phantom Blade Absorption Pool)
-
-- While the phantom is manifest, the pool takes **25%** of the damage you would suffer. The absorbed amount is rounded down and can never exceed what is left in the pool.
-- Absorption applies to the damage that remains **after** damage reduction, resistances and immunities.
-- Pool maximum = Phantom Blade level × Charisma modifier (minimum 1) × 2. Example: level 10 with a +4 Charisma modifier gives 80.
-- The pool refills only when you finish a rest or gain a level. It does not refill when combat ends.
-- When the pool is empty, only absorption stops. The phantom stays manifest and Rush keeps working.
-- Damage that ignores damage reduction is not absorbed.
-- Every absorption writes a line to the combat log — "The phantom absorbed N damage (pool left M)" — and shows "Absorb N" over your character's head.
 
 #### Guardian Phantom Rush
 
@@ -436,7 +429,7 @@ A fighter's number of attacks grows at about the same levels as the limit does, 
 
 - Ranged attacks never trigger it.
 - Damage per blow: fist dice + Charisma modifier, **force** damage. Confirmed critical hits apply the fist's multiplier.
-- The fist dice follow your fighter level at the moment of the strike and match the monk's unarmed strike table for a Medium creature, regardless of your own size.
+- As of 0.19.8-beta, Rush starts at 1d4 at fighter level 3. Its dice improve every three fighter levels, reaching a Medium greatsword’s 2d6 at level 15. Full Assault uses the same fist dice. Each blow then deals 2d6 + your Charisma modifier, regardless of your size.
 - From level 10, your sneak attack and other precision damage are not added to the touch blows.
 - The phantom's fists never trigger Rush themselves.
 - Attacks of opportunity count as melee attacks and use up that round's follow-ups.
@@ -446,24 +439,22 @@ A fighter's number of attacks grows at about the same levels as the limit does, 
 
 | Fighter level | Blows per round | Fist dice | Mode |
 |---|---|---|---|
-| 3 | 1 | 1d6 | Rides on your hits |
-| 4–6 | 1 | 1d8 | Rides on your hits |
-| 7 | 2 | 1d8 | Rides on your hits |
-| 8–9 | 2 | 1d10 | Rides on your hits |
-| 10 | 2 | 1d10 | Touch attack per attack |
-| 11 | 3 | 1d10 | Touch attack per attack |
-| 12–14 | 3 | 2d6 | Touch attack per attack |
-| 15 | 4 | 2d6 | Touch attack per attack |
-| 16–18 | 4 | 2d8 | Touch attack per attack |
-| 19 | 5 | 2d8 | Touch attack per attack |
-| 20 | 5 | 2d10 | Touch attack per attack |
+| 3–5 | 1 | 1d4 | Rides on your hits |
+| 6 | 1 | 1d6 | Rides on your hits |
+| 7–8 | 2 | 1d6 | Rides on your hits |
+| 9 | 2 | 1d8 | Rides on your hits |
+| 10 | 2 | 1d8 | Touch attack per attack |
+| 11 | 3 | 1d8 | Touch attack per attack |
+| 12–14 | 3 | 1d10 | Touch attack per attack |
+| 15–18 | 4 | 2d6 | Touch attack per attack |
+| 19–20 | 5 | 2d6 | Touch attack per attack |
 
 #### Ghost Slash
 
 - Standard action. A supernatural ability, so spell resistance does not apply. Usable only while the phantom is manifest.
 - Hurls force projectiles at one enemy within 30 feet. When it fires several, they all go to the same target.
 - Each projectile makes its own **ranged touch attack** with base attack bonus + **Charisma** modifier (not Dexterity).
-- Damage per projectile: the same fist dice as Rush + Charisma modifier, force. It crits like a ray (20 / ×2).
+- Damage per projectile: the Medium monk unarmed dice for your fighter level + your Charisma modifier, as force damage. The dice reach 2d8 at level 16 and 2d10 at level 20. It crits like a ray (20 / ×2).
 - Sneak attack and other precision damage apply to only one projectile per use.
 - Uses: **Charisma modifier times per day (minimum 1)**, one per use. They are restored by rest and on level-up. It cannot be used when no uses remain.
 - Ghost Slash gains the daily uses at fighter level 5. Guardian Phantom Full Assault draws from the same uses starting at level 15. Each Ghost Slash costs one use regardless of projectile count.
@@ -510,10 +501,9 @@ None
 
 | Resource | Maximum | Restored |
 |---|---|---|
-| Phantom Blade Absorption Pool | Phantom Blade (fighter) level × Charisma modifier (minimum 1) × 2 | On rest and on level-up. Not when combat ends |
 | Guardian technique uses (Ghost Slash and Guardian Phantom Full Assault) | Charisma modifier (minimum 1) in total, one per activation of either technique | On rest and on level-up |
 
-With a +5 Charisma modifier, two Ghost Slashes leave three Full Assaults. The separate absorption pool tracks damage prevented and reports its remaining points in the combat log.
+With a +5 Charisma modifier, two Ghost Slashes leave three Full Assaults.
 
 ### Compatibility and notes
 
@@ -523,12 +513,9 @@ The Guardian Phantom’s lower-body smoke uses a separate fade on particle mater
 - **Ghost Slash projectile look**: Ghost Slash borrows the projectile of the base-game spell Ray of Enfeeblement and hides only the flight of projectiles fired by a Phantom Blade's Ghost Slash. Ray of Enfeeblement cast by anyone else looks as usual. Because the game reuses projectile visuals, the mod checks every Ray of Enfeeblement projectile once, whoever fired it, and restores any that it left hidden.
 - **Engine patch**: for the phantom's walking animation, this archetype adds one Harmony patch (a prefix and a postfix) to the unit animation update. It does nothing for any unit other than the phantom. Another mod that changes the same update may affect the phantom's walking animation only. If the patch is not applied, the mod log shows one error line and only the walking animation stops; the phantom's position and all ability rules are unaffected.
 - **TabletopTweaks-Base**: if its Advanced Armor Training option has rearranged the fighter progression, the Phantom Blade recognises that layout and removes everything that sits in those slots. If it meets a fighter progression that is neither the base game's nor TabletopTweaks' (another mod has moved or removed armor training at levels 3, 7, 11 or 15, bravery, or armor mastery), the archetype is not registered and will not appear in the archetype list.
-- **Multiclassing and prestige classes**: The Rush limit, fist dice, Ghost Slash, Ranged Guard and the pool size all look at **fighter levels** only. Levels in other classes help only through base attack bonus, which the phantom uses for its attack rolls.
-- **Characters from an earlier version**: Guardian Phantom Refill, formerly gained at level 10 (pool refill when combat ends), has been removed. A character who already has it keeps it as a hidden feature with no effect.
+- **Multiclassing and prestige classes**: The Rush limit, fist dice, Ghost Slash and Ranged Guard all look at **fighter levels** only. Levels in other classes help only through base attack bonus, which the phantom uses for its attack rolls.
+Existing Phantom Blades discard the retired absorption resource on area load.
 - **Beyond level 20**: if your fighter level somehow exceeds 20, Rush, fist dice and Ghost Slash stay at their level-20 values.
-- **Difficulty multipliers**: the pool is charged in damage **before** the difficulty's damage multiplier. On difficulties where incoming damage is scaled, the points drained from the pool and the hit points actually saved can differ.
-- **Combat log**: absorption lines appear on the log's "All" tab, not on the "Combat" tab.
-- **Damage previews**: predicted damage in tooltips is shown before absorption.
 - **Other stat-replacement effects**: at levels 3–9 the Rush fist adds Charisma to damage, but if you have another effect that swaps in a higher ability score for weapon damage, the engine may apply that one instead, as it would for any attack.
 - **Turn-based mode**: a "round" for Rush is your own action cycle in real time, and begins at the start of your turn in turn-based mode.
 
