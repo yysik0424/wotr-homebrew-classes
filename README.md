@@ -3827,6 +3827,8 @@ Available from development build 0.18.0-beta. Choose Shifter with *The Last Sark
 | Beast aspect | Pick your first of ten beasts. By level 20 you know five. |
 | Element and technique | You learn fire, cold, electricity and acid together at level 1. Separately, pick **Empowering** or **Reaching Mutation** as the first of four techniques. |
 
+From development build 0.19.17-beta, expand **Metamorphic Techniques** in the abilities panel to see the four elements and this character’s learned techniques. Reaching, Bolstering, Piercing, Extending, Heightening, Intensifying and Persistent start enabled. Select a technique to toggle its effect. Hover over the icon to see **On** or **Off** beside its name. In NWN2 QuickCast, right-click the parent button to open the list. Quickening and Maximizing are activated from the same menu.
+
 The active elemental mutation lights up on the action bar. Its icon appears among the character’s active effects as **Active Element** with the element’s name. Select a different element to switch, or press the lit button again to turn it off.
 
 ### What you give up
