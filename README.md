@@ -240,7 +240,7 @@ An auxiliary must reach the target with its own melee weapon before it can join 
 
 - **Activation**: five toggles as of 0.19.11-beta. Turning one on or off is a free action with no limit on uses. They cost no resource and resting does not turn them off.
 - **Fierce Aspect**: the main companion and the auxiliaries gain a bonus on attack damage equal to your Wisdom modifier.
-- **Keen Aspect**: your main companion and auxiliaries add your Wisdom modifier to attack rolls. From hunter level 15, activating Keen and Fierce together adds the bonus to both attack rolls and damage.
+- **Keen Aspect**: at Pack Warden level 1, your main companion and auxiliaries can add your Wisdom modifier to attack rolls. Development build 0.19.14-beta restores missing aspects from older saves when an area loads. From hunter level 15, activating Keen and Fierce together adds the bonus to both attack rolls and damage.
 - **Tough Aspect**: the main companion and the auxiliaries gain an AC bonus equal to your Wisdom modifier. Each auxiliary also receives temporary hit points equal to your Wisdom modifier × Hunter level, once, when it appears.
 - **Swift Aspect**: the pack gains 10 feet of movement speed regardless of your Wisdom.
 - **Indomitable Aspect**: the pack adds your Wisdom modifier to Fortitude, Reflex and Will saving throws.
@@ -3434,7 +3434,7 @@ After seasons spent hunting side by side, a turn of the hawk’s wing is enough 
 
 Let the wolf drive prey into the open, send the hawk in from its blind side, then loose an arrow as the target turns. The hawk responds to your commands and attacks. You can position your companion on the ground and choose a different enemy for the hawk to dive on this round.
 
-From development build 0.19.12-beta the hawk perches on your left shoulder while you stand or travel. It launches for a talon strike and returns to your shoulder even if you move. It flies quietly and stays outside the selection outline when you click the ranger.
+Development build 0.19.14-beta fixes the position of the hawk’s model in the field. The hawk perches on your left shoulder while you stand or travel. It launches for a talon strike and returns to your shoulder even if you move. It flies quietly and stays outside the selection outline when you click the ranger.
 
 As of 0.19.5-beta, the hunting hawk has half the wingspan and body length it had at the same level in earlier builds. It still grows as the ranger gains levels.
 
