@@ -3353,6 +3353,14 @@ From development build 0.19.15-beta, select the deathdealer and open the invento
 | Blinding, Stinky, Stun, Confusion, or Paralyzing Bomb | The enemy rolls the bomb’s original saving throw. |
 | Corrosion Bomb | The enemy makes a Fortitude save or takes 6d6 acid damage. Leaves no acid pool. |
 
+Development build 0.19.16-beta also supports three potions made in Wilcer Garms’s Crafting System workshop. The coating uses the caster level and spell level of the crafted bottle.
+
+| Crafted potion | Effect on hit |
+|---|---|
+| Ray of Enfeeblement (1st level) | A successful Fortitude save halves the Strength penalty. Repeated hits retain the strongest penalty. |
+| Ray of Sickening (1st level) | A failed Fortitude save leaves the enemy sickened. |
+| Poison (3rd level) | A failed Fortitude save deals 1d3 Constitution damage per round for up to six rounds. A hit spends a coating use even if the same poison is already active, without increasing or refreshing it. Once it ends, a new hit can apply it again. Poison immunity applies. |
+
 Acid Flask, Alchemist’s Fire, and Holy Water appear in an Act 2 camp vendor’s stock. Blinding, Stun, and Corrosion Bombs appear in vendor tables for Treasure of the Midnight Isles. Confusion and Paralyzing Bomb items exist in the game data, but ordinary loot and vendor sources are unconfirmed.
 
 Bomb coatings affect only the enemy hit. Healing and buff consumables and the alchemist’s class bombs are ineligible. A miss preserves a use and a critical hit spends one use. The weapon name shows how many hits remain. Recoating the same weapon replaces its previous dose.
