@@ -3808,6 +3808,19 @@ Available from development build 0.18.0-beta. Choose Shifter with *The Last Sark
 
 The active elemental mutation lights up on the action bar. Its icon appears among the character’s active effects as **Active Element** with the element’s name. Select a different element to switch, or press the lit button again to turn it off.
 
+### What you give up
+
+| Level | Base class feature given up | Replacement or effect |
+| --- | --- | --- |
+| 1, 5, 10, 15, 20 | Shifter Aspect selections | Choose one of ten magical beast aspects at each of these levels. |
+| 2 | Track | Lose the bonus equal to half your shifter level on Lore (Nature) checks. |
+| 3 | Woodland Grace | Lose the ability to ignore difficult terrain, immunity to entanglement and +2 AC against attacks of opportunity. |
+| 4 | Major Form | Take the major form of a magical beast you chose. |
+| 9, 14 | Chimeric Aspect and Greater Chimeric Aspect | Combine two magical beast minor forms at level 9 and three at level 14. |
+| 17 | Shifter Claws ×3 critical multiplier | Keep the level-13 claws and gain Mana Crystal. |
+| 19 | Shifter Claws damage reduction bypass | Lose the level-19 ability to bypass DR/adamantine and DR/–. |
+| 20 | Final Aspect | Combine up to five magical beast minor forms and use minor and major forms at will. |
+
 ### What changes from Shifter
 
 Magical beasts and their combined aspects replace the standard animal and chimeric aspects. You give up Track at 2, Woodland Grace at 3 and the claw upgrades at 17 and 19. You keep Defensive Instinct, Shifter’s Fury and claw progression through level 13.
@@ -3904,6 +3917,19 @@ A bard archetype available from development build 0.19.3-beta. Prepare wizard sp
 | What you keep | The bard’s d8 Hit Die, three-quarter base attack progression, good Reflex and Will saves, Bardic Knowledge, Lore Master and bard talents at levels 2, 6, 10, 14 and 18. |
 | Level 1 exchange | Give up spontaneous bard spellcasting, bard cantrips and the performance line. Gain an Intelligence-based grimoire, wizard cantrips, Scribe Scrolls and Combat Transcription. |
 
+### What you give up
+
+| Level | Base class feature given up | Replacement or effect |
+| --- | --- | --- |
+| 1 | Charisma-based spontaneous bard spells and cantrips | Use an Intelligence-based prepared wizard grimoire and wizard cantrips. The grimoire reaches 9th-level spells. |
+| From 1 | Bardic Performance rounds and music | Gain Combat Transcription and Scribe Scrolls in their place. |
+| 1, 5, 11, 17 | Inspire Courage | Lose the performance and its later bonus increases. |
+| 3, 7, 11, 15, 19 | Inspire Competence | Lose the skill performance and its later bonus increases. |
+| 6, 8, 9 | Fascinate, Dirge of Doom, Inspire Greatness | Lose each performance at the corresponding level. |
+| 7, 13 | Move-action and swift-action performance | Lose both upgrades to the action used to start a performance. |
+| 12, 14, 15, 20 | Soothing Performance, Frightening Tune, Inspire Heroics, Deadly Performance | Lose each performance at the corresponding level. |
+| From 1 | Learning and applying metamagic feats | After taking the archetype, you cannot learn new metamagic feats, including from another class or bonus feat choice. Previously learned feats cannot modify grimoire spells. Metamagic rods still work. |
+
 ### Growing and preparing your grimoire
 
 At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A character with Intelligence 20 starts with eight. Each later bard level adds two spells of levels you can cast. Each spell level from 1st to 9th opens with one base slot and grows to a maximum of two. Intelligence grants bonus slots on top of that limit. Cantrips are at will. Existing characters use the new allotment after resting and retain the spells in their grimoire.
@@ -3981,6 +4007,15 @@ In 0.19.2-beta, this Charisma-based cleric can channel a Fireball into a group o
 | Level 1 choices | Choose a deity with a registered alignment, two domains it allows and one 1st-tier supporting spell. Use the regular positive or negative channel buttons. |
 | What you give up | The cleric spellbook, orisons, normal and domain spell slots, and spontaneous cure or inflict conversion. |
 | What you keep | The healing and damage of your native channel, plus both domains’ own powers. Active domain powers can be used separately at their normal levels, with their own actions and resources. |
+
+### What you give up
+
+| Level | Base class feature given up | Replacement or effect |
+| --- | --- | --- |
+| 1 | Orisons | Lose the cleric’s at-will 0-level spells. |
+| From 1 | Full Caster feature and cleric spellbook | Lose normal prepared cleric spells and slots of levels 1–9. Channel energy carries the unlocked fixed spells and up to one selected support spell. |
+| From 1 | Domain spell slots | Keep the granted powers of both domains. Use domain spells through the archetype’s channel options. |
+| From 1 | Spontaneous cure or inflict conversion | There are no prepared cleric slots to convert. Positive or negative channel energy still heals or harms normally. |
 
 ### Channel spells by level
 
