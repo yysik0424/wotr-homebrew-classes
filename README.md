@@ -34,7 +34,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Study the power of a prophecy whose message you never learned. Cast divine spells with Intelligence and reserve two divine casts per unlocked tier for arcane research. Inscribe four spells and prepare two per tier. | — |
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
-| 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.3-beta. Prepare wizard spells through 9th level, with up to two base slots per spell level. Combat Transcription spends a slot of the same level. | — |
+| 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.12-beta. Prepare and cast like an arcanist, gaining 9th-level spells at bard level 18. Combat Transcription spends a shared daily use. | — |
 | 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
@@ -3306,7 +3306,7 @@ A new character picks the archetype first and Desna at the deity step. An existi
 | Aspect | Details |
 |---|---|
 | Base class | Slayer. Retains Studied Target, sneak attack and the normal attack and damage progression against a studied foe. |
-| Key abilities | Intelligence and Dexterity. Reactions use the better of Intelligence and the normal attack or maneuver ability. |
+| Key abilities | Intelligence and Dexterity. From development build 0.19.12-beta, ordinary melee, ranged and finesse weapon attacks against any target use the highest of Strength, Intelligence and the normal attack modifier, once. Intercept Movement uses the better of Intelligence and its normal maneuver ability. |
 | Magic | Nine personal arcane spell-like abilities, each with its own daily use. |
 | Equipment and casting | Threaten enemies with a melee weapon to react. Personal arcana share a menu and require neither a spellbook nor prepared slots. |
 | Class mod requirement | Included in Homebrew Classes. No separate class mod is required. |
@@ -3348,6 +3348,8 @@ Each learned reaction has its own toggle and starts enabled. The first eligible 
 | Weapon attack | The foe can attack you or someone else, provided you threaten it. Ray and touch attacks do not count as weapon attacks for the riposte. |
 | Movement | The opening is the start of voluntary movement. A foe pushed by another ability does not spend your movement reaction. |
 | Casting | An enemy casting an actual spell qualifies. Activating a wand or using a spell-like ability does not. |
+
+Ordinary weapons include blades, bows, crossbows, thrown weapons and finesse weapons. With Strength 14, Dexterity 18 and Intelligence 20, use +5 on both rapier and bow attacks. An archer with a +6 Dexterity modifier keeps +6. Spell rays, touch spells, bombs, kinetic blasts, natural attacks and unarmed strikes are outside this ordinary-weapon rule.
 
 #### Reading the studied-target bonuses
 
@@ -3431,7 +3433,9 @@ After seasons spent hunting side by side, a turn of the hawk’s wing is enough 
 
 Let the wolf drive prey into the open, send the hawk in from its blind side, then loose an arrow as the target turns. The hawk responds to your commands and attacks. You can position your companion on the ground and choose a different enemy for the hawk to dive on this round.
 
-The hawk circles above the ranger while you stand or travel. When it dives, it strikes with its talons and returns to its circuit. It flies quietly and stays outside the selection outline when you click the ranger.
+From development build 0.19.12-beta the hawk perches on your left shoulder while you stand or travel. It launches for a talon strike and returns to your shoulder even if you move. It flies quietly and stays outside the selection outline when you click the ranger.
+
+As of 0.19.5-beta, the hunting hawk has half the wingspan and body length it had at the same level in earlier builds. It still grows as the ranger gains levels.
 
 ### What you give up
 
@@ -3803,6 +3807,7 @@ The active elemental mutation lights up on the action bar. Its icon appears amon
 | 2 | Track | Lose the bonus equal to half your shifter level on Lore (Nature) checks. |
 | 3 | Woodland Grace | Lose the ability to ignore difficult terrain, immunity to entanglement and +2 AC against attacks of opportunity. |
 | 4 | Major Form | Take the major form of a magical beast you chose. |
+| 6 | Shifter’s Fury | From development build 0.19.12-beta, you give up iterative attacks with a selected natural weapon. Hydra form retains its five innate bites and elemental damage on each hit. |
 | 9, 14 | Chimeric Aspect and Greater Chimeric Aspect | Combine two magical beast minor forms at level 9 and three at level 14. |
 | 17 | Shifter Claws ×3 critical multiplier | Keep the level-13 claws and gain Mana Crystal. |
 | 19 | Shifter Claws damage reduction bypass | Lose the level-19 ability to bypass DR/adamantine and DR/–. |
@@ -3810,7 +3815,7 @@ The active elemental mutation lights up on the action bar. Its icon appears amon
 
 ### What changes from Shifter
 
-Magical beasts and their combined aspects replace the standard animal and chimeric aspects. You give up Track at 2, Woodland Grace at 3 and the claw upgrades at 17 and 19. You keep Defensive Instinct, Shifter’s Fury and claw progression through level 13.
+Magical beasts and their combined aspects replace the standard animal and chimeric aspects. You give up Track at 2, Woodland Grace at 3, Shifter’s Fury at 6 and the claw upgrades at 17 and 19. You keep Defensive Instinct and claw progression through level 13.
 
 | Shifter level | What you gain |
 |---|---|
@@ -3896,7 +3901,7 @@ Ability score bonuses from minor forms, including owlbear Strength and dweomerca
 
 ### At a glance
 
-A bard archetype available from development build 0.19.3-beta. Prepare wizard spells at rest and keep one spare line in your grimoire for a spell you witness in combat. When your turn comes, you can still cast the Haste you prepared for the front line or spend that slot on the Fireball you just saw.
+From development build 0.19.12-beta, this bard prepares and casts spells like an arcanist. Prepare Haste once and cast it repeatedly while 3rd-level uses remain. Recording an enemy Fireball lets you spend one of those uses on Fireball.
 
 | At character creation | What matters |
 |---|---|
@@ -3908,7 +3913,7 @@ A bard archetype available from development build 0.19.3-beta. Prepare wizard sp
 
 | Level | Base class feature given up | Replacement or effect |
 | --- | --- | --- |
-| 1 | Charisma-based spontaneous bard spells and cantrips | Use an Intelligence-based prepared wizard grimoire and wizard cantrips. The grimoire reaches 9th-level spells. |
+| 1 | Charisma-based bard spells and cantrips | Gain an Intelligence-based arcanist-style grimoire and arcane cantrips. Ninth-level spells unlock at bard level 18. |
 | From 1 | Bardic Performance rounds and music | Gain Combat Transcription and Scribe Scrolls in their place. |
 | 1, 5, 11, 17 | Inspire Courage | Lose the performance and its later bonus increases. |
 | 3, 7, 11, 15, 19 | Inspire Competence | Lose the skill performance and its later bonus increases. |
@@ -3919,20 +3924,20 @@ A bard archetype available from development build 0.19.3-beta. Prepare wizard sp
 
 ### Growing and preparing your grimoire
 
-At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A character with Intelligence 20 starts with eight. Each later bard level adds two spells of levels you can cast. Each spell level from 1st to 9th opens with one base slot and grows to a maximum of two. Intelligence grants bonus slots on top of that limit. Cantrips are at will. Existing characters use the new allotment after resting and retain the spells in their grimoire.
+Learn three 1st-level spells plus your Intelligence modifier at level 1, then two spells per bard level. Choose your prepared spells before resting. Any prepared spell can use the remaining casts of its level. Intelligence adds bonus daily casts. Cantrips are at will. Existing characters keep their learned spells and use the new preparation and daily allotments after resting.
 
-| Bard level | Highest spell level | Base slots, starting at 1st level | Transcription DC at highest tier |
-|---|---:|---|---:|
-| 1 | 1 | 1 | 16 |
-| 3 | 2 | 2 / 1 | 17 |
-| 5 | 3 | 2 / 2 / 1 | 18 |
-| 7 | 4 | 2 / 2 / 2 / 1 | 19 |
-| 9 | 5 | 2 / 2 / 2 / 2 / 1 | 20 |
-| 11 | 6 | 2 / 2 / 2 / 2 / 2 / 1 | 21 |
-| 13 | 7 | 2 / 2 / 2 / 2 / 2 / 2 / 1 | 22 |
-| 15 | 8 | 2 / 2 / 2 / 2 / 2 / 2 / 2 / 1 | 23 |
-| 17 | 9 | 2 / 2 / 2 / 2 / 2 / 2 / 2 / 2 / 1 | 24 |
-| 20 | 9 | 2 at each level from 1st to 9th | 24 |
+| Bard level | Highest spell level | Spells prepared by tier | Base daily casts by tier |
+|---:|---:|---|---|
+| 1 | 1 | 2 | 2 |
+| 4 | 2 | 3 / 1 | 4 / 2 |
+| 6 | 3 | 4 / 2 / 1 | 4 / 4 / 2 |
+| 8 | 4 | 5 / 3 / 2 / 1 | 4 / 4 / 4 / 2 |
+| 10 | 5 | 5 / 4 / 3 / 2 / 1 | 4 / 4 / 4 / 4 / 2 |
+| 12 | 6 | 5 / 5 / 4 / 3 / 2 / 1 | 4 / 4 / 4 / 4 / 4 / 2 |
+| 14 | 7 | 5 / 5 / 4 / 4 / 3 / 2 / 1 | 4 / 4 / 4 / 4 / 4 / 4 / 2 |
+| 16 | 8 | 5 / 5 / 4 / 4 / 4 / 3 / 2 / 1 | 4 / 4 / 4 / 4 / 4 / 4 / 4 / 2 |
+| 18 | 9 | 5 / 5 / 4 / 4 / 4 / 3 / 3 / 2 / 1 | 4 / 4 / 4 / 4 / 4 / 4 / 4 / 4 / 2 |
+| 20 | 9 | 5 / 5 / 4 / 4 / 4 / 3 / 3 / 3 / 3 | 4 / 4 / 4 / 4 / 4 / 4 / 4 / 4 / 4 |
 
 **Learning a spell permanently.** Pick it at level-up or copy an eligible wizard scroll into your grimoire from the inventory. Assign learned spells to slots in your spellbook, then finish resting to prepare them. Your level 1 bonus feat **Scribe Scrolls** lets you craft scrolls in camp.
 
@@ -3940,9 +3945,9 @@ At level 1, learn **three 1st-level spells plus your Intelligence modifier**. A 
 
 1. **Watch the caster.** While conscious in combat, see an enemy successfully cast a spell. You make a Knowledge (Arcana) check at no action cost. The spell must be on the wizard list, of a level you can cast, from 1st to 9th. Blindness or total concealment prevents you from witnessing it.
 2. **Keep one entry.** The check is **DC 15 + the spell’s base wizard level**. Your first success fills the margin automatically. On a different success, choose **Record new spell** or **Keep current spell**. Enemy metamagic is stripped. When a spell has distinct variants, such as a choice of element, you record the variant you saw.
-3. **Pick the slot to spend.** Expand an **unused prepared spell of the same level** on the action bar. Select the **Combat Transcription** entry showing the prepared spell and slot number. You cast with your own caster level and Intelligence, using the recorded spell’s normal action. Casting spends that slot and clears the margin. The spell’s base save DC against enemies is 10 + spell level + your Intelligence modifier.
+3. **Spend one use of the same level.** Expand a prepared spell of that level on the action bar and choose Combat Transcription. The recorded spell uses its normal action, your caster level and Intelligence. Casting consumes one shared daily use and clears the margin. The original spell stays prepared.
 
-**Level 5 example.** With Intelligence 20, you prepare Haste in your base 3rd-level slot and your bonus slot. You pass DC 18 to record an enemy Fireball. Choose the second Haste slot’s transcription entry to cast Fireball and keep the first Haste for an ally. If you cast the first Haste normally, the Fireball stays in the margin for the next encounter. Completing a rest clears the margin. Permanently learned spells stay in your grimoire.
+**Level 6 example.** Prepare Haste, witness an enemy Fireball and pass DC 18. With two 3rd-level uses left, you can cast the recorded Fireball once and Haste once, or cast Haste twice. Completing a rest clears the margin.
 
 ### Choosing spells for the grimoire
 
@@ -3951,23 +3956,23 @@ These are examples from the wizard list. Prepare the spells you want available b
 | Bard level | Tier | Example preparations | Why prepare them |
 |---:|---:|---|---|
 | 1 | 1 | Grease, Magic Missile | Block a choke point or damage one foe directly. |
-| 3 | 2 | Glitterdust, Mirror Image | Reveal a concealed enemy or protect yourself. |
-| 5 | 3 | Haste, Fireball | Support weapon users or punish enemies that cluster. |
-| 7 | 4 | Dimension Door, Greater Invisibility | Reposition or conceal an allied attacker. |
-| 9 | 5 | Icy Prison, Baleful Polymorph | Restrict a dangerous individual enemy. |
-| 11 | 6 | Hellfire Ray, Greater Dispel Magic | Focus rays on a boss or remove a dangerous spell effect. |
-| 13 | 7 | Legendary Proportions, Waves of Exhaustion | Enlarge a front-line ally or weaken a group of enemies. |
-| 15 | 8 | Frightful Aspect, Horrid Wilting | Strengthen yourself or damage a group. |
-| 17 | 9 | Foresight, Weird | Protect a key ally or threaten a group with an illusion. |
+| 4 | 2 | Glitterdust, Mirror Image | Reveal a concealed enemy or protect yourself. |
+| 6 | 3 | Haste, Fireball | Support weapon users or punish enemies that cluster. |
+| 8 | 4 | Dimension Door, Greater Invisibility | Reposition or conceal an allied attacker. |
+| 10 | 5 | Icy Prison, Baleful Polymorph | Restrict a dangerous individual enemy. |
+| 12 | 6 | Hellfire Ray, Greater Dispel Magic | Focus rays on a boss or remove a dangerous spell effect. |
+| 14 | 7 | Legendary Proportions, Waves of Exhaustion | Enlarge a front-line ally or weaken a group of enemies. |
+| 16 | 8 | Frightful Aspect, Horrid Wilting | Strengthen yourself or damage a group. |
+| 18 | 9 | Foresight, Weird | Protect a key ally or threaten a group with an illusion. |
 
 ### Finding a transcription and budgeting slots
 
 | Situation | What to check |
 |---|---|
 | Saw a cast but recorded nothing | The enemy must cast successfully while you are conscious and can see it. Cantrips and spell-like abilities are ineligible. Use the spell’s wizard-list level when checking whether you can record it. |
-| The margin is filled but no cast appears | Expand an **unused, prepared spell of the same tier** on the action bar. A 3rd-level transcription needs an unspent 3rd-level slot. |
+| The margin is filled but no cast appears | Check that you have a prepared spell and an unspent daily use of that level. Expand the prepared spell on the action bar. |
 | Saving an entry for the next fight | Casting a prepared spell normally leaves the margin intact. Casting the transcription or completing a rest empties it. Spells copied permanently from scrolls stay in the book. |
-| Daily capacity | Witness checks have no daily pool. The margin holds one spell and casting it consumes one real slot. At level 20 with Intelligence 28 you have 5/4/4/4/4/3/3/3/3 slots across tiers 1–9, for 33 casts. |
+| Daily capacity | The margin holds one spell at a time. At level 20 with Intelligence 28, levels 1 through 9 have 7/6/6/6/6/5/5/5/5 daily uses, totaling 51. |
 
 ### Equipment, feats and multiclassing
 
