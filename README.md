@@ -3314,7 +3314,7 @@ A new character picks the archetype first and Desna at the deity step. An existi
 
 ### Overview
 
-Study the enemy whose turn matters most, then stay close enough to threaten it. A weapon swing leaves an opening for a riposte, a step away exposes its footing, and a spell invites a blow before it resolves. Position and an unspent attack of opportunity matter as much as what you do on your own turn.
+The deathdealer is a specialist tattooed with magical runes who kills with poisoned weapons. Study the enemy whose turn matters most, then stay close enough to threaten it. A weapon swing leaves an opening for a riposte, a step away exposes its footing, and a spell invites a blow before it resolves. Position and an unspent attack of opportunity matter as much as what you do on your own turn.
 
 ### What you give up
 
@@ -3335,6 +3335,27 @@ Study the enemy whose turn matters most, then stay close enough to threaten it. 
 | 19 | You score a weapon critical against the studied target. | Increase the critical multiplier by one. A ×2 weapon becomes ×3 against that enemy. |
 
 ### Abilities in detail
+
+#### Coating a weapon
+
+From development build 0.19.15-beta, select the deathdealer and open the inventory menu of a harmful potion, offensive bomb, or flask. Choose a weapon they are wielding. When dual-wielding, each weapon has its own entry.
+
+| Level | Technique | Action and cost | Hits per item |
+|---|---|---|---|
+| 1 | Coat Weapon | Standard action, one item | Intelligence modifier at application. Intelligence 18 gives four hits. Requires a modifier of at least +1. |
+| 11 | Swift Coating | Swift action, one item | The next hit only, regardless of Intelligence. Standard coating remains available. |
+
+| Eligible consumables | Effect on the struck enemy |
+|---|---|
+| Inflict Light, Moderate, Serious, or Critical Wounds potion | Delivers the original negative energy effect, which can heal undead. |
+| Dispel Magic or Greater Dispel Magic potion | Attempts a targeted dispel. |
+| Acid Flask, Concentrated Acid Flask, Alchemist’s Fire, Holy Water | Delivers the direct-hit effect. Holy Water damages undead and evil outsiders. |
+| Blinding, Stinky, Stun, Confusion, or Paralyzing Bomb | The enemy rolls the bomb’s original saving throw. |
+| Corrosion Bomb | The enemy makes a Fortitude save or takes 6d6 acid damage. Leaves no acid pool. |
+
+Acid Flask, Alchemist’s Fire, and Holy Water appear in an Act 2 camp vendor’s stock. Blinding, Stun, and Corrosion Bombs appear in vendor tables for Treasure of the Midnight Isles. Confusion and Paralyzing Bomb items exist in the game data, but ordinary loot and vendor sources are unconfirmed.
+
+Bomb coatings affect only the enemy hit. Healing and buff consumables and the alchemist’s class bombs are ineligible. A miss preserves a use and a critical hit spends one use. The weapon name shows how many hits remain. Recoating the same weapon replaces its previous dose.
 
 #### Opportunity attacks and concentration
 
