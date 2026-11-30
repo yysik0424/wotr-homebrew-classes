@@ -797,7 +797,7 @@ Cantrips are available from 1st level, but only if one of your schools has any (
 - It does nothing out of combat: spells use their normal action and the reservoir is untouched.
 - Never charged: spells that are swift actions to begin with, spells prepared with the Quicken Spell metamagic, and spells quickened by another source such as a metamagic rod.
 - Turning the toggle off cancels any reservoir-quickened cast that has not started yet.
-- Only spells from the Spellfist spellbook drain the reservoir. See Compatibility and notes for multiclass characters.
+- Only successful swift casts from the Spellfist book use reservoir points.
 
 #### Fist Spellstrike
 
@@ -884,7 +884,7 @@ The reservoir is the same resource as the base game arcanist's arcane reservoir.
 - **(Development build 0.17.49-beta)** Additional brawler archetypes from other mods are included in the mutual exclusions when Spellfist registers.
 - **Mods that change the magus spell list**: spells another mod adds to the magus list are sorted into the Spellfist school lists by their school (universal spells are skipped). This includes mods that add spells after this one (for example CharacterOptionsPlus): on the first frame after the game starts, the school lists are rebuilt from the magus list as it is then. The spells added or removed are logged in one line in the mod log; if the magus list cannot be read, the school lists built at load are kept and one error line is written to the mod log. If a mod removes a base-game magus spell from the list or moves it to another level or school, this archetype is not registered.
 - **DLC spells**: DLC spells on the magus list are included in the school lists. Without the DLC the game hides them, exactly as it does for a magus.
-- **Multiclassing and Reservoir Quicken**: the quicken effect applies to the caster as a whole. A multiclass character with another spellbook gets that book's spells quickened too while the toggle is on, and those casts do not drain the reservoir. The drain and the spell-level cap line up exactly only on a single-class character.
+- **Multiclass spellbooks**. From development version 0.19.13-beta, Reservoir Quicken applies only when casting from the Spellfist book. A spell also known as a wizard uses its usual action and preserves reservoir points when cast from a wizard slot.
 - **Magus multiclass**: not supported. With magus levels, Fist Spellstrike is not attached to the Spellfist spellbook and the magus's own Spellstrike is used as is.
 - **Other mods that alter Spellstrike**: when another mod has already allowed a spell for Spellstrike, that result is kept. This mod only adds spells from the Spellfist spellbook on top.
 - A Spellfist exploit satisfies feature prerequisites that name the corresponding arcanist exploit. Ice Missile and Lightning Lance each count toward their greater exploit.
@@ -1806,7 +1806,7 @@ The "once per round" limit on Shield Rebuke is not a resource. It clears when yo
 
 ### Overview
 
-The Chaos Warrior is a warrior priest touched by divine madness. You give up one blessing, fervor, channel energy and sacred armor, and in return you can fly into a chaos rage from 1st level. Every rage warps your body at random with several of 32 mutations: fangs, claws, tails and other natural attacks may sprout, mixed with helpful, harmful and two-sided mutations, and a mutation drawn twice stacks. Every melee weapon hit you land on an enemy while raging stacks pain, and at eight stacks the enemy must make a Will save or become confused. You can still cast spells while raging, and once per combat, the first eligible warpriest spell cast while raging is cast as a swift action, so you buff up, wade straight into the front line and grind the enemy formation into chaos.
+The Chaos Warrior is a warrior priest touched by divine madness. You give up one blessing, fervor, channel energy and sacred armor, and in return you can fly into a chaos rage from 1st level. Every rage warps your body at random with several of 32 mutations: fangs, claws, tails and other natural attacks may sprout, mixed with helpful, harmful and two-sided mutations, and a mutation drawn twice stacks. Every melee weapon hit you land on an enemy while raging stacks pain, and at six stacks the enemy must make a Will save or become confused. You can still cast spells while raging, and once per combat, the first eligible warpriest spell cast while raging is cast as a swift action, so you buff up, wade straight into the front line and grind the enemy formation into chaos.
 
 Chaos Rage qualifies for Limitless Rage. With it, you can enter rage at zero charges and reroll your mutations each time. Frenzied Casting can quicken one eligible spell per combat.
 
@@ -1830,12 +1830,12 @@ Kept: spellcasting, the first blessing, bonus feats (levels 3, 6, 9, 12, 15, 18)
 |---|---|---|
 | 1 | Chaos Rage | Free action, in combat only. +4 Strength and Constitution, +2 Will saves, -2 AC. Uses per day: max(1, half warpriest level + Wisdom modifier). You can cast spells while raging and are not fatigued afterwards |
 | 1 | Frenzied Casting (part of Chaos Rage) | Once per combat, the first eligible warpriest spell you cast while raging is cast as a swift action. Spell level cap 1 (2 at 7th level, 3 at 10th, 4 at 13th, 5 at 16th, 6 at 19th) |
-| 1 | Pain (part of Chaos Rage) | Each melee weapon hit on an enemy while raging adds 1 stack: -1 attack rolls, saves and skill checks per stack (at most -5) for 3 rounds. At 8 stacks the target makes a Will save (DC 10 + half warpriest level + Wisdom modifier) or is confused for 1d2 rounds |
+| 1 | Pain (part of Chaos Rage) | Each melee weapon hit on an enemy while raging adds 1 stack: -1 attack rolls, saves and skill checks per stack (at most -5) for 3 rounds. At 6 stacks the target makes a Will save (DC 10 + half warpriest level + Wisdom modifier) or is confused for 1d2 rounds |
 | 1 | Mutations of Madness | Each time you start a rage, 1-3 mutations (up to 4-8 at higher levels) are drawn at random from 32. A mutation drawn again stacks. All end with the rage |
 | 3 | Chaos Rage: magic natural weapons | While raging, your natural weapon attacks count as magic |
 | 7 | Chaos Rage: cold iron and silver natural weapons | While raging, your natural weapon attacks also count as cold iron and silver |
 | 10 | Chaos Rage: chaotic and evil natural weapons | While raging, your natural weapon attacks also count as chaotic and evil, whatever your own alignment |
-| 10 | Spreading Madness | When pain reaches its threshold (8 stacks), other enemies within 15 ft of the target make the same Will save |
+| 10 | Spreading Madness | When the separate spread counter reaches 8 stacks, other enemies within 15 ft of the target make the same Will save |
 | 11 | Greater Chaos Rage | Rage bonuses become +6 Strength and Constitution, +3 Will |
 | 20 | Mighty Chaos Rage | Rage bonuses become +8 Strength and Constitution, +4 Will |
 
@@ -1895,7 +1895,7 @@ Kept: spellcasting, the first blessing, bonus feats (levels 3, 6, 9, 12, 15, 18)
 
 #### Pain
 
-In development version 0.17.45-beta, confusion at eight pain stacks lasts 1d2 rounds for the target and for enemies affected by the level-10 spread.
+As of development version 0.19.13-beta, the target saves every 6 pain stacks. From level 10, hits on each target also build a separate counter. At 8 stacks, nearby enemies save. Either effect causes confusion for 1d2 rounds on a failed save.
 
 
 - When it stacks: every time the chaos warrior **hits with a melee weapon attack while raging** (natural attacks and attacks of opportunity count, ranged attacks do not) and the creature hit is an **enemy**. Hitting an ally applies nothing.
@@ -1905,7 +1905,7 @@ In development version 0.17.45-beta, confusion at eight pain stacks lasts 1d2 ro
 - Stacking rules:
   - Pain is tracked per chaos warrior. Two chaos warriors hitting the same enemy build separate stacks and reach the threshold separately.
   - If a creature carries pain from several chaos warriors, the penalties do not add together; only the largest applies.
-- Threshold (8 stacks): the moment one chaos warrior's pain reaches 8 or more stacks (it triggers only once even if a single hit jumps past the threshold):
+- When the directly hit enemy reaches 6 stacks, resolve the following steps. An attack that adds several stacks triggers each effect at most once.
   1. That chaos warrior's pain is removed from the target, whether or not the save succeeds.
   2. The target makes a Will save. DC = 10 + half warpriest level (rounded down) + Wisdom modifier.
   3. On a failure it is confused for 1d2 rounds (the base game's confusion condition).
@@ -1915,7 +1915,7 @@ In development version 0.17.45-beta, confusion at eight pain stacks lasts 1d2 ro
 
 #### Spreading Madness
 
-- Automatic from 10th level. When pain reaches its threshold and the target makes its Will save, every **other enemy** within 15 ft of the target (alive and not immune to mind-affecting effects) makes a Will save against the same DC. Each one that fails is confused for 1d2 rounds.
+- Automatic from 10th level. When the separate spread counter for this caster and target reaches 8 stacks, every **other enemy** within 15 ft of the target (alive and not immune to mind-affecting effects) makes a Will save against the same DC. Each one that fails is confused for 1d2 rounds.
 - Allies are never affected. Nearby enemies do not need any pain stacks of their own.
 
 ### Choices
@@ -2081,6 +2081,7 @@ Tail, Bite, Claw, Horns and Extra Arm each add one natural attack. Your hands re
 
 - **Primary or secondary**: the natural attack is a primary attack while both hands are empty, and a secondary attack (-5 on the attack roll) while you hold a weapon. Flurry of blows and unarmed strikes are kept as they are.
 - **Number of attacks**: each mutation gives one natural attack, made once in a full attack in addition to your other attacks.
+- **Charging with a full attack**. After taking Pummeling Style, a Chimera Monk qualifies for Pummeling Charge at monk level 8 and can normally take it as the level 9 general feat. With empty hands and the style active, completing a charge allows the normal flurry and available mutation attacks. An obstructed lane or insufficient charging distance can still force ordinary movement. Kitsune can also take Vulpine Pounce at base attack bonus +10.
 - **Per-type limits**: the game engine lets a character use at most one tail attack, one bite, one gore and two claws. If another source also grants an attack of the same type, the one with the larger damage die stays.
 - The Extra Arm also gains +1 on its attack roll while mutated, on top of the die step.
 - Feral Combat Training (DarkCodex), granted at level 1, lets these natural attacks trigger eligible unarmed feat effects.
