@@ -4295,7 +4295,20 @@ Available in development build **0.21.0-beta**. An Elemental Avatar is a Charism
 
 ### What you give up and what you keep
 
-Elemental Form replaces Elemental Overflow and its bonuses. Accumulating burn no longer grants Elemental Overflow’s attack, damage, or physical stat bonuses. Burn, gather power, kinetic blasts, infusion specialization, wild talents, and metakinesis follow the normal kineticist progression. Your kineticist abilities already use Charisma at levels 1–5. You first gain the ability to transform at level 6.
+| Change | Kineticist level | Base feature | Result for an Elemental Avatar |
+|---|---|---|---|
+| Give up | 3 onward | Elemental Overflow attack and damage | A regular kineticist gains +1 to blast attack rolls per point of current burn, capped at +1 per three class levels. The damage bonus is twice the attack bonus. At level 9 with 3 burn, the avatar gives up +3 to hit and +6 damage. |
+| Give up | 6 onward | Physical bonuses and protection at 3 burn | You give up the +2 size bonus to two chosen physical scores and the 5% chance per point of current burn to ignore the extra effects of a critical hit or sneak attack. Your level-6 form grants the first element’s fixed bonuses while transformed. |
+| Give up | 11 onward | Physical bonuses at 5 burn | You give up the +4/+2/+2 allocation across Strength, Dexterity and Constitution. Your next elemental body arrives at level 12. |
+| Give up | 16 onward | Physical bonuses at 7 burn | You give up the +6/+4/+2 allocation. At level 20 you can instead sustain your element’s elder form indefinitely. |
+| Change | 1 onward | Kineticist main stat and burn capacity | Charisma governs abilities that use the kineticist’s main stat and the daily burn cap. You still accept burn. Dexterity governs ordinary ranged blast attacks, and Constitution governs hit points and ordinary Fortitude saves. |
+| Keep | 1, 7, 15 | First and expanded elements | Your level-1 focus fixes the form. Later choices still unlock blasts and combinations. Fire followed by earth gives access to magma while you continue to transform into fire. |
+| Keep | 1 and later odd levels | Kinetic blast progression | Your blast damage dice grow on the ordinary schedule. The attack and damage bonus previously earned by accumulating burn is the part you give up. |
+| Keep | 1, 3, 5, 9, 11, 13, 17, 19 / even levels from 2 | Infusions / utility wild talents | Choose infusions to shape blasts and add effects. Choose utility wild talents at even levels. Transformations use a separate daily allowance. |
+| Keep | 1, 11 | Gather Power and Supercharge | Gather Power reduces remaining burn costs. At 11, Supercharge lets a move action reduce burn by 2 and a full round reduce it by 3. |
+| Keep | 5, 8, 11, 14, 17, 20 | Infusion Specialization | Its reduction to the combined infusion cost rises from 1 to 6 points. It still applies while transformed. |
+| Keep | 5, 9, 13, 19 | Metakinesis | Gain Empower at 5, Maximize at 9, Quicken at 13 and mastery at 19. The form itself leaves the metakinesis surcharge in place. |
+| Keep | 16 | Composite Specialization | Reduce the base cost of composite blasts by 1, to a minimum of zero. Mixed-element blasts also benefit from this feature. |
 
 ### Forms and expanded elements by level
 
@@ -4351,35 +4364,149 @@ While transformed, **the base blast burn of a blast made solely of your first el
 
 The **0.22.0-beta development build** adds the Blue Mage, a Wisdom-based druid who learns from enemies in combat. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
 
-### What you trade
+**Wisdom** is the casting ability for both books. The base save DC for blue magic is **10 + spell level + Wisdom modifier**. With Wisdom 18, a level-3 technique has a base DC of 17 before other modifiers. Techniques such as Acid Spit and Scorching Ray also require ranged touch attack rolls.
 
-| Druid feature | Blue Mage progression |
-|---|---|
-| Wild shape | You give up every animal, elemental and plant form, starting with wolf at level 4, and the extra daily uses from levels 6 through 18. |
-| Base druid spell slots | Subtract up to two base slots at each spell level from 1 to 9. Four base slots become two ordinary slots and two blue slots. One base slot becomes zero ordinary slots and two blue slots. Wisdom bonus slots go to the ordinary book. |
-| Nature bond and spontaneous summoning | Choose an animal companion or domain as usual. You can convert ordinary druid spells to summon nature’s ally. Orisons follow normal druid rules. |
+### What you give up and what you keep
+
+| Change | Druid level | Feature | Result for a Blue Mage |
+|---|---:|---|---|
+| Give up | 1 onward | Ordinary base spell slots | Subtract up to two base slots at each spell level from 1 to 9. One base slot becomes zero, four become two. Wisdom bonus slots and orisons are counted separately. |
+| Give up | 4 | Wild shape into a wolf | You give up the first animal form and its use. At this level you can already prepare level-1 and level-2 blue magic. |
+| Give up | 6 | Leopard, Small elemental and an extra use | Both forms and the additional daily wild shape use are removed. |
+| Give up | 8 | Bear, Medium elemental and an extra use | Both forms and the additional daily use are removed. |
+| Give up | 10 | Smilodon, Large elemental, shambling mound and an extra use | You give up an animal form, an elemental form, the plant form and one additional daily use. |
+| Give up | 12 | Huge elemental and an extra use | You give up the last elemental size and one additional daily use. |
+| Give up | 14, 16, 18 | Further wild shape uses | Each of these levels would have granted one additional daily use. |
+| Keep | 1 | Nature Bond | Choose **an animal companion or a domain**. The druid observes and casts blue magic even when adventuring with a companion. A domain still grants its powers and domain spells. |
+| Keep | 1 onward | Druid spells, orisons and spontaneous summoning | Prepare ordinary druid spells and convert an ordinary prepared spell into Summon Nature’s Ally at the corresponding level. Blue magic has its own book. |
+| Keep | 1, 2, 4, 9 | Nature Sense, Woodland Stride, Resist Nature’s Lure and Venom Immunity | Gain +2 Lore (Nature) at 1, movement through difficult terrain at 2, +4 on saves against fey and plant spell-like and supernatural abilities at 4, and poison immunity at 9. |
+| Keep | 1–20 | Base progression and feats | Retain the d8 Hit Die, three-quarter base attack bonus, good Fortitude and Will saves, normal proficiencies and ordinary feat progression. |
+
+### Blue magic progression
+
+| Druid level | Newly unlocked spell level | Total blue preparation slots after rest | Total techniques known in standalone DLC |
+|---:|---:|---:|---:|
+| 1 | 1 | 2 | 5 |
+| 3 | 2 | 4 | 10 |
+| 5 | 3 | 6 | 15 |
+| 7 | 4 | 8 | 20 |
+| 9 | 5 | 10 | 25 |
+| 11 | 6 | 12 | 30 |
+| 13 | 7 | 14 | 35 |
+| 15 | 8 | 16 | 40 |
+| 17 | 9 | 18 | 45 |
+
+Even levels add no new tier. At levels 17–20 you have two slots at each of nine spell levels, 18 in total. In the main campaign your known total depends on the encounters you have observed and won.
 
 ### Learning and preparing techniques
 
 1. **Witness the cast in the main campaign.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
 3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
-4. **Standalone DLC campaigns 1, 2, 3 and 5** grant all five techniques at each unlocked tier. A level-5 druid knows 15 techniques and prepares two per tier. Visiting a DLC area from the main campaign uses the main campaign’s observation rules.
 
-### Grimoire by spell level
+### Where to learn each technique and what it does
 
-| Spell level | Four ordinary techniques | Boss technique and encounter |
-|---|---|---|
-| 1 | Acid Spit, Magic Missile, Cause Fear, Burning Hands | **Judgment of Protection** · Hosilla, Shield Maze |
-| 2 | Fiery Breath, Abandon Flesh, Mirror Image, Scorching Ray | **Boneshaker** · Faxon, Tower of Estrod |
-| 3 | Frightful Moan, Spores, Haste, Acid Tumor | **Curse of Weakness** · Jeslyn, Gray Garrison |
-| 4 | Chain Spear, Natural Invisibility, Drone, Enervation | **Aspect of War** · Staunton Vhane, Drezen |
-| 5 | Stunning Screech, Liquid Leap, Slime, Icy Prison | **Devarra's Fiery Breath** · Devarra, Dragon Hunt |
-| 6 | Petrifying Ray, Enslave Soul, Unholy Nimbus, Hellfire Ray | **Phantasmal Putrefaction** · Jerribeth, Ivory Sanctum |
-| 7 | Droning Wings, Waves of Exhaustion, Ki Shout, Waves of Ecstasy | **Prismatic Spray** · Pathetic Quasit, Alushinyrra |
-| 8 | Rain of Blood, Burrow, Horrid Wilting, Rift of Ruin | **Melazmera's Breath** · Melazmera, Colyphyr Mines |
-| 9 | Soul-Rending Breath, Dominate Monster, Mass Hold Monster, Wail of the Banshee | **Deskari's Breath** · Deskari, Iz in Act V |
+Ordinary entries name an example enemy. You must see it actually use the technique. The **boss** entry at the end of each table requires the named encounter. The action column is the cost to cast the learned technique.
 
-**Level 8 Burrow** comes from a nightcrawler. For one round you stay in place, cannot be targeted and cannot act or move. You emerge automatically. **Level 9 Deskari’s Breath** can be learned in Iz during Act V of the main campaign.
+#### Spell level 1 · druid level 1
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Acid Spit** | Giant centipede | Standard | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
+| **Magic Missile** | Cultist wizard | Standard | Each missile deals 1d4+1 force without an attack roll. Gain another at caster levels 3, 5, 7 and 9. |
+| **Cause Fear** | Dretch | Standard | Frightens a creature with fewer than 6 Hit Dice. A successful Will save leaves it shaken for one round. |
+| **Burning Hands** | Neophyte wizard | Standard | A short cone deals 1d4 fire per caster level, up to 5d4. Catch several enemies in front of you. |
+| **Judgment of Protection** | **Boss** · Hosilla, Shield Maze | Swift | Gain +1 sacred AC for one minute. Activate it before taking the first attack. |
+
+#### Spell level 2 · druid level 3
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Fiery Breath** | Brimorak | Standard | Deal 5d6 fire in a 20-foot line. Aim down a narrow approach. |
+| **Abandon Flesh** | Vermlek | Swift | Heal yourself for 2d6+3. Your prepared slot pays for the healing without a vermlek’s flesh armor. |
+| **Mirror Image** | Vrock | Standard | Create 1d4 images plus one per three caster levels, up to eight. An attack roll can strike an image. |
+| **Scorching Ray** | Cultist evoker | Standard | Each ray requires a ranged touch attack and deals 4d6 fire. Gain additional rays at caster levels 7 and 11. |
+| **Boneshaker** | **Boss** · Faxon, Tower of Estrod | Standard | Rattle a living creature’s skeleton for 3d6 damage plus 1d6 per two caster levels. |
+
+#### Spell level 3 · druid level 5
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Frightful Moan** | Ghost | Standard | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
+| **Spores** | Vrock | Swift | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
+| **Haste** | Kalavakus | Standard | Speed up allies and grant one extra main-hand attack when they make a full attack. |
+| **Acid Tumor** | Gibrileth | Swift | Deal 2d6 acid on a direct hit and splash for 1d4 acid within 5 feet. Fits beside a standard action. |
+| **Curse of Weakness** | **Boss** · Jeslyn, Gray Garrison | Standard | A touch curse applies –6 to both Strength and Dexterity. Witness this specific curse variant from Jeslyn. |
+
+#### Spell level 4 · druid level 7
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Chain Spear** | Painajai | Standard | Hurl a chained spear. On a hit, attempt a trip maneuver against the target. |
+| **Natural Invisibility** | Will-o’-wisp | Move | Turn invisible for one minute or until you attack. Its move action leaves your standard action available. |
+| **Drone** | Derakni | Move | Non-demon enemies within 30 feet must save against confusion for 1d4 rounds (Will). |
+| **Enervation** | Nabasu | Standard | A ranged touch hit gives a living target 1d4 temporary negative levels. |
+| **Aspect of War** | **Boss** · Staunton Vhane, Drezen | Swift | For one round gain +5 base attack bonus, DR 10/– and relief from armor and encumbrance speed penalties. Use before a full attack. |
+
+#### Spell level 5 · druid level 9
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Stunning Screech** | Vrock | Standard | Non-demon enemies within 30 feet that fail Fortitude are stunned for one round. |
+| **Liquid Leap** | Omox | Swift | Reposition with a swift Dimension Door. You can leave danger and still use your standard action. |
+| **Slime** | Omox | Standard | Deal 1d6 bludgeoning and 3d6 acid on a hit. For 1d6 rounds the victim is nauseated on a failed Fortitude save, sickened on a success. |
+| **Icy Prison** | Cultist evoker | Standard | Encases one creature in ice. A failed Reflex save paralyzes it, a success entangles it. The ice deals recurring cold damage. |
+| **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
+
+#### Spell level 6 · druid level 11
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Petrifying Ray** | Retriever | Swift | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
+| **Enslave Soul** | Kalavakus | Swift | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
+| **Unholy Nimbus** | Nalfeshnee | Free | Form a nimbus around yourself. One round later, non-demon enemies within 60 feet must save against being dazed for 1d10 rounds (Will). |
+| **Hellfire Ray** | Prophet of Baphomet, minotaur priest | Standard | Each ranged touch ray scales to 15d6. Half the damage is fire and half unholy, so fire resistance only helps against part of it. |
+| **Phantasmal Putrefaction** | **Boss** · Jerribeth, Ivory Sanctum | Standard | The illusion deals 1d4 Wisdom damage. Further failed saves can put the victim to sleep. Bypassing Jerribeth’s fight also bypasses the casting opportunity. |
+
+#### Spell level 7 · druid level 13
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Droning Wings** | Coloxus | Standard | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
+| **Waves of Exhaustion** | Ghostly guard spellcaster | Standard | Exhaust living creatures in a cone. The condition does not stack on an already exhausted target. |
+| **Ki Shout** | Cambion defiler | Standard | Deal 1d6 sonic per caster level, up to 20d6, and stun for one round. Fortitude halves damage and prevents the stun. |
+| **Waves of Ecstasy** | Cambion cleric | Standard | On a failed Will save targets are stunned for one round, then staggered. A successful save still staggers them for the first round. |
+| **Prismatic Spray** | **Boss** · Pathetic Quasit, Alushinyrra | Standard | A cone assigns random ray effects to each creature. Witness the second form cast it and defeat the final form to complete the entry. |
+
+#### Spell level 8 · druid level 15
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Rain of Blood** | Gallu | Standard | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
+| **Burrow** | Nightcrawler | Standard | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
+| **Horrid Wilting** | Thanadaemon | Standard | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
+| **Rift of Ruin** | Areshkagal sphinx | Standard | Open an extradimensional pit. Large or smaller creatures that fail Reflex can fall in. Place it across a narrow approach. |
+| **Melazmera's Breath** | **Boss** · Melazmera, Colyphyr Mines | Standard | Deal 24d8 negative energy in a 50-foot cone, Reflex half. Witness her ordinary negative-energy breath. |
+
+#### Spell level 9 · druid level 17
+
+| Technique | Main campaign source | Action | What it does |
+|---|---|---|---|
+| **Soul-Rending Breath** | Vavakia | Standard | A cone of soulfire deals 20d6 damage. Living creatures that fail the saves can also suffer Wisdom drain. |
+| **Dominate Monster** | Lilitu | Standard | Dominate one target on a failed Will save. The target can be a creature other than a humanoid. |
+| **Mass Hold Monster** | Gallu | Standard | Hold living enemies within 30 feet of the target. Creatures that fail Will are paralyzed. |
+| **Wail of the Banshee** | Mythic nalfeshnee shaman | Standard | A killing scream deals 10 damage per caster level to affected creatures. Prepare it for a cluster of nearby enemies. |
+| **Deskari's Breath** | **Boss** · Deskari, Iz in Act V | Standard | Deal 10d10 acid in a 120-foot line. Fortitude halves damage. Failure also exposes the victim to venom and plague. This encounter precedes the final chapter. |
+
+### Rest and combat examples
+
+| Situation | Preparation and outcome |
+|---|---|
+| Facing Hosilla in the Shield Maze | Let an ally engage while your Blue Mage sees her use Judgment of Protection. Victory records it at level 1. Prepare it before your next rest to gain +1 AC as a swift action and keep your standard action. |
+| Entering a dungeon with two level-5 slots | Prepare **Stunning Screech and Liquid Leap** if you expect to be surrounded. After one screech you still have one escape. If you need two large fire attacks, prepare **Devarra’s Fiery Breath in both slots**. |
+| Fighting a nightcrawler at druid level 15 | Witness Burrow and win, then prepare it in a level-8 slot. When enemies focus on you, spend a round underground. You also give up your own attacks and casting during that round. |
+| Recording a technique above your current tier | Victory writes it into the grimoire immediately. A level-7 entry becomes available to prepare at druid level 13. For a multiclass character, use druid level in the progression table. |
+
+**Campaign changes.** In standalone DLC campaigns 1, 2, 3 and 5, a new high-level character or an imported druid receives entries up to the tiers already open. Reloading the area never duplicates them. Visiting the Midnight Isles from the main campaign still requires observation.
 
 </details>
