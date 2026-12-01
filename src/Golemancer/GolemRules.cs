@@ -48,15 +48,15 @@ namespace Golemancer
              
             //   초 = 엔진 Rounds.Seconds(값 × 6초). 게임 동작 값이 아니라 FX 표시 시간이다.
             public static readonly int RepairFxLifetimeRounds = 1;
-            // 출처: 소유자 결정 2026-11-16 「골렘 슬램 횟수」 — 골렘의 한 라운드 슬램 횟수 표(유일한 원장, C4). 행 = (구간 시작 레벨, 평소, 폭주): 1~4 = 1 / 폭주 없음(null) ·
-            //   5~10 = 1 / 2 · 11~15 = 2 / 3 · 16~20 = 2 / 4. 평소 = 폭주와 무관하게 항상(자원 소모 없음), 폭주 = 「골렘 폭주」(연금술사 5레벨 = 폭주 값이 처음 있는 행) 중.
-            //   불변식(SlamRules.TableProblems — 어긋나면 형식 초기화가 던진다): 첫 행 = MinLevel, 구간 시작 오름차순, 평소 ≥ GolemHandSlams, 평소·폭주 단조 증가, 폭주 ≥ 평소 + 1, 폭주는 한번 생기면 끝까지.
+            // 연구원 결정 2026-12-01. 전력 공격의 각 슬램은 같은 번호의 무기 세트를 쓴다.
+            // 폭주는 5레벨에 열리며 추출물의 학파 효과를 준다. 슬램 수는 평소와 같다.
             public static readonly ReadOnlyCollection<SlamCountRow> SlamCounts = Array.AsReadOnly(new[]
             {
                 new SlamCountRow(1, 1, null),
-                new SlamCountRow(5, 1, 2),
-                new SlamCountRow(11, 2, 3),
-                new SlamCountRow(16, 2, 4),
+                new SlamCountRow(5, 1, 1),
+                new SlamCountRow(10, 2, 2),
+                new SlamCountRow(15, 3, 3),
+                new SlamCountRow(20, 4, 4),
             });
             // 출처: 설계 §4.4 「골렘 슬램 1회」 = 재질 버프(Polymorph) 주 손 1개(Materials.BuildBuff m_MainHand, m_OffHand null) — 표 값에서 이것을 뺀 만큼이 추가 사지(소유자 결정 2026-11-16 의 파생 기준).
             public static readonly int GolemHandSlams = 1;

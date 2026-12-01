@@ -44,7 +44,8 @@ namespace Golemancer
                 var r = rows[i];
                 if (r.FromLevel < GolemRules.MinLevel || r.FromLevel > GolemRules.MaxLevel) p.Add("row " + r + " starts outside " + GolemRules.MinLevel + ".." + GolemRules.MaxLevel);
                 if (r.Normal < GolemRules.Dials.GolemHandSlams) p.Add("row " + r + ": normal " + r.Normal + " < the hand slam " + GolemRules.Dials.GolemHandSlams);
-                if (r.Overdrive.HasValue && r.Overdrive.Value < r.Normal + 1) p.Add("row " + r + ": overdrive " + r.Overdrive.Value + " < normal + 1");
+                if (r.Normal > 4) p.Add("row " + r + ": more slams than weapon sets");
+                if (r.Overdrive.HasValue && r.Overdrive.Value != r.Normal) p.Add("row " + r + ": overdrive changes the slam count");
                 if (i == 0) continue;
                 var q = rows[i - 1];
                 if (r.FromLevel <= q.FromLevel) p.Add("row " + r + " does not start after " + q);
@@ -144,8 +145,10 @@ namespace Golemancer
         }
 
         // 필요한 버프 전부: 재질마다 합법 레벨 × (평소 / 폭주가 있으면 폭주) × (골렘 / 합체 본체) 의 추가 수 중 0 이 아닌 것. 카탈로그 키 순서 → 추가 수 오름차순.
-        public static ReadOnlyCollection<string> LimbIds { get { return limbIds; } }
-        static readonly ReadOnlyCollection<string> limbIds = BuildLimbIds();
+        static readonly ReadOnlyDictionary<string, string> LimbGuids = BuildLimbGuids();
+        // Old saves can contain a larger limb buff from the previous Overdrive progression.
+        // Build every published blueprint so Reconcile can recognize and remove it on load.
+        public static ReadOnlyCollection<string> LimbIds { get; } = Array.AsReadOnly(LimbGuids.Keys.ToArray());
 
         static ReadOnlyCollection<string> BuildLimbIds()
         {
@@ -171,8 +174,6 @@ namespace Golemancer
         }
 
         // id → 버프 GUID. 표의 id 집합이 LimbIds 와 다르면 형식 초기화가 던진다(표를 바꿨는데 GUID 를 안 맞춘 경우).
-        static readonly ReadOnlyDictionary<string, string> LimbGuids = BuildLimbGuids();
-
         static ReadOnlyDictionary<string, string> BuildLimbGuids()
         {
             var kv = new[]
@@ -189,8 +190,8 @@ namespace Golemancer
             };
             var d = new Dictionary<string, string>();
             for (int i = 0; i < kv.Length; i += 2) d.Add(kv[i], kv[i + 1]); // 중복 id → ArgumentException
-            if (!new HashSet<string>(d.Keys).SetEquals(LimbIds) || d.Count != LimbIds.Count)
-                throw new InvalidOperationException("SlamRules: limb buff GUID table ids (" + string.Join(",", d.Keys.ToArray()) + ") != needed ids (" + string.Join(",", LimbIds.ToArray()) + ") — Dials.SlamCounts changed without the GUID table");
+            foreach (var id in BuildLimbIds())
+                if (!d.ContainsKey(id)) throw new InvalidOperationException("Golemancer: missing slam limb GUID for " + id);
             if (d.Values.Distinct().Count() != d.Count) throw new InvalidOperationException("SlamRules: limb buff GUID listed twice");
             return new ReadOnlyDictionary<string, string>(d);
         }
@@ -587,8 +588,8 @@ namespace Golemancer
                 int j = i; // 같은 값이 이어지는 행은 한 구간으로 묶는다(평소 1~10레벨 1회)
                 while (j + 1 < rows.Count && (overdrive ? rows[j + 1].Overdrive : rows[j + 1].Normal) == n) j++;
                 int to = j + 1 < rows.Count ? rows[j + 1].FromLevel - 1 : GolemRules.MaxLevel;
-                ko.Add(rows[i].FromLevel + "~" + to + "레벨 " + n + "회");
-                en.Add(n + " at levels " + rows[i].FromLevel + "-" + to);
+                ko.Add((rows[i].FromLevel == to ? to.ToString() : rows[i].FromLevel + "~" + to) + "레벨 " + n + "회");
+                en.Add(n + (rows[i].FromLevel == to ? " at level " + to : " at levels " + rows[i].FromLevel + "-" + to));
                 i = j;
             }
             return new KeyValuePair<string, string>(string.Join(", ", ko.ToArray()), string.Join(", ", en.ToArray()));
@@ -603,9 +604,9 @@ namespace Golemancer
             var l = new List<GeneratedString>();
             var counts = OverdriveCountSummary;
             int per = GolemRules.Dials.OverdriveRoundsPerExtractLevel;
-            string commonKo = "신속 행동으로 준비해 둔 추출물 하나를 골렘에게 주입한다. 추출물 레벨 × " + per + " 라운드 동안 골렘의 한 라운드 슬램 횟수가 늘어난다(연금술사 " + counts.Key
+            string commonKo = "신속 행동으로 준비해 둔 추출물 하나를 골렘에게 주입한다. 추출물 레벨 × " + per + " 라운드 동안 학파 효과를 얻는다. 전력 공격의 슬램 횟수는 평소와 같다(연금술사 " + counts.Key
                 + "). 합체 중이면 골렘술사의 슬램이 그 횟수가 되고(최소 " + GolemRules.Dials.FusionHandSlams + "회) 학파 효과도 골렘술사가 받는다. 반대 학파 추출물도 1개로 센다. 이미 폭주 중이면 쓸 수 없고, 골렘이 부서지면 즉시 끝난다.";
-            string commonEn = "As a swift action, inject one prepared extract into the golem. For extract level x " + per + " rounds the golem makes more slam attacks each round (" + counts.Value
+            string commonEn = "As a swift action, inject one prepared extract into the golem. For extract level x " + per + " rounds the golem gains the extract’s school effect. It uses its normal full-attack slam count (" + counts.Value
                 + " by alchemist level). While fused the Golemancer's slams use that number instead (minimum " + GolemRules.Dials.FusionHandSlams + ") and the Golemancer receives the school effect. An opposition-school extract still counts as one. Cannot be used while an overdrive is running; it ends at once if the golem is broken.";
             var listKo = new List<string>(); var listEn = new List<string>();
             foreach (var s in SchoolChoices)

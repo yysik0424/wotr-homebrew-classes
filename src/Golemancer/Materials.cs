@@ -498,7 +498,7 @@ namespace Golemancer
             SetField(poly, "m_ExitTransition", new Polymorph.VisualTransitionSettings());
             // 엔진은 외부 전환이 있으면 인라인 전환(위 두 줄) 대신 이것을 쓴다(FusionFxTable 머리말). 재질 버프가 살아 있는 View 에서 켜지고 꺼질 때만 재생 — 로드·생성 경로는 즉시(immediate) 교체라 FX 없음(Polymorph.HandleUnitSpawned @0014 ldc.i4.1).
             SetField(poly, FusionFxTable.TransitionField, transition);
-            AddComponents(b, poly);
+            AddComponents(b, poly, new SlamWeaponSets { MaterialKey = key });
             var back = b.GetComponent<Polymorph>();
             if (!ReferenceEquals(FindField(typeof(Polymorph), FusionFxTable.TransitionField).GetValue(back), transition))
                 throw new InvalidOperationException("Golemancer: material buff " + b.name + " transition FX readback failed");
@@ -711,6 +711,7 @@ namespace Golemancer
             var stillMissing = MissingBuffFacts(golem, m);
             if (stillMissing.Length > 0) throw new InvalidOperationException("Golemancer: Reconcile readback: material facts missing [" + string.Join(",", stillMissing) + "]");
             SlamLimbs.Readback(golem, limbs);
+            SlamWeaponSets.Apply(golem, buffKey, after[0].Context);
             return m.Id;
         }
     }

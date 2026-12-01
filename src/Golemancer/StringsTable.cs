@@ -88,6 +88,12 @@ namespace Golemancer
             ["Repair.L4.Name"] = ("응급 수리 (4레벨 추출물)", "Emergency Repair (4th-level extract)"),
             ["Repair.L5.Name"] = ("응급 수리 (5레벨 추출물)", "Emergency Repair (5th-level extract)"),
             ["Repair.L6.Name"] = ("응급 수리 (6레벨 추출물)", "Emergency Repair (6th-level extract)"),
+            ["Repair.Unknown"] = ("현재 골렘의 수리 상태를 확인할 수 없습니다.", "The golem's repair state is unavailable."),
+            ["Repair.NoGolem"] = ("결속된 골렘이 필요합니다.", "Your bound golem must be present."),
+            ["Repair.FusionBusy"] = ("골렘의 합체 전환이 끝나야 합니다.", "Wait until the fusion transition has finished."),
+            ["Repair.NothingToRepair"] = ("골렘이 온전하며 수리할 피해가 없습니다.", "The golem is intact and has no damage to repair."),
+            ["Repair.NoSlot"] = ("선택한 단계에 준비해 둔 추출물이 남아 있지 않습니다.", "No prepared extract of the selected level remains."),
+            ["Repair.NotAdjacent"] = ("골렘의 5피트 이내로 이동하세요.", "Move within 5 feet of the golem."),
             ["Repair.Unavailable"] = ("골렘이 인접해 있고(합체 중이면 거리 무관), 고칠 것이 있으며, 그 레벨에 준비한 추출물이 있어야 한다.", "Needs an adjacent golem (any distance while fused) with something to repair and a prepared extract of that level."),
             ["SharedImmunityFeature.Name"] = ("면역 공유", "Shared Immunity"),
             // 면역 공유 특성 설명("SharedImmunityFeature.Description")은 ChoiceText 가 카탈로그에서 만든다(2026-11-17).
@@ -102,8 +108,8 @@ namespace Golemancer
             ["Overdrive.Name"] = ("골렘 폭주", "Golem Overdrive"),
             ["OverdriveBuff.Name"] = ("골렘 폭주", "Golem Overdrive"),
             ["OverdriveBuff.Description"] = (
-                "골렘에게 추출물을 주입했다. 지속 동안 골렘(합체 중이면 골렘술사)의 슬램 횟수가 늘고 소모한 추출물 학파의 효과가 붙는다. 골렘이 부서지면 즉시 끝난다.",
-                "An extract has been injected into the golem. For the duration the golem (the Golemancer while fused) makes more slam attacks and gains the effect of the spent extract's school. Ends at once if the golem is broken."),
+                "골렘에게 추출물을 주입했다. 지속시간 동안 골렘(합체 중이면 골렘술사)이 소모한 추출물의 학파 효과를 받는다. 골렘이 부서지면 즉시 끝난다.",
+                "An extract has been injected into the golem. For the duration the golem (the Golemancer while fused) gains the effect of the spent extract's school. Ends at once if the golem is broken."),
             ["Overdrive.Block.Unknown"] = ("골렘이나 추출물의 상태를 읽을 수 없다(모드 로그에 오류가 남았다).", "The golem or the extracts could not be read (an error was written to the mod log)."),
             ["Overdrive.Block.AlreadyActive"] = ("이미 폭주 중이다.", "An overdrive is already running."),
             ["Overdrive.Block.NoGolem"] = ("골렘이 없다.", "There is no golem."),
@@ -123,7 +129,7 @@ namespace Golemancer
             var n = OverdriveRules.NormalCountSummary;
             var table = ChoiceText.GolemBaseTable();
             var golem = t["GolemFeature.Description"];
-            t["GolemFeature.Description"] = (golem.ko + "\n" + table.Key + "\n골렘은 한 라운드에 슬램을 친다: 연금술사 " + n.Key + ".", golem.en + "\n" + table.Value + "\nThe golem makes slam attacks each round: " + n.Value + " by alchemist level.");
+            t["GolemFeature.Description"] = (golem.ko + "\n" + table.Key + "\n슬램마다 같은 번호의 무기 세트에서 양손의 일반 속성과 가장 높은 강화 보너스를 받는다. 빈 세트는 기본 슬램을 친다.\n골렘은 한 라운드에 슬램을 친다: 연금술사 " + n.Key + ".", golem.en + "\n" + table.Value + "\nEach slam uses the matching weapon set, combining ordinary properties from both hands and the highest enhancement bonus. An empty set makes an ordinary slam.\nThe golem makes slam attacks each round: " + n.Value + " by alchemist level.");
             var str = ChoiceText.FusionStrengthRule();
             var fusion = t["FusionFeature.Description"];
             t["FusionFeature.Description"] = (fusion.ko + "\n" + str.Key + "\n골렘 폭주 중에는 합체한 골렘술사의 슬램 횟수가 폭주 값을 따른다(최소 " + GolemRules.Dials.FusionHandSlams + "회).", fusion.en + "\n" + str.Value + "\nDuring a golem overdrive the fused Golemancer's slams follow the overdrive number (minimum " + GolemRules.Dials.FusionHandSlams + ").");
@@ -493,12 +499,12 @@ namespace Golemancer
             var old = prev.Length == 1
                 ? MaterialName(prev[0])
                 : F("{0} 중 {1}레벨에 고른 것", "{0}, chosen at level {1}", Join("·", ", ", prev.Select(MaterialName)), ml[k - 1]);
-            lines.Add(F("지금 재질({0})은 사라지고 골렘의 모습·크기·추가 면역·특수 능력·수치가 새 재질의 것으로 바뀐다.", "The current material ({0}) is removed; the golem's look, size, additional immunities, special abilities and numbers become the new material's.", old));
+            lines.Add(F("지금 재질({0})은 사라지고 골렘의 모습·크기·추가 면역·특수 능력·수치가 새 재질의 것으로 바뀐다.", "Replaces {0}. Your golem takes the new material’s appearance, size, immunities, abilities and stats.", old));
             lines.Add(k + 1 < ml.Count
                 ? F("고른 재질은 {0}~{1}레벨 동안 쓰고 {2}레벨에 다시 고른다.", "The chosen material is used from level {0} to {1}; you choose again at level {2}.", lo, hi, ml[k + 1])
                 : F("고른 재질은 {0}레벨부터 {1}레벨까지 쓴다. 마지막 재질 선택이다.", "The chosen material is used from level {0} to {1}: the last material choice.", lo, hi));
             lines.Add(new P("수치는 기준표에 재질 비율을 곱해 반올림한 값이며 선택지마다 실제 값이 적혀 있다. 이 구간의 기준표(비율을 곱하기 전):",
-                "Numbers are the base table times the material ratio, rounded; each choice lists its actual values. Base table:"));
+                "Each choice lists its rounded, material-adjusted stats. Base values:"));
             foreach (int l in BaseShownLevels(legal)) lines.Add(BaseLine(l));
             var counts = OverdriveRules.NormalCountSummary;
             lines.Add(F("슬램(한글 패치 표기 「후려치기」) 횟수는 재질과 무관하다: 연금술사 {0}.", "Slams per round do not depend on the material: {0} by alchemist level.", new P(counts.Key, counts.Value)));

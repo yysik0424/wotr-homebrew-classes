@@ -197,8 +197,15 @@ namespace Golemancer
     public class GolemancerRepairRestriction : BlueprintComponent, IAbilityCasterRestriction
     {
         public int SlotLevel;
-        public bool IsCasterRestrictionPassed(UnitEntityData caster) { return Repair.Check(caster, SlotLevel) == RepairBlock.None; }
-        public string GetAbilityCasterRestrictionUIText() { return Strings.Resolve(ModContext.StringPrefix + "Repair.Unavailable"); }
+        [ThreadStatic] static RepairBlock blockingReason;
+        public bool IsCasterRestrictionPassed(UnitEntityData caster)
+        {
+            blockingReason = Repair.Check(caster, SlotLevel);
+            return blockingReason == RepairBlock.None;
+        }
+        public string GetAbilityCasterRestrictionUIText() => Strings.Resolve(ModContext.StringPrefix +
+            (blockingReason == RepairBlock.None ? "Repair.Unavailable" : "Repair." + blockingReason));
+
     }
 
     public class ContextActionGolemRepair : ContextAction
