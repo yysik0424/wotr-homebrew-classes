@@ -10,6 +10,14 @@ namespace ChimeraMonk
 
          
         public const string MutationSelection = "bd51830822b84303b4db63261702062c";
+        public const string EchoAbility = "6f98cc39ffa8491890f821195c54f346";
+        public const string EchoResource = "53c7577608f046d5bbe5786bf65c2fd9";
+        public const string EchoMark = "6e2af5f41fe145069ad8f7dbd360a036";
+        public const string GlandAbility = "69ea1d644ab74acd95cd37a844224bf8";
+        public const string GlandStrongAbility = "b224e8559cb04c25a415b4a138585ef2";
+        public const string GlandResource = "668ae8dad3474f57b3232a806847687c";
+        public const string TendonMark = "aa7eea7d8712481ca8c26b4ad6b99c4a";
+        public const string TendonSlow = "df44b3edd13047bea44a33572c9f02d1";
         public static class Mutation
         {
             public const string Tail = "5b5d98f4f52441f0932c6a607270f395";
@@ -26,13 +34,16 @@ namespace ChimeraMonk
             public const string ExtraEyes = "94c1dbec822a403aaafe5921c6afbeed";
             public const string ExtraEars = "f01c1f4e940b475bbe8daf8a33811184";
             public const string ExtraSenses = "a81729e097d84b308d1ce4d5ee682a73";
+            public const string HookedTendons = "a7814d2a21084921b7010c97e5377c61";
+            public const string EchoOrgan = "386e35c4f4424bed8551caa4e401c1e5";
+            public const string ShockCartilage = "52c65822f84c4f6fbdcfba03a1b4c6e1";
+            public const string GlandBurst = "efef9f68b3bb42c69ccddc0531c4ba89";
             public const string ExtraHeart = "54b683b8379a4729a9239b0ef9618be9";
             public const string ExtraLung = "4beb02e030494e44836f48e84eb5bd50";
             // 2026-11-16 발급(소유자 결정 2번): 뿔 — 들이받기 자연 공격.
             public const string Horn = "889fcd4cfe114e699bb98bc9523ad2e3";
             // 2026-11-16 발급(소유자 결정 4번): 부분 변환 II · III(중첩 선택). 이름 = ChimeraRules.AspectStages 의 Id("Aspect" + 단계 번호).
             public const string Aspect2 = "4b2326dde0824983aaddff501216120d";
-            public const string Aspect3 = "6610930fa49248a6b9cbe451eb1749da";
         }
         // 폐지된 블루프린트(소유자 결정 2026-11-17: 추가 꼬리 삭제 — 엔진이 꼬리 종류 추가 사지를 캐릭터당 1개로 제한해 공격이 늘지 않았다).
         // 지우지 않는다: 이 변이를 이미 고른 캐릭터의 세이브가 이 GUID 의 사실(특성)을 참조한다. 값은 2026-11-14 발급 당시 그대로이고 절대 바꾸지 않는다.
@@ -44,6 +55,7 @@ namespace ChimeraMonk
         //    이 무기가 UnitBody.m_AdditionalLimbs / m_UnusedAdditionalLimbs(둘 다 JsonProperty)에 남을 수 있어 블루프린트를 남긴다.
         public static class Retired
         {
+            public const string MutationAspect3 = "6610930fa49248a6b9cbe451eb1749da";
             public const string MutationExtraTail = "9ce39150ada849a1afe768c7d68044c6";
             public const string WeaponExtraTail = "d1a0a095f359496f930dbeb61404ba00";
         }

@@ -72,14 +72,5 @@ namespace PhantomBlade
             if (!unit.Resources.ContainsResource(res)) throw new InvalidOperationException("PhantomBlade: " + who + " owner " + unit.CharacterName + " has no " + res.name + " (the level-" + GhostSlash.FirstLevel + " ghost slash feature's AddAbilityResources missing?)");
             return res;
         }
-
-        // 흡수 풀 자원. Resources.Spend/Restore 는 자원이 없으면 PFLog 오류만 남기고 돌아간다(Spend IL 0020, Restore IL 0057) → 먼저 확인해 던진다.
-        internal static BlueprintAbilityResource Pool(UnitEntityData unit, string who)
-        {
-            var res = StandBlueprints.PoolResource;
-            if (res == null) throw new InvalidOperationException("PhantomBlade: " + who + " before StandBlueprints.Build() (PoolResource is null)");
-            if (!unit.Resources.ContainsResource(res)) throw new InvalidOperationException("PhantomBlade: " + who + " owner " + unit.CharacterName + " has no " + res.name + " (StandFeature's AddAbilityResources missing?)");
-            return res;
-        }
     }
 }

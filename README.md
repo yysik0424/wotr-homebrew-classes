@@ -4,7 +4,7 @@
 
 A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod Manager mod. Command a pack of animals as a hunter, wear your golem as an alchemist, or fight alongside an ancestral weapon as a barbarian.
 
-> [Download 0.17.39-beta for Unity Mod Manager](https://github.com/yysik0424/wotr-homebrew-classes/releases/download/v0.17.39-beta/HomebrewClasses-0.17.39-beta.zip) · [Release notes and test coverage](release-notes-0.17.39-beta.md)
+> [Download 0.22.3-beta for Unity Mod Manager](https://github.com/yysik0424/wotr-homebrew-classes/releases/download/v0.22.3-beta/HomebrewClasses-0.22.3-beta.zip) · [Release notes and test coverage](release-notes-0.22.3-beta.md)
 
 [Class list](#the-classes) · [Turn-based combat information](#turn-based-combat-information)
 
@@ -84,7 +84,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 ## Installation
 
 1. Close the game. If you installed any of the twelve standalone class mods, move their folders outside the game’s `Mods` directory. Keep these backups to restore your previous installation.
-2. Select the game in Unity Mod Manager and locate `HomebrewClasses-0.17.39-beta.zip`.
+2. Select the game in Unity Mod Manager and locate `HomebrewClasses-0.22.3-beta.zip`. This release includes the features described below under development versions through 0.22.3-beta.
 3. Drag the ZIP into Unity Mod Manager or extract it to the game’s `Mods` directory. Check that `Mods/HomebrewClasses` contains `Info.json`, `HomebrewClasses.dll` and a `classes` folder with 21 DLLs.
 4. Start the game. The archetypes appear in character creation under their base classes.
 
@@ -95,7 +95,7 @@ If a required mod is missing, only that one class is left out. The rest of the m
 In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Managed` directory and `WOTR_CSC` to the Visual Studio Roslyn `csc.exe` executable. Install Unity Mod Manager for the game first. Run this command with a new or empty output directory.
 
 ```powershell
-.\tools\package.ps1 -Version 0.19.4-beta -Out .\out -NoDevCompare
+.\tools\package.ps1 -Version 0.19.12-beta -Out .\out -NoDevCompare
 ```
 
 ## Settings
@@ -956,7 +956,7 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 - **Gained**: level 1, automatically. The golem is a companion unit that occupies the animal companion slot and levels up with you (Hit Dice = alchemist level).
 - **Type**: construct. It has the common construct immunities (sleep, paralysis, fear, mind-affecting effects, poison and so on). Alchemical healing does not mend it. It does not have the base game wood golem's blanket spell immunity.
 - **Chassis**: d10 Hit Dice and full base attack bonus, like base game constructs. The golem does not pick feats.
-**Development build 0.22.3-beta.** On a full attack, slam one draws from weapon set one, slam two from set two, and so on. Each set combines standard weapon properties from both hands once and uses the higher enhancement bonus. A flaming +3 weapon paired with a frost +2 weapon adds flaming, frost and +3 to that slam. An empty set still makes its ordinary material slam. Changing the selected set or weapon type preserves the order and the slam damage dice. Unique triggered effects require individual verification.
+**0.22.3-beta.** On a full attack, slam one draws from weapon set one, slam two from set two, and so on. Each set combines standard weapon properties from both hands once and uses the higher enhancement bonus. A flaming +3 weapon paired with a frost +2 weapon adds flaming, frost and +3 to that slam. An empty set still makes its ordinary material slam. Changing the selected set or weapon type preserves the order and the slam damage dice. Unique triggered effects require individual verification.
 
 | Alchemist level | Slams on a full attack | Matching weapon sets |
 |---|---|---|
@@ -1697,7 +1697,7 @@ Levels 4, 8, 12, 17 and 19 grant nothing from the archetype beyond normal spell 
 
 #### Arcane Vortex and Arcane Storm
 
-Added in development build 0.17.46-beta. The current public GitHub release is 0.17.39-beta. Each is a standard-action spell-like ability with its own daily uses and works with any equipment. Only enemies around the caster are affected. Spell resistance applies. Each enemy makes a Fortitude save against DC 10 + half your wizard level (rounded down) + your Intelligence modifier. A successful save halves the damage and prevents movement.
+Added in development build 0.17.46-beta. Each is a standard-action spell-like ability with its own daily uses and works with any equipment. Only enemies around the caster are affected. Spell resistance applies. Each enemy makes a Fortitude save against DC 10 + half your wizard level (rounded down) + your Intelligence modifier. A successful save halves the damage and prevents movement.
 
 Vortex pulls each enemy toward an open space beside you. Obstacles or occupied spaces can shorten the pull. Storm pushes each enemy up to 10 feet away. At wizard level 20, Vortex deals 10d6 and Storm deals 20d6 force damage per enemy.
 
@@ -2160,7 +2160,7 @@ Breath: Fire, Breath: Cold, Breath: Acid or Breath: Electricity. Only the energy
 
 #### Mutations available from level 14
 
-Added in development build 0.17.46-beta. The current public GitHub release is 0.17.39-beta. These four options share the regular mutation picks at monk levels 14, 16 and 18, so one character can learn up to three. Echo Organ and Glandular Burst each have their own three daily uses.
+Added in development build 0.17.46-beta. These four options share the regular mutation picks at monk levels 14, 16 and 18, so one character can learn up to three. Echo Organ and Glandular Burst each have their own three daily uses.
 
 | Mutation | Base effect | While the chimeric mutagen is active |
 |---|---|---|
@@ -3831,7 +3831,7 @@ Available from development build 0.18.0-beta. Choose Shifter with *The Last Sark
 | Beast aspect | Pick your first of ten beasts. By level 20 you know five. |
 | Element and technique | You learn fire, cold, electricity and acid together at level 1. Separately, pick **Empowering** or **Reaching Mutation** as the first of four techniques. |
 
-From development build 0.19.17-beta, expand **Metamorphic Techniques** in the abilities panel to see the four elements and this character’s learned techniques. Reaching, Bolstering, Piercing, Extending, Heightening, Intensifying and Persistent start enabled. Select a technique to toggle its effect. Hover over the icon to see **On** or **Off** beside its name. In NWN2 QuickCast, right-click the parent button to open the list. Quickening and Maximizing are activated from the same menu.
+From development build 0.19.18-beta, expand **Metamorphic Techniques** to choose or switch between the four elements for free. Each of the eleven sustained techniques costs **1 mana for 1 minute** once learned. It expires automatically. You can turn it off early for free, with no refund. Sustained techniques start off when upgrading an existing character. Hover over an icon to see **On** or **Off**. In NWN2 QuickCast, right-click the parent icon. A Quickening attack and arming Maximizing each cost a swift action and 1 mana.
 
 The active elemental mutation lights up on the action bar. Its icon appears among the character’s active effects as **Active Element** with the element’s name. Select a different element to switch, or press the lit button again to turn it off.
 
@@ -3897,7 +3897,7 @@ The first column shows the **first level at which you have a selection available
 | 11 | Extending | Doubles the duration of Burning, Rime and Flaring effects. Requires one of the three. |
 | 11 | Heightening | +2 to form and mutation save DCs. Requires a form or mutation with a saving throw. |
 | 11 | Intensifying | Raises the elemental damage cap from 3d4 to 5d4 per hit. |
-| 11 | Quickening | Make one attack with your primary natural weapon against an enemy in reach as a swift action. |
+| 11 | Quickening | Spend a swift action and 1 mana to make one attack with your primary natural weapon against an enemy in reach. |
 | 11 | Persistent | An enemy that succeeds on a form or mutation save must save a second time to resist. Requires a form or mutation with a saving throw. |
 | 16 | Maximizing | Spend a swift action and 1 mana to maximize base weapon and elemental mutation dice on your **next natural weapon hit**. |
 
@@ -3905,7 +3905,7 @@ The first column shows the **first level at which you have a selection available
 
 | Role | Example picks | What to do on your turn |
 |---|---|---|
-| Cold control | Learn hydra. Take Reaching at 1, Rime at 6, Persistent at 11 and Intensifying at 16. | Turn on cold and Rime, then full attack. Five hits on one foe give it one entangle attempt. With Persistent, a successful first save requires a second success. |
+| Cold control | Learn hydra. Take Reaching at 1, Rime at 6, Persistent at 11 and Intensifying at 16. | Choose cold for free, spend 2 mana to activate Rime and Persistent, then full attack. Five hits on one foe give it one entangle attempt. While Persistent is active, a successful first save requires a second success. |
 | Front-line damage | Start with owlbear, then learn purple worm. Take Empowering at 1, Piercing at 6, Intensifying at 11 and Maximizing at 16. | At 17, Mana Crystal lets you combine Empowering with an element. The owlbear minor form adds Strength and the worm minor form adds damage to each natural attack. |
 | Disrupt enemy casters | Learn dweomercat, pick Reaching at 1 and Quickening at 11. | Leap as a swift action if an enemy spell targeted or caught you within the last round and there is a clear landing space. Already in reach? Spend that swift action on one primary natural attack. |
 
@@ -3923,9 +3923,9 @@ Ability score bonuses from minor forms, including owlbear Strength and dweomerca
 
 ### Two combat examples
 
-**Level 6 hydra.** Take Reaching at 1 and Rime at 6. Activate cold and Rime, then bite with all five heads. Each hit adds 2d4 cold. If all five hit the same enemy, they add 10d4 cold before resistance, but that enemy rolls only one save against entanglement. Hitting a second enemy gives it a separate save.
+**Level 6 hydra.** Take Reaching at 1 and Rime at 6. Choose cold for free and spend 1 mana on Rime, then bite with all five heads. The five bites share that activation. Each hit adds 2d4 cold. If all five hit the same enemy, they add 10d4 cold before resistance, but that enemy rolls only one save against entanglement. Hitting a second enemy gives it a separate save.
 
-**Level 20 crystal.** Elemental damage starts at 1d4 and gains 1d4 every five levels, capped at 3d4 normally or 5d4 with Intensifying. In crystal form, use **Perfect Crystallization** as a swift action to maximize base weapon and elemental mutation dice on every natural hit for one round. With Intensifying, that is 20 elemental damage per hit before resistance. Perfect Crystallization has its own use once per rest. Ordinary Maximizing draws on mana equal to **3 + half shifter level (rounded down) + Wisdom modifier** per rest, minimum 1.
+**Level 20 crystal.** Elemental damage starts at 1d4 and gains 1d4 every five levels, capped at 3d4 normally or 5d4 while Intensifying is active. In crystal form, use **Perfect Crystallization** as a swift action to maximize base weapon and elemental mutation dice on every natural hit for one round. With Intensifying active, that is 20 elemental damage per hit before resistance. Perfect Crystallization has its own use once per rest. Learned techniques share a pool equal to **3 + half shifter level (rounded down) + Wisdom modifier** per rest, minimum 1.
 
 </details>
 
@@ -4173,6 +4173,7 @@ These blessings last **one round** on allies in range. They follow the deity’s
 
 </details>
 
+
 ## Singing Sword
 
 <details>
@@ -4185,9 +4186,26 @@ Available in development build **0.20.0-beta**. The Singing Sword is an Intellig
 | Character creation | What to expect |
 |---|---|
 | Base progression | d8 Hit Die, three-quarter base attack bonus, good Fortitude and Will saves. |
-| Ability scores | Intelligence sets your skald spell save DCs, grants bonus spell slots, and contributes to combat maneuver checks made by your dances. Ordinary melee attack and damage rolls use the ability scores appropriate to your weapon and feats. |
-| At level 1 | You learn both Offensive Spin and Defensive Spin. You can choose a dance again, so the two starting spins can carry you through all four movements. |
+| Ability scores | Dexterity can govern melee attack rolls with finesse weapons such as daggers and rapiers. Intelligence governs spell DCs, bonus spell slots and dance maneuvers. Aldori dueling swords qualify, and you start proficient with them. An ordinary longsword uses Strength to hit by default. |
+| At level 1 | From development build 0.22.1-beta you gain **Weapon Finesse** as a bonus feat and proficiency with all finesse weapons. Finesse Training later grants Dexterity to melee damage with your chosen weapon types. Offensive Spin and Defensive Spin can carry you through all four movements. |
 | Features you keep | Skald weapon and armor proficiencies, Bardic Knowledge, and skald talents. Your personal damage reduction improves at levels 9, 14, and 19. |
+
+### Finesse Training and Dexterity to damage
+
+At skald levels **3, 11 and 19**, choose one weapon type from the rogue’s Finesse Training list. If you pick dueling swords at level 3, Dexterity applies to melee attack and damage with any dueling sword you equip. Pick rapiers at level 11 to cover both types, then add a third type at level 19. Training in the same weapon from another class already provides its benefit.
+
+The table below lists level-1 **proficiencies**. The game’s rogue **Finesse Training selection** determines which weapons you can train for damage. For example, siangham qualifies for Weapon Finesse but has no entry in the base game’s Finesse Training selection. Characters who passed a training level on an earlier build can choose missed weapons at their next level-up or during retraining.
+
+### Finesse weapons you can use from level 1
+
+| Group | Weapons |
+|---|---|
+| Swords | Shortsword, rapier, Aldori dueling sword, estoc, elven curve blade, sawtooth sabre |
+| Daggers and other blades | Dagger, punching dagger, kukri, sickle, starknife, kama, sai, siangham |
+| Other melee weapons | Handaxe, light mace, light hammer, light pick, nunchaku |
+| Shields and unarmed | Light shield bash, spiked light shield bash, unarmed strike |
+
+These proficiencies let you wield the weapons. The usual two-weapon penalties and shield bash rules apply.
 
 ### What you give up
 
@@ -4209,7 +4227,7 @@ A daily use buys **one new sequence**. A level 5 Singing Sword can open with Pre
 | 5 | — | 3 | 2 |
 | 6 | Flowing Dance | 4 | 2 |
 | 9 | — | 4 | 3 |
-| 10 | Riposte Dance | 5 | 3 |
+| 10 | Riposte Dance and Linked Dances | 5 | 3 |
 | 13 | — | 5 | 4 |
 | 14 | Linebreaker Dance | 6 | 4 |
 | 17–20 | — | 6 | 5 |
@@ -4236,8 +4254,14 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
 2. **Create an opening with that dance.** Offensive Spin asks you to land a melee hit. For Defensive Spin, an enemy only needs to attack you in melee. The skald who created an opening can use it after switching dances.
-3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitavtive → Aria → Finale, even if you choose the same dance again. Switching replaces the previous dance’s basic effect. Each movement’s extra effect triggers once when its condition is met.
-4. **Hold your current dance if you need its basic effect.** You have four rounds from activation to continue the sequence. If it expires or combat ends, the openings clear. Entering a dance after Finale starts a fresh Prelude and costs another daily use.
+3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitavtive → Aria → Finale, even if you choose the same dance again. The new movement determines the special effect. From level 10, the previous dance’s basic effects can briefly continue. Each movement’s extra effect triggers once when its condition is met.
+4. **Hold your current dance if you need its basic effect.** From development build 0.22.1-beta, each movement lasts **10 rounds (one minute in real time)**. From the next round onward, enter the same or a different dance whenever you want to advance. The new movement gets its own ten rounds. If it expires or combat ends, the openings clear. Entering a dance after Finale starts a fresh Prelude and costs another daily use.
+
+### Level 10 · Linked Dances
+
+Switch to a different dance during the same sequence to keep the previous dance’s **basic effects for two rounds (12 seconds in real time)**. Switch from Offensive Spin to Defensive Spin, for example, and you can hold your ground with the new AC bonus while retaining +2 to melee attack and damage, maximized base melee weapon dice and an extra full-attack strike for two rounds. Defensive Spin still roots you in place.
+
+Only the most recent previous dance carries over. Switching to a third dance replaces the carried effects. Repeating the same dance does not stack effects or extend the carryover timer. The previous movement’s special effects cannot trigger again. Ending the sequence or leaving combat clears the carryover.
 
 ### What each dance does
 
@@ -4275,6 +4299,7 @@ Find the dance you want to enter down the left and the next movement across the 
 **Finding a command.** Whirlwind Slash, Flowing Step, and Breaking Strike appear while their respective dance is active. **Choose Opponent** appears in Defensive Spin’s Finale and requires a foe you marked yourself. If you cannot start a new Prelude on a fresh round, check your remaining daily sequences.
 
 </details>
+
 
 ## Elemental Avatar
 
@@ -4368,6 +4393,7 @@ While transformed, **the base blast burn of a blast made solely of your first el
 **A level 7 encounter.** Transform at the entrance to a dungeon and you have seven minutes in fire form. Use blue flame blast against the first foe and Empowered blue flame blast against the next. The first blast costs zero burn and the second costs one before other reductions. Together they use just one daily transformation.
 
 </details>
+
 
 ## Blue Mage
 

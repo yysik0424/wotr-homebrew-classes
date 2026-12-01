@@ -25,10 +25,10 @@ namespace ChaosWarrior
         //   Buff = 벌점 버프(순위 = min(총 겹, PainPenaltyCap), 겹당 벌점) — 계수의 자식(Buff.StoreFact: 계수가 지워지면 엔진이 같이 지운다), 해제 주문으로 지워질 수 있고 다음 명중이 계수 기준으로 되살린다 ·
         //   LegacyOverflowBuff = 계수 이전 개발판(bbfb86d~0a07353)의 숨김 초과 버프 — 새로 붙이지 않는다. 그 판의 세이브를 불러올 때 블루프린트가 없어 사실이 떨어지지 않게 등록만 해 두고,
         //     남은 인스턴스는 그 시전자의 다음 명중이 새 계수로 옮긴 뒤 지운다(PainCore) — 명중이 없으면 원래 지속(3라운드) 뒤 만료된다(부품이 없어 그동안 효과도 없다).
-        public static BlueprintBuff Buff, CounterBuff, LegacyOverflowBuff, ProbeBuff, SaveSource;
+        public static BlueprintBuff Buff, CounterBuff, SpreadCounterBuff, LegacyOverflowBuff, ProbeBuff, SaveSource;
         public static BlueprintFeature AoeFeature;
 
-        public static bool Built { get { return Buff != null && CounterBuff != null && LegacyOverflowBuff != null && ProbeBuff != null && SaveSource != null && AoeFeature != null; } }
+        public static bool Built { get { return Buff != null && CounterBuff != null && SpreadCounterBuff != null && LegacyOverflowBuff != null && ProbeBuff != null && SaveSource != null && AoeFeature != null; } }
 
         public static void Build()
         {
@@ -41,6 +41,9 @@ namespace ChaosWarrior
             CounterBuff = BuildKit.Buff("ChaosWarriorPainCounterBuff", Guids.PainCounterBuff, "pain.count.name", "pain.count.desc", true, PainSpec.Stacking);
             CounterBuff.Ranks = PainRule.CounterRanks;
             AddComponents(CounterBuff, Comp(new NotDispelable()));
+            SpreadCounterBuff = BuildKit.Buff("ChaosWarriorPainSpreadCounter", Guids.PainSpreadCounter, "pain.save.name", "pain.aoe.desc", true, PainSpec.Stacking);
+            SpreadCounterBuff.Ranks = ChaosRules.Dials.PainSpreadThreshold + 1;
+            AddComponents(SpreadCounterBuff, Comp(new NotDispelable()));
             LegacyOverflowBuff = BuildKit.Buff("ChaosWarriorPainOverflowBuff", Guids.PainOverflowBuff, "pain.over.name", "pain.over.desc", true, PainSpec.Stacking);
             LegacyOverflowBuff.Ranks = ChaosRules.Dials.PainLegacyOverflowRanks;
             var desc = E<ModifierDescriptor>(PainSpec.PenaltyDescriptor);
@@ -76,12 +79,15 @@ namespace ChaosWarrior
             if (!Built) { d.Add("pain blueprints not built"); return d; }
             if (Buff.Stacking != E<StackingType>(PainSpec.Stacking) || Buff.Ranks != ChaosRules.Dials.PainPenaltyCap) d.Add("pain buff stacking/ranks " + Buff.Stacking + "/" + Buff.Ranks);
             if (CounterBuff.Stacking != E<StackingType>(PainSpec.Stacking) || CounterBuff.Ranks != PainRule.CounterRanks) d.Add("pain counter buff stacking/ranks " + CounterBuff.Stacking + "/" + CounterBuff.Ranks);
+            if (SpreadCounterBuff.Stacking != E<StackingType>(PainSpec.Stacking) || !SpreadCounterBuff.IsHiddenInUI ||
+                SpreadCounterBuff.Ranks != ChaosRules.Dials.PainSpreadThreshold + 1 || SpreadCounterBuff.GetComponent<NotDispelable>() == null)
+                d.Add("spread counter does not preserve separate progress per caster");
             var cc = CounterBuff.ComponentsArray ?? new BlueprintComponent[0];
             if (cc.Length != 1 || !(cc[0] is NotDispelable)) d.Add("pain counter buff components [" + string.Join(",", cc.Select(x => x == null ? "null" : x.GetType().Name).ToArray()) + "] (expected exactly NotDispelable)");
             if (!CounterBuff.IsHiddenInUI) d.Add("pain counter buff is not hidden");
             if (LegacyOverflowBuff.Stacking != E<StackingType>(PainSpec.Stacking) || LegacyOverflowBuff.Ranks != ChaosRules.Dials.PainLegacyOverflowRanks) d.Add("legacy pain overflow buff stacking/ranks " + LegacyOverflowBuff.Stacking + "/" + LegacyOverflowBuff.Ranks);
             if ((LegacyOverflowBuff.ComponentsArray ?? new BlueprintComponent[0]).Length != 0) d.Add("legacy pain overflow buff has " + LegacyOverflowBuff.ComponentsArray.Length + " components (expected none)");
-            var three = new[] { Buff, CounterBuff, LegacyOverflowBuff };
+            var three = new[] { Buff, CounterBuff, SpreadCounterBuff, LegacyOverflowBuff };
             if (three.Select(b => b.AssetGuid).Distinct().Count() != three.Length) d.Add("pain penalty / counter / legacy overflow buffs share a GUID");
             var stats = Buff.ComponentsArray.OfType<AddStatBonus>().Select(c => c.Stat + "/" + c.Descriptor + "/" + c.Value).ToList();
             var want = PainSpec.PenaltyStats.Select(s => s + "/" + PainSpec.PenaltyDescriptor + "/" + ChaosRules.Dials.PainPerStack).ToList();

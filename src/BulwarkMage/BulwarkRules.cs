@@ -43,6 +43,8 @@ namespace BulwarkMage
         public static class Dials
         {
              
+            public static readonly int StormRadius = 20, PushFeet = 10;
+             
             public static readonly int RebukesPerRound = 1;
              
             public static readonly int RebukeDailyBase = 3;

@@ -34,6 +34,8 @@ namespace SorrowInquisitor
             { "residual.desc", ("거두기 이후에도 본래 대상에게 남은 효과입니다.", "The portion of an affliction that remains with its original bearer.") },
             { "unavailable", ("남은 묵주 칸, 하루 횟수, 보관한 효과와 이번 라운드의 선고 횟수를 확인하세요.", "Check free slots, daily uses, stored afflictions and this round's discharge.") },
             { "target", ("거두기와 서원은 다른 동료를, 선고는 적을 지정하세요.", "Choose another ally for gathering or a vow, and an enemy for a sentence.") },
+            { "gather.noAffliction", ("이 동료에게 거둘 수 있는 상태이상이 없습니다.", "This ally has no affliction you can gather.") },
+            { "vow.duration", ("1라운드", "1 round") },
             { "counts", ("{0}  |  묵주 {1}/{2}  |  남은 거두기 {3}회  |  선택 한도 {4}", "{0}  |  Beads {1}/{2}  |  Gathers left {3}  |  Selection limit {4}") },
             { "empty", ("고를 수 있는 효과가 없습니다.", "No available afflictions.") },
             { "cancel", ("닫기", "Close") },

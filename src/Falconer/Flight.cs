@@ -100,7 +100,10 @@ namespace Falconer
         const int FlyingClaw = 2;
         Vector3 baseScale, launch, impact, approachDirection;
         UnitEntityData quarry;
-        float phase, diveTime = ReturnHome;
+        float diveTime = ReturnHome;
+        Transform perchRig, shoulder;
+        float nextPerchLookup;
+        internal bool IsDiving => diveTime < ReturnHome;
         Behaviour outline;
         float nextOutlineCheck;
 
@@ -109,13 +112,35 @@ namespace Falconer
             Owner = owner;
             Bird = bird;
             baseScale = transform.localScale;
-            Bird.Position = Orbit(owner.Position, phase);
+            bird.View.DoNotAdjustScale = true;
+            ApplyModelScale();
+            SetWorldPosition(PerchPosition());
             HideOutline();
         }
 
-        internal static Vector3 Orbit(Vector3 center, float angle)
+        void SetWorldPosition(Vector3 position)
         {
-            return center + new Vector3(2.1f * Mathf.Cos(angle), 2.65f + .22f * Mathf.Sin(2f * angle), 2.1f * Mathf.Sin(angle));
+            // UnitEntityData.Position changes the rules actor. Its setter does not move the rendered view.
+            transform.position = position;
+            Bird.Position = position;
+        }
+
+        Vector3 PerchPosition()
+        {
+            var view = Owner.View;
+            var rig = view.CharacterAvatar != null ? view.CharacterAvatar.transform : view.transform;
+            if (rig != perchRig || (shoulder == null && Time.unscaledTime >= nextPerchLookup))
+            {
+                perchRig = rig;
+                // L_Up_arm starts at the outer end of L_Clavicle in the native humanoid skeleton.
+                shoulder = Kingmaker.Visual.CharacterSystem.Character.FindBone(rig, "L_Up_arm");
+                nextPerchLookup = Time.unscaledTime + 1f;
+            }
+            float scale = Mathf.Abs(rig.lossyScale.y);
+            if (shoulder != null)
+                return shoulder.position + Vector3.up * (.06f * scale);
+            // Unusual/polymorphed rigs can lack the humanoid arm. Follow the body at shoulder height.
+            return Owner.EyePosition - view.transform.right * (.24f * scale) - Vector3.up * (.13f * scale);
         }
 
         internal static Vector3 DivePosition(float time, Vector3 start, Vector3 contact, Vector3 home)
@@ -162,6 +187,11 @@ namespace Falconer
                 outline.enabled = false;
         }
 
+        void ApplyModelScale()
+        {
+            transform.localScale = baseScale * Rules.HawkModelScale(Flight.Level(Owner));
+        }
+
         void LateUpdate()
         {
             if (Owner == null || Bird == null || Bird.DestroyMark)
@@ -172,23 +202,23 @@ namespace Falconer
                 return;
             }
             HideOutline();
+            ApplyModelScale();
             var dt = Game.Instance.TimeController.DeltaTime;
-            if (dt <= 0f)
-                return;
-            phase = (phase + dt * 1.25f) % (Mathf.PI * 2f);
-            var home = Orbit(Owner.Position, phase);
+            var home = PerchPosition();
             var previous = Bird.Position;
             diveTime = Mathf.Min(ReturnHome, diveTime + dt);
             if (diveTime <= LeaveTarget && quarry != null && !quarry.IsDisposed && !quarry.DestroyMark)
                 impact = quarry.Position + Vector3.up - approachDirection * .55f;
             var position = diveTime < ReturnHome ? DivePosition(diveTime, launch, impact, home) : home;
             // Hold the attack facing during contact. Taking flight again uses the actual return direction.
-            if ((position - previous).sqrMagnitude > .0001f)
+            if (IsDiving && (position - previous).sqrMagnitude > .0001f)
                 Bird.ForceLookAt(position);
-            Bird.Position = position;
-            transform.localScale = baseScale * (.42f * Rules.Scale(Flight.Level(Owner)));
-            if (diveTime >= ReturnHome)
+            SetWorldPosition(position);
+            if (!IsDiving)
+            {
+                Bird.ForceLookAt(position + Owner.View.transform.forward);
                 quarry = null;
+            }
         }
 
         internal static bool IsBeneficialSpell(Buff b)
@@ -261,6 +291,13 @@ namespace Falconer
         }
     }
 
+    [HarmonyPatch(typeof(Kingmaker.Controllers.Units.UnitPlaceOnGroundController), "TickUnit")]
+    static class HawkGroundPlacement
+    {
+        // The native ground raycast otherwise overwrites both positions with the floor height.
+        static bool Prefix(UnitEntityData data) => Blueprints.Bird == null || data.Blueprint != Blueprints.Bird;
+    }
+
     [HarmonyPatch(typeof(UnitAnimationManager), nameof(UnitAnimationManager.Tick))]
     static class HawkWingbeats
     {
@@ -269,7 +306,14 @@ namespace Falconer
         {
             if (Blueprints.Bird == null || __instance.View?.EntityData?.Blueprint != Blueprints.Bird) return;
             __instance.WalkSpeedType = UnitAnimationActionLocoMotion.WalkSpeedType.Normal;
-            __instance.Speed = 3.3f; // Eagle_AnimationSet_LocoMotion.DefaultSpeedMps
+            var flight = __instance.View.GetComponent<HawkFlight>();
+            __instance.Speed = LocomotionSpeed(flight != null && flight.IsDiving);
+        }
+
+        internal static float LocomotionSpeed(bool diving)
+        {
+            // Zero selects the native Eagle Idle pose. Run supplies wingbeats during the round trip.
+            return diving ? 3.3f : 0f;
         }
     }
 

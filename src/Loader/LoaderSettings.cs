@@ -6,6 +6,8 @@ namespace HomebrewClasses.Loader
     public sealed class LoaderSettings : UMM.ModSettings
     {
         public List<string> DisabledClasses = new List<string>();
+        // Number of quarters of a party member's XP. Missing in older settings means off.
+        public int ReserveExperienceQuarters;
 
         internal bool IsEnabled(string id) { return !DisabledClasses.Contains(id); }
         internal void SetEnabled(string id, bool enabled)

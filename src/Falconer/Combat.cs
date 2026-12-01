@@ -29,7 +29,7 @@ namespace Falconer
     public sealed class DiveAvailable : BlueprintComponent, IAbilityCasterRestriction
     {
         public bool IsCasterRestrictionPassed(UnitEntityData u) => !Hunting.Spent(u);
-        public string GetAbilityCasterRestrictionUIText() => Strings.Resolve(WotrClassMod.Common.ModContext.StringPrefix + "Dive.desc");
+        public string GetAbilityCasterRestrictionUIText() => Strings.Resolve(WotrClassMod.Common.ModContext.StringPrefix + "Dive.spent");
     }
 
     public sealed class HawkCommand : AbilityApplyEffect

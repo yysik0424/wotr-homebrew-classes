@@ -13,6 +13,7 @@ namespace Spellscribe
             F("Kingmaker.Blueprints.Classes.BlueprintCharacterClass", "m_Archetypes"),
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook", "m_CharacterClass"),
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook", "m_SpellsPerDay"),
+            F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook", "m_SpellSlots"),
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook", "m_SpellList"),
             F("Kingmaker.Blueprints.Facts.BlueprintUnitFact", "m_Description"),
             F("Kingmaker.Blueprints.Facts.BlueprintUnitFact", "m_DescriptionShort"),

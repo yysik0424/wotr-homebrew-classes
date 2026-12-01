@@ -23,13 +23,14 @@ namespace BlastMagus
     // 보강(컨트롤러 판정 5 의 목적 범위): 같은 유닛의 다른 사실이 AddKineticistPart 를 가지면(멀티클래스 BurnFeature) m_Settings 가 우연히 우리 것이어도 충돌로 본다
     //   — 로드 시 두 특성의 OnPostLoad 가 모두 Setup 을 불러 마지막 쪽이 m_Settings 를 차지하고(IL 0016~0017), 블라스트 메이거스 → 키네티시스트 순서에선
     //   상대 OnTurnOn 이 조용히 물러나 m_Settings 가 계속 우리 것이기 때문. 나중에 얻는 사실은 IUnitGainFactHandler(UnitLogicCollection.OnFactDidAttach IL 0029)로 다시 본다.
-    public class BlastPartGuard : UnitFactComponentDelegate, IUnitGainFactHandler
+    public class BlastPartGuard : UnitFactComponentDelegate, IUnitGainFactHandler, IUnitLostFactHandler
     {
         static FieldInfo settingsField;
 
         protected override void OnActivate() { Check(false); }
 
         protected override void OnTurnOn() { Check(true); }
+        protected override void OnPostLoad() { Check(true); }
 
         public void HandleUnitGainFact(EntityFact fact)
         {
@@ -40,7 +41,15 @@ namespace BlastMagus
             Check(true);
         }
 
-        void Check(bool partMustExist)
+        public void HandleUnitLostFact(EntityFact fact)
+        {
+            if (!ReferenceEquals(fact, Fact) && fact.Blueprint is BlueprintScriptableObject bp && bp.GetComponent<AddKineticistPart>() != null)
+                Recheck(true, fact);
+        }
+
+        void Check(bool partMustExist) { Recheck(partMustExist, null); }
+
+        void Recheck(bool partMustExist, EntityFact departing)
         {
             var owner = Owner;
             if (owner == null) throw new InvalidOperationException("BlastMagus: BlastPartGuard without an owner");
@@ -52,13 +61,27 @@ namespace BlastMagus
             if (part == null)
             {
                 if (!partMustExist) return; // legitimate no-op: OnActivate runs before AddKineticistPart.OnTurnOn creates the part (EntityFact.Activate IL 0121 < 0190); OnTurnOn decides
+                BlastState.SetShared(owner, false);
                 reason = "no UnitPartKineticist after AddKineticistPart.OnTurnOn (another mod skipped it?)";
             }
             else
             {
                 var settings = SettingsOf(part);
-                var other = owner.Facts.List.FirstOrDefault(f => !ReferenceEquals(f, Fact) && f.Blueprint is BlueprintScriptableObject b && b.GetComponent<AddKineticistPart>() != null);
+                var other = owner.Facts.List.FirstOrDefault(f => !ReferenceEquals(f, Fact) && !ReferenceEquals(f, departing) && f.Blueprint is BlueprintScriptableObject b && b.GetComponent<AddKineticistPart>() != null);
                 conflictingFact = other != null;
+                if (departing != null && other == null && ReferenceEquals(settings, ((BlueprintScriptableObject)departing.Blueprint).GetComponent<AddKineticistPart>()))
+                {
+                    part.Setup(mine);
+                    settings = mine;
+                }
+                if (other != null && (ReferenceEquals(settings, mine) || (departing != null &&
+                    ReferenceEquals(settings, ((BlueprintScriptableObject)departing.Blueprint).GetComponent<AddKineticistPart>()))))
+                {
+                    var foreign = ((BlueprintScriptableObject)other.Blueprint).GetComponent<AddKineticistPart>();
+                    part.Setup(foreign);
+                    settings = foreign;
+                }
+                BlastState.SetShared(owner, conflictingFact);
                 if (!ReferenceEquals(settings, mine))
                     reason = "part settings come from " + (settings == null ? "null" : settings.OwnerBlueprint == null ? settings.GetType().Name : settings.OwnerBlueprint.name);
                 else if (other != null)
@@ -70,9 +93,9 @@ namespace BlastMagus
                 return;
             }
             if (BlastState.Disable(owner, reason))
-                {
+            {
                 string text = "BlastMagus: UnitPartKineticist on " + owner.CharacterName + " is not ours (kineticist multiclass?) — blasts disabled (" + reason + ")";
-                if (conflictingFact) ModContext.Log(text);
+                if (conflictingFact) ModContext.Log("BlastMagus: native burn handles ranged blasts; magus weapon abilities remain active on " + owner.CharacterName);
                 else ModContext.LogError(text);
             }
         }
@@ -98,10 +121,15 @@ namespace BlastMagus
         {
             public S State;
             public string Reason;
+            public bool Shared;
             public bool UnknownLogged;
         }
 
         static readonly WeakKeyTable<UnitEntityData, Box> table = new WeakKeyTable<UnitEntityData, Box>();
+
+        internal static void SetShared(UnitEntityData unit, bool shared) { table.GetValue(unit, _ => new Box()).Shared = shared; }
+        internal static bool CanUseWeapon(UnitEntityData unit) => IsEnabled(unit) || SharesBurn(unit);
+        internal static bool SharesBurn(UnitEntityData unit) => table.TryGetValue(unit, out var box) && box.Shared;
 
         public static void Enable(UnitEntityData u)
         {

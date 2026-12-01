@@ -51,26 +51,48 @@ namespace PackWarden
             ["CallMounted.Description"] = (
                 "도보든 기승 중이든 전투에 들어가면 주 동물 동료와 같은 종의 보조 동물이 합류한다. 7~12레벨에는 1마리, 13레벨부터는 2마리가 합류한다. 전투 중에 타거나 내려도 무리는 함께 싸운다. 쓰러진 보조 동물은 다음 전투에 돌아온다.\n" + ShadowRuleKo,
                 "Auxiliaries of the main companion’s species join when you enter combat on foot or mounted. One joins at levels 7–12 and two from level 13. Mounting or dismounting during combat keeps the pack in the fight. Fallen auxiliaries return next combat.\n" + ShadowRuleEn),
-            ["Aspects.Name"] = ("무리의 두 상", "Aspects of the Pack"),
+            ["Aspects.Name"] = (
+                "무리의 상",
+                "Aspects of the Pack"),
             ["Aspects.Description"] = (
-                "사나운 상과 질긴 상 중 하나를 켠다. 한 상을 켜면 켜져 있던 다른 상은 꺼지고, 전환은 자유 행동이며 횟수 제한이 없다.\n사나운 상: 무리 전체의 명중과 피해에 보너스.\n질긴 상: 무리 전체의 방어도에 보너스. 보조 동물은 소환될 때 한 번 지혜 수정치 × 헌터 레벨의 임시 체력도 받는다.\n보너스는 지혜 수정치만큼이며(지혜 수정치가 0 이하이면 0, 깎이지는 않는다) 주 동물 동료와 보조 동물 모두에게 간다. 주인공은 영향 없음.",
-                "Switch on either the Fierce Aspect or the Tough Aspect. Switching one on turns the other off; switching is a free action with no limit.\nFierce Aspect: a bonus on the whole pack's attack and damage.\nTough Aspect: a bonus to the whole pack's AC. Auxiliary animals also receive temporary hit points equal to your Wisdom modifier × hunter level once, when summoned.\nThe bonus equals your Wisdom modifier (0 if the modifier is 0 or lower; it never becomes a penalty) and goes to the main animal companion and every auxiliary animal. The hunter is not affected."),
-            ["Aspect.Fierce.Name"] = ("사나운 상", "Fierce Aspect"),
+                "주 동물 동료와 보조 동물에게 적용할 상을 고른다.\n사나운 상은 피해, 예리한 상은 명중, 질긴 상은 방어도, 날쌘 상은 이동 속도, 불굴의 상은 세 가지 내성을 높인다.\n자유 행동으로 횟수 제한 없이 전환한다. 14레벨까지 한 가지, 15레벨부터 두 가지를 함께 사용할 수 있다.",
+                "Choose an aspect for your main animal companion and all auxiliaries.\nFierce improves damage, Keen improves attack rolls, Tough improves AC, Swift increases movement speed and Indomitable improves all three saving throws.\nSwitch as a free action at will. One aspect can be active through level 14, or any two from level 15."),
+            ["Aspect.Fierce.Name"] = (
+                "사나운 상",
+                "Fierce Aspect"),
             ["Aspect.Fierce.Description"] = (
-                "무리 전체(주 동물 동료와 보조 동물)의 명중과 피해에 지혜 수정치만큼 보너스를 준다. 주인공은 영향 없음. 질긴 상과 동시에 켤 수 없고(20레벨 제외), 전환은 자유 행동이다.",
-                "Grants the whole pack (main animal companion and auxiliary animals) an attack and damage bonus equal to your Wisdom modifier. The hunter is not affected. Cannot be on together with the Tough Aspect (except at level 20); switching is a free action."),
-            ["Aspect.Tough.Name"] = ("질긴 상", "Tough Aspect"),
+                "주 동물 동료와 보조 동물의 공격 피해에 헌터의 지혜 수정치만큼 보너스를 준다(최소 0).",
+                "Your main animal companion and auxiliaries add your Wisdom modifier (minimum 0) to attack damage."),
+            ["Aspect.Keen.Name"] = ("예리한 상", "Keen Aspect"),
+            ["Aspect.Keen.Description"] = (
+                "주 동물 동료와 보조 동물의 명중 굴림에 헌터의 지혜 수정치만큼 보너스를 준다(최소 0).",
+                "Your main animal companion and auxiliaries add your Wisdom modifier (minimum 0) to attack rolls."),
+            ["Aspect.Tough.Name"] = (
+                "질긴 상",
+                "Tough Aspect"),
             ["Aspect.Tough.Description"] = (
-                "무리 전체(주 동물 동료와 보조 동물)의 방어도에 지혜 수정치만큼 보너스를 준다. 보조 동물은 소환될 때 한 번 지혜 수정치 × 헌터 레벨의 임시 체력도 받는다(상을 바꿔도 다시 채워지지 않는다). 주인공은 영향 없음. 사나운 상과 동시에 켤 수 없고(20레벨 제외), 전환은 자유 행동이다.",
-                "Grants the whole pack (main animal companion and auxiliary animals) an AC bonus equal to your Wisdom modifier. Auxiliary animals also receive temporary hit points equal to your Wisdom modifier × hunter level once, when summoned (switching aspects does not refill them). The hunter is not affected. Cannot be on together with the Fierce Aspect (except at level 20); switching is a free action."),
+                "주 동물 동료와 보조 동물의 방어도에 헌터의 지혜 수정치만큼 보너스를 준다(최소 0). 이 상이 켜진 동안 소환된 보조는 지혜 보너스 × 헌터 레벨만큼 임시 체력을 한 번 얻는다. 상을 전환해도 임시 체력은 다시 차지 않는다.",
+                "Your main animal companion and auxiliaries gain an AC bonus equal to your Wisdom modifier (minimum 0). Auxiliaries summoned while this aspect is active gain temporary hit points equal to that bonus × your hunter level, once per summon. Switching aspects does not refill them."),
+            ["Aspect.Swift.Name"] = (
+                "날쌘 상",
+                "Swift Aspect"),
+            ["Aspect.Swift.Description"] = (
+                "주 동물 동료와 보조 동물의 이동 속도가 10피트 증가한다.",
+                "Your main animal companion and auxiliaries gain 10 feet of movement speed."),
+            ["Aspect.Indomitable.Name"] = (
+                "불굴의 상",
+                "Indomitable Aspect"),
+            ["Aspect.Indomitable.Description"] = (
+                "주 동물 동료와 보조 동물의 인내·반사·의지 내성 굴림에 헌터의 지혜 수정치만큼 보너스를 준다(최소 0).",
+                "Your main animal companion and auxiliaries add your Wisdom modifier (minimum 0) to Fortitude, Reflex and Will saving throws."),
             ["Aspect.ToughTempHp.Name"] = ("질긴 상: 임시 체력", "Tough Aspect: Temporary Hit Points"),
             ["Aspect.ToughTempHp.Description"] = (
                 "보조 동물이 소환될 때 한 번 받는 임시 체력. 지혜 수정치 × 헌터 레벨이며, 지혜 수정치가 0 이하이면 0이다. 상을 바꿔도 다시 채워지지 않는다.",
                 "Temporary hit points an auxiliary animal receives once when summoned: Wisdom modifier × hunter level, 0 if the modifier is 0 or lower. Switching aspects does not refill them."),
-            ["AspectBoth.Name"] = ("두 상 동시 활성", "Both Aspects"),
+            ["AspectBoth.Name"] = ("두 상 동시 활성", "Dual Aspects"),
             ["AspectBoth.Description"] = (
-                "사나운 상과 질긴 상을 동시에 켤 수 있다. 각 상의 보너스는 지혜 수정치만큼이며 주 동물 동료와 보조 동물에게만 간다. 주인공은 영향 없음.",
-                "The Fierce Aspect and the Tough Aspect can be on at the same time. Each bonus equals your Wisdom modifier and goes only to the main animal companion and auxiliary animals. The hunter is not affected."),
+                "헌터 15레벨부터 다섯 가지 무리의 상 중 원하는 두 가지를 함께 켤 수 있다. 세 번째 상을 켜면 먼저 켠 상이 꺼진다.",
+                "From hunter level 15, choose any two of the five pack aspects to use together. Activating a third switches off the oldest active aspect."),
             ["AuxNature.Name"] = ("무리의 보조 동물", "Pack Auxiliary"),
             ["AuxNature.Description"] = (NatureRuleKo, NatureRuleEn),
             ["AuxDiceRestore.Name"] = ("무리의 이빨", "Pack's Fangs"),

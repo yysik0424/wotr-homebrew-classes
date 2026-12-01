@@ -96,7 +96,6 @@ namespace PackWarden
             var template = Get<BlueprintFeatureBase>(Guids.Game.TandemTechniques) as BlueprintFeatureSelection;
             if (template == null) throw new InvalidOperationException("PackWarden: TandemTechniques is not a BlueprintFeatureSelection (selection template unknown)");
             var icon = Get<BlueprintUnitFact>(Guids.Game.HunterAnimalFocusFeature).Icon;
-            if (icon == null) throw new InvalidOperationException("PackWarden: HunterAnimalFocusFeature has no icon");
             Selection = Create<BlueprintFeatureSelection>("PackWardenEmpowerSelection", EmpowerRules.SelectionGuid, s =>
             {
                 s.Group = FeatureGroup.None;
@@ -155,14 +154,9 @@ namespace PackWarden
                 chain = LookupAbility(c.ChainGuid, "effect chain");
                 Analyze(c, hunterList, spell, chain, a);
                 if (a.Reason != null) cause = EmpowerRules.DisabledCause.DataUnsupported; // 허용 목록·계약·단계 검사가 사유로 돌려준 것 = 외부 데이터 모양
-                 
                 icon = spell.Icon;
                 if (icon == null)
-                {
-                    a.Plan = null;
-                    a.Reason = (a.Reason == null ? "" : a.Reason + "; ") + "the spell " + spell.name + " has no icon (the candidate is not shown with a substitute icon)";
-                    if (cause == EmpowerRules.DisabledCause.Unknown) cause = EmpowerRules.DisabledCause.DataUnsupported;
-                }
+                    Main.Entry.Logger.Log("PackWarden: using the pack empowerment icon for " + spell.name);
             }
             catch (MissingMemberException) { throw; }
             catch (Exception e)
@@ -187,7 +181,7 @@ namespace PackWarden
 
             string key = EmpowerRules.KeyOf(c);
             // 저장 호환용 블루프린트: 꺼진 후보는 아이콘이 없을 수 있다(원 주문 조회 실패 · 아이콘 결측) — 그때는 아이콘 없이 만든다(시전 제한이 막고 선택지에서 빠진다).
-            if (icon == null && a.Reason == null) throw new InvalidOperationException("PackWarden: " + c.Key + " is enabled without an icon");
+            if (icon == null) icon = Get<BlueprintUnitFact>(Guids.Game.HunterAnimalFocusFeature).Icon;
 
             // 자원: 능력마다 따로 하루 UsesPerDay 회.
             var resource = Create<BlueprintAbilityResource>("PackWardenEmpower" + c.Key + "Resource", c.ResourceGuid, r =>

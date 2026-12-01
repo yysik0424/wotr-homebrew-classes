@@ -29,6 +29,7 @@ namespace ManaShifter
             Remove(2, Rules.Track);
             Remove(3, Rules.Woodland);
             Remove(4, Rules.Major);
+            Remove(6, Rules.Fury);
             Remove(9, Rules.Two);
             Remove(14, Rules.Three);
             Remove(17, Rules.CriticalClaws);

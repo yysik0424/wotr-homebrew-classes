@@ -57,8 +57,8 @@ namespace ManaShifter
                 "원소 피해 주사위의 성장 한도가 3d4에서 5d4로 증가합니다.",
                 "Increase the cap of your elemental damage from 3d4 to 5d4.", "2d81362af43aeac4387a3d4fced489c3"),
             new MutationOption(MutationKind.Quicken, 11, "신속 변이", "Quickening Mutation",
-                "신속 행동으로 사거리 안의 적에게 주력 자연 무기 공격 1회를 합니다.",
-                "As a swift action, make one attack with your primary natural weapon against an enemy within reach.", "ef7ece7bb5bb66a41b256976b27f424e"),
+                "신속 행동과 마나 1점을 써서 사거리 안의 적에게 주력 자연 무기 공격 1회를 합니다.",
+                "Spend a swift action and 1 mana to attack an enemy within reach once with your primary natural weapon.", "ef7ece7bb5bb66a41b256976b27f424e"),
             new MutationOption(MutationKind.Persistent, 11, "집요 변이", "Persistent Mutation",
                 "형상이나 변이 효과를 막는 첫 내성에 성공한 적은 내성을 한 번 더 굴려야 합니다. 내성을 요구하는 형상 또는 변이가 필요합니다.",
                 "An enemy that saves against your form or mutation ability must succeed on a second save. Requires a form or mutation that allows a save.", "cd26b9fa3f734461a0fcedc81cafaaac"),
@@ -75,6 +75,8 @@ namespace ManaShifter
         };
         internal static bool IsElement(MutationKind kind) => kind >= MutationKind.Fire && kind <= MutationKind.Acid;
         internal static bool IsRider(MutationKind kind) => kind == MutationKind.Burn || kind == MutationKind.Rime || kind == MutationKind.Flare;
+        internal static bool IsSustained(MutationKind kind) => kind >= MutationKind.Empower &&
+            kind <= MutationKind.Persistent && kind != MutationKind.Quicken;
         internal static int Dice(int level, bool intensified) => Math.Min(intensified ? 5 : 3, 1 + level / 5);
         internal static DamageEnergyType Energy(MutationKind kind)
         {

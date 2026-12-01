@@ -1,5 +1,35 @@
 [
     {
+        "id":  "BlueMage",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "refs":  [
+
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "BlueMage.Blueprints::BuildAll"
+                              ],
+        "linkedSources":  [
+                              "OathboundRevenant/CloneKit.cs"
+                          ]
+    },
+    {
         "id":  "BlastMagus",
         "branch":  "blast-magus",
         "usesCommon":  true,
@@ -356,8 +386,10 @@
         "branch":  "mainline",
         "usesCommon":  true,
         "refs":  [
-                     "UnityEngine.IMGUIModule.dll",
-                     "UnityEngine.TextRenderingModule.dll"
+                     "Unity.TextMeshPro.dll",
+                     "UnityEngine.UIModule.dll",
+                     "UnityEngine.InputLegacyModule.dll",
+                     "Rewired_Core.dll"
                  ],
         "devRefs":  [
 
@@ -608,6 +640,61 @@
                                   "WotrClassMod.Common.Strings::Configure",
                                   "HarmonyLib.Harmony::PatchAll",
                                   "DivineVessel.Blueprints::BuildAll"
+                              ]
+    },
+    {
+        "id":  "SingingSword",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "refs":  [
+                     "UnityEngine.UIModule.dll",
+                     "Unity.TextMeshPro.dll"
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "SingingSword.Blueprints::BuildAll"
+                              ]
+    },
+    {
+        "id":  "ElementalAvatar",
+        "branch":  "mainline",
+        "usesCommon":  true,
+        "refs":  [
+
+                 ],
+        "devRefs":  [
+
+                    ],
+        "requires":  [
+
+                     ],
+        "optionalAfter":  [
+                              "KineticistElementsExpanded"
+                          ],
+        "devOnly":  [
+
+                    ],
+        "statusSource":  "common",
+        "releaseEntryCalls":  [
+                                  "WotrClassMod.Common.ModContext::Init",
+                                  "WotrClassMod.Common.Strings::Configure",
+                                  "HarmonyLib.Harmony::PatchAll",
+                                  "ElementalAvatar.Blueprints::BuildAll"
                               ]
     },
     {

@@ -12,6 +12,7 @@ namespace OathboundRevenant
 
         public static readonly ReflectionLookup[] All =
         {
+            F("Kingmaker.UnitLogic.Mechanics.Actions.ContextActionSpawnMonster", "m_Blueprint"),
             // T1 Archetype.Build (m_ParentClass) · Archetype.Register (m_Archetypes — 등록 예외)
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype", "m_ParentClass"),
             F("Kingmaker.Blueprints.Classes.BlueprintCharacterClass", "m_Archetypes"),

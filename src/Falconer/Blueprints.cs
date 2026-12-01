@@ -153,6 +153,7 @@ namespace Falconer
             SetField(resource, "m_Resource", Ref<BlueprintAbilityResourceReference>(uses.AssetGuid.ToString()));
             AddComponents(focus, resource);
             var activate = Ability("Eye", eye, true);
+            activate.LocalizedDuration = Strings.L("Eye.duration");
             var cost = new AbilityResourceLogic
             {
                 Amount = 1

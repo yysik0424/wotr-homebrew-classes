@@ -33,8 +33,8 @@ namespace Deathdealer
             SetField(fact, "m_DescriptionShort", NoText());
             SetField(fact, "m_Icon", icon);
         }
-        internal static BlueprintFeature Feature(string key, Sprite icon)
-            => Make<BlueprintFeature>(key, f => { Name(f,key,icon); f.Ranks = 1; f.IsClassFeature = true; });
+        internal static BlueprintFeature Feature(string key, Sprite icon, string displayKey = null)
+            => Make<BlueprintFeature>(key, f => { Name(f,displayKey ?? key,icon); f.Ranks = 1; f.IsClassFeature = true; });
         internal static void Grant(BlueprintFeature feature, BlueprintUnitFact fact)
         {
             var grant = new AddFacts();
@@ -78,6 +78,8 @@ namespace Deathdealer
                 row.Add(f);
             }
             for (int tier = 1; tier <= spells.Length; tier++) Add(Rules.UnlockLevel(tier),spells[tier-1]);
+            Coating.Build(Add);
+            AddComponents(spells[0],new CoatingProgression());
             var removed = new List<LevelEntry>();
             for (int i = 0; i < Rules.ExchangeLevels.Length; i++)
             {

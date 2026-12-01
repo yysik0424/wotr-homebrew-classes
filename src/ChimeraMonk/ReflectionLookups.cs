@@ -70,6 +70,9 @@ namespace ChimeraMonk
             // T7 Breath / Venom / Aspects / Readback(dnlib 2026-11-14 직독 — 비공개 필드).
             F("Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility", "m_Icon"),
             F("Kingmaker.UnitLogic.Abilities.Components.AbilityDeliverProjectile", "m_Projectiles"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Radius"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_TargetType"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Condition"),
             F("Kingmaker.UnitLogic.Abilities.Components.AbilityDeliverProjectile", "m_Length"),
             F("Kingmaker.UnitLogic.Mechanics.Components.ContextCalculateAbilityParamsBasedOnClass", "m_CharacterClass"),
             F("Kingmaker.UnitLogic.FactLogic.IncreaseResourceAmount", "m_Resource"),

@@ -40,7 +40,9 @@ namespace Spellfist
                 a.RemoveFeatures = new LevelEntry[0];
                 // 추천 능력치(캐릭터 생성 화면 표시 + 공용 TestUnit.BuildLevels 의 종족·레벨 능력치 대상 = 1순위). 기본값은 빈 배열이라 공용 TestUnit 이 던진다
                 // (TestUnit.cs BuildLevels "archetype has no recommended attributes"). 지능 시전 + 맨손 근접(힘·민첩) — 블라스트 메이거스 Archetype.cs:47 과 같은 배치.
+                a.OverrideAttributeRecommendations = true;
                 a.RecommendedAttributes = new[] { StatType.Intelligence, StatType.Strength, StatType.Dexterity };
+                a.NotRecommendedAttributes = brawler.NotRecommendedAttributes.Except(a.RecommendedAttributes).ToArray();
             });
             if (!ReferenceEquals(Util.GetF(Bp, "m_ParentClass"), brawler)) throw new InvalidOperationException("Spellfist: archetype m_ParentClass readback is not the brawler class");
             // 핫픽스 1(2026-11-08): GUID 만 되읽는다. IsEmpty() 금지 — BlueprintReferenceBase.IsEmpty 는 deserializedGuid==Empty 이거나
@@ -59,21 +61,7 @@ namespace Spellfist
                 throw new InvalidOperationException("Spellfist: RemoveFeatures has " + removed + " entries, expected " + SpellfistRules.RemovedFeatures.Length);
 
             // 병행 금지(정찰 §8-2). PrerequisiteNoArchetype.CheckInternal 은 ClassData 가 없으면 true(IL @0x0013 brfalse → @0x002A ldc.i4.1) → 1레벨 선택 화면에서도 안전.
-            var prereqs = new List<PrerequisiteNoArchetype>();
-            foreach (var g in SpellfistRules.BrawlerModArchetypes)
-            {
-                var p = new PrerequisiteNoArchetype();
-                SetField(p, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(Guids.Game.BrawlerClass));
-                SetField(p, "m_Archetype", Ref<BlueprintArchetypeReference>(g));
-                // 해석 안 되는 참조는 Contains(null)=false → 전제가 조용히 항상 통과한다. 지금 해석해 확인.
-                if (!ReferenceEquals(p.CharacterClass, brawler) || p.Archetype == null || p.Archetype.AssetGuid != BlueprintGuid.Parse(g))
-                    throw new InvalidOperationException("Spellfist: PrerequisiteNoArchetype readback failed for brawler archetype " + g);
-                prereqs.Add(p);
-            }
-            AddComponents(Bp, prereqs.ToArray());
-            var back = Bp.ComponentsArray.OfType<PrerequisiteNoArchetype>().Select(p => p.Archetype.AssetGuid).ToList();
-            if (back.Count != SpellfistRules.BrawlerModArchetypes.Length || !new HashSet<BlueprintGuid>(back).SetEquals(SpellfistRules.BrawlerModArchetypes.Select(BlueprintGuid.Parse)))
-                throw new InvalidOperationException("Spellfist: PrerequisiteNoArchetype readback: " + back.Count + " components, expected the " + SpellfistRules.BrawlerModArchetypes.Length + " brawler mod archetypes");
+
         }
 
         // 아직 만들지 않은 블루프린트를 가리키는 참조의 GUID 되읽기(핫픽스 1). 세 상태: 일치 → 통과 / 불일치 → 실제 GUID 를 담아 throw /
@@ -102,10 +90,24 @@ namespace Spellfist
             var old = (BlueprintArchetypeReference[])Util.GetF(brawler, "m_Archetypes");
             if (old == null) throw new InvalidOperationException("Spellfist: brawler m_Archetypes is null (broken brawler class?)");
             if (old.Any(r => r != null && r.Guid == Bp.AssetGuid)) throw new InvalidOperationException("Spellfist: archetype already in brawler m_Archetypes");
-            // PrerequisiteNoArchetype 는 이 8종만 막는다 → 다른 아키타입이 더 있으면(다른 모드) 조용히 병행 가능해지므로 실패.
-            var oldSet = old.Select(r => r == null ? default(BlueprintGuid) : r.Guid).ToList();
-            if (oldSet.Count != SpellfistRules.BrawlerModArchetypes.Length || !new HashSet<BlueprintGuid>(oldSet).SetEquals(SpellfistRules.BrawlerModArchetypes.Select(BlueprintGuid.Parse)))
-                throw new InvalidOperationException("Spellfist: brawler m_Archetypes = [" + string.Join(",", oldSet) + "], expected exactly the 8 BrawlerModArchetypes (PrerequisiteNoArchetype covers only those)");
+            if (old.Any(r => r == null || r.Get() == null) || old.Select(r => r.Guid).Distinct().Count() != old.Length)
+                throw new InvalidOperationException("Spellfist: invalid or duplicate brawler archetype entry");
+            var current = old.Select(r => r.Guid.ToString()).ToArray();
+            var prereqs = new List<PrerequisiteNoArchetype>();
+            foreach (var g in current)
+            {
+                var p = new PrerequisiteNoArchetype();
+                SetField(p, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(Guids.Game.BrawlerClass));
+                SetField(p, "m_Archetype", Ref<BlueprintArchetypeReference>(g));
+                // 해석 안 되는 참조는 Contains(null)=false → 전제가 조용히 항상 통과한다. 지금 해석해 확인.
+                if (!ReferenceEquals(p.CharacterClass, brawler) || p.Archetype == null || p.Archetype.AssetGuid != BlueprintGuid.Parse(g))
+                    throw new InvalidOperationException("Spellfist: PrerequisiteNoArchetype readback failed for brawler archetype " + g);
+                prereqs.Add(p);
+            }
+            AddComponents(Bp, prereqs.ToArray());
+            var back = Bp.ComponentsArray.OfType<PrerequisiteNoArchetype>().Select(p => p.Archetype.AssetGuid).ToList();
+            if (back.Count != current.Length || !new HashSet<BlueprintGuid>(back).SetEquals(current.Select(BlueprintGuid.Parse)))
+                throw new InvalidOperationException("Spellfist: PrerequisiteNoArchetype readback: " + back.Count + " components, expected " + current.Length + " registered brawler archetypes");
             SetField(brawler, "m_Archetypes", old.Concat(new[] { Ref<BlueprintArchetypeReference>(Guids.Archetype) }).ToArray());
             if (!brawler.Archetypes.Contains(Bp) || brawler.Archetypes.Count() != old.Length + 1)
                 throw new InvalidOperationException("Spellfist: brawler Archetypes readback does not contain the archetype (or wrong count)");

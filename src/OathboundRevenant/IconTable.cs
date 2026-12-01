@@ -22,6 +22,8 @@ namespace OathboundRevenant
         // 본편 아이콘 원본(유일한 원장). 값 = blueprints.zip(2026-11-15 직독) 의 AssetId · 경로, 모두 m_Icon 이 비어 있지 않음(시험 icons: jbp 가 다시 확인).
         public static readonly IReadOnlyList<IconSource> Sources = new[]
         {
+            new IconSource("RavenerBreath", "ca2b716e6ba14cb5b6d42503634c71ba", "SummonedRavener_Ability_UndeadBreath", "Units/Monsters/Ravener/SummonedRavener_Ability_UndeadBreath.jbp", "죽음의 숨결 원형"),
+            new IconSource("CreateGraveknight", "9b75cb3bd3108a24c81329a3734f2248", "CreateUndeadGraveknight", "Spells/Level7/CreateUndeadGraveknight.jbp", "무덤 기사 소환 원형"),
             new IconSource("AnimateDead", "4b76d32feb089ad4499c3a1ce8e1ac27", "AnimateDead", "Spells/Level4/AnimateDead.jbp", "언데드 몸 — 되살아난 망자"),
             new IconSource("Regeneration", "613a8f55cd2e4570a45cbac3b0feb912", "RegenerationFeature", "Classes/Slayer/Archetypes/Bloodseeker/NocturnalSelections/RegenerationFeature.jbp", "맹세의 재생 — 재생"),
             new IconSource("SmiteEvil", Guids.Game.SmiteEvilFeature, "SmiteEvilFeature", "Classes/Paladin/SmiteEvil/SmiteEvilFeature.jbp", "스마이트: 음에너지 — 팔라딘 스마이트"),
@@ -65,6 +67,8 @@ namespace OathboundRevenant
             ["PursuitOath"] = "Slow", ["TerribleGaze"] = "Eyebite", ["DeathsTouch"] = "InflictLightWounds", ["GhostStride"] = "Blink", ["DeathsResolve"] = "AuraOfResolve",
             ["DenseFear"] = "Fear", ["GraveArmor"] = "Stoneskin", ["OathShield"] = "ShieldOfFaith", ["SoulHarvest"] = "Soulreaver", ["LifeDrain"] = "VampiricTouch",
             ["CommandUndead"] = "CommandUndead", ["WailOfTheDead"] = "WailOfBanshee", ["CursedStrike"] = "BestowCurse", ["IronBones"] = "IronBody", ["DeathBlade"] = "SlayLiving",
+            ["DeathBreath"] = "RavenerBreath", ["GreaterDeathBreath"] = "RavenerBreath", ["ExecutionOath"] = "SmiteEvil", ["RuthlessExecution"] = "SmiteAdditional",
+            ["GraveCall"] = "CreateGraveknight", ["GraveHost"] = "CreateGraveknight",
             ["EmpoweredChannel"] = "ExtraChannel", ["VengefulRiposte"] = "CraneRiposte", ["MarkOfDeath"] = "SmiteAdditional", ["UnyieldingOath"] = "Diehard", ["LastBreath"] = "LastStand",
         };
 
@@ -91,6 +95,7 @@ namespace OathboundRevenant
             add(Guids.ChannelAbility, "ChannelNegative"); add(Guids.DeathsTouchAbility, "InflictLightWounds");
             add(Guids.DeathAuraEffect, "CircleOfDeath"); add(Guids.DenseFearEffect, "Fear"); add(Guids.ResolveEffect, "AuraOfResolve"); add(Guids.OathShieldEffect, "ShieldOfFaith");
             add(Guids.GazeAbility, "Eyebite"); add(Guids.GazeResource, "Eyebite"); add(Guids.WailAbility, "WailOfBanshee"); add(Guids.WailResource, "WailOfBanshee");
+            add(Guids.DeathBreathAbility, "RavenerBreath"); add(Guids.GraveCallAbility, "CreateGraveknight"); add(Guids.GraveCallResource, "CreateGraveknight");
             add(Guids.CommandUndeadAbility, "CommandUndead"); add(Guids.CommandResource, "CommandUndead"); add(Guids.RiposteResource, "CraneRiposte"); add(Guids.UnyieldingResource, "Diehard");
             // 유대 선택지(DivineBond 가 복사된 불꽃 아이콘을 비운다)
             add(Guids.BondNecroticChoice, "UnholyChoice"); add(Guids.BondVampiricChoice, "VampiricTouch"); add(Guids.BondGhostTouchChoice, "GhostTouchChoice"); add(Guids.BondDreadBladeChoice, "CauseFear");
@@ -106,6 +111,7 @@ namespace OathboundRevenant
             foreach (var g in new[] { Guids.SmiteMarkBuff, Guids.OathRegenSpent, Guids.LifeDrainSpent }) add(g, ReasonHidden);   // Strike.cs: NewBuff(..., hidden: true)
             foreach (var g in new[] { Guids.DeathAuraBuff, Guids.DenseFearBuff, Guids.ResolveBuff, Guids.OathShieldBuff }) add(g, ReasonHidden);   // Auras.cs: 오라 버프 NewBuff(..., true)
             foreach (var g in new[] { Guids.DeathAuraArea, Guids.DenseFearArea, Guids.ResolveArea, Guids.OathShieldArea, Guids.ChannelDiceProperty }) add(g, ReasonNoIconField);
+            add(Guids.GraveOrdersBuff, ReasonHidden);
             add(Guids.LastBreathAbility, ReasonHidden);       // SurvivalBuild.cs: a.Hidden = true
             foreach (var g in new[] { Guids.RevenantMountHp, Guids.RevenantUndeadMountInner, Guids.RevenantWeaponChoices }) add(g, ReasonHidden);   // DivineBond.cs: NewFeature(..., true)
             foreach (var g in new[] { Guids.BondNecroticBuff, Guids.BondVampiricBuff, Guids.BondGhostTouchBuff, Guids.BondDreadBladeBuff }) add(g, ReasonHidden);   // 불꽃 버프 m_Flags(HiddenInUi) 복사

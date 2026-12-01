@@ -503,6 +503,8 @@ namespace BlastMagus
         // 폭발 경로(BlastStrike)가 쓴다 — 명중 시에만 돌아 핫패스가 아니므로 예전대로 매번 던진다. 판정 규칙(정확히 1개)은 ElementVerdict.Of 한 곳(C4).
         public static Element ElementOf(UnitEntityData u)
         {
+            if (BlastState.SharesBurn(u))
+                return resolved.Single(r => u.HasFact(Get<BlueprintFeature>(r.Row.OurFeatureGuid))).Row.Id;
             var v = ElementVerdict.Of(BasesOf(u, "ElementOf"));
             if (!v.IsDetermined)
                 throw new InvalidOperationException("BlastMagus: " + u.CharacterName + " has " + v.Have.Length + " element blast bases (" + string.Join(",", v.Have) + "), expected exactly 1");
@@ -530,6 +532,7 @@ namespace BlastMagus
             if (feature == null) throw new ArgumentOutOfRangeException("e", e, "BlastMagus: no composite feature for element");
             bool hasComposite = u.Descriptor.HasFact(feature);
             bool hasOurs = u.Descriptor.HasFact(Composite20);
+            if (BlastState.SharesBurn(u)) return hasOurs;
             if (hasComposite != hasOurs)
                 throw new InvalidOperationException("BlastMagus: " + u.CharacterName + " has " + feature.name + "=" + hasComposite + " but " + Composite20.name + "=" + hasOurs + " (composite wiring mismatch)");
             return hasComposite;

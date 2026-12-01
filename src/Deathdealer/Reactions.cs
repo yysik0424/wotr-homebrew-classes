@@ -52,6 +52,9 @@ namespace Deathdealer
         internal static bool Active => Strike != null || Maneuver != null;
         internal static bool IsWeapon(ItemEntityWeapon weapon)
             => weapon != null && weapon.Blueprint.Category != WeaponCategory.Ray && weapon.Blueprint.Category != WeaponCategory.Touch;
+        internal static bool IsOrdinaryWeapon(Kingmaker.Blueprints.Items.Weapons.BlueprintItemWeapon bp)
+            => bp != null && !bp.IsNatural && !bp.IsUnarmed && bp.Category != WeaponCategory.Ray &&
+                bp.Category != WeaponCategory.Touch && bp.Category != WeaponCategory.Bomb && bp.Category != WeaponCategory.KineticBlast;
         internal static bool Studied(UnitEntityData owner, UnitEntityData enemy)
             => Blueprints.Studied != null && enemy != null && enemy.Buffs.Enumerable.Any(b=>b.Blueprint==Blueprints.Studied && b.Context?.MaybeCaster==owner);
         static ItemEntityWeapon Weapon(UnitEntityData owner,UnitEntityData enemy,Response kind)
@@ -151,6 +154,7 @@ namespace Deathdealer
     {
         static void Postfix(RuleAttackWithWeaponResolve __instance)
         {
+            Coating.OnHit(__instance);
             if (Blueprints.Archetype == null || Reactions.Active || !Reactions.IsWeapon(__instance.AttackWithWeapon?.Weapon)) return;
             var enemy = __instance.Initiator;
             Reactions.Respond(enemy,Response.Attack,enemy.Commands.Standard);
@@ -226,10 +230,19 @@ namespace Deathdealer
     {
         static void Prefix(RuleCalculateAttackBonusWithoutTarget __instance)
         {
-            if (Reactions.Strike==null || __instance.WeaponStats?.AttackWithWeapon != Reactions.Strike) return;
-            var stats = __instance.Initiator.Stats;
-            if (stats.Intelligence.Bonus > stats.GetStat<ModifiableValueAttributeStat>(__instance.AttackBonusStat).Bonus)
-                __instance.AttackBonusStat = StatType.Intelligence;
+            var unit = __instance.Initiator;
+            var bp = __instance.WeaponStats?.Weapon?.Blueprint;
+            bool reaction = Reactions.Strike != null && __instance.WeaponStats?.AttackWithWeapon == Reactions.Strike;
+            bool weaponAttack = Reactions.IsOrdinaryWeapon(bp);
+            if (!reaction && !weaponAttack) return;
+            if (Blueprints.Archetype == null || unit.Progression.GetClassData(Blueprints.Slayer)?.Archetypes.Contains(Blueprints.Archetype) != true) return;
+            var stats = unit.Stats;
+            var current = __instance.AttackBonusStat;
+            if (weaponAttack && stats.Strength.Bonus > stats.GetStat<ModifiableValueAttributeStat>(current).Bonus)
+                current = StatType.Strength;
+            if (stats.Intelligence.Bonus > stats.GetStat<ModifiableValueAttributeStat>(current).Bonus)
+                current = StatType.Intelligence;
+            __instance.AttackBonusStat = current;
         }
     }
     [HarmonyPatch(typeof(RuleCalculateBaseCMB),nameof(RuleCalculateBaseCMB.OnTrigger))]

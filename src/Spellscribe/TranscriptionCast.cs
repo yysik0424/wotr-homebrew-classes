@@ -36,9 +36,13 @@ namespace Spellscribe
         {
             if (state.SpellId == null || state.Tier != source.SpellLevel || source.ConvertedFrom != null) yield break;
             var recorded = BlueprintUtil.Get<BlueprintAbility>(state.SpellId);
+            if (state.Tier > book.MaxSpellLevel || book.GetSpontaneousSlots(state.Tier) <= 0) yield break;
             foreach (var slot in book.GetMemorizedSpellSlots(state.Tier))
                 if (slot.Available && slot.IsMainSlot && slot.SpellShell != null && slot.SpellShell.Equals(source))
+                {
                     yield return new TranscriptionCast(slot, recorded, state);
+                    yield break;
+                }
         }
 
         internal bool Ready()
@@ -49,7 +53,8 @@ namespace Spellscribe
         internal bool IsCurrent()
         {
             return margin.Revision == revision && margin.SpellId == Blueprint.AssetGuid.ToString() &&
-                margin.Tier == ParamSpellSlot.SpellLevel && ParamSpellSlot.Available &&
+                margin.Tier == ParamSpellSlot.SpellLevel && margin.Tier <= book.MaxSpellLevel &&
+                book.GetSpontaneousSlots(margin.Tier) > 0 && ParamSpellSlot.Available &&
                 ReferenceEquals(ParamSpellSlot.SpellShell, ConvertedFrom) && ReferenceEquals(Spellbook, book) &&
                 book.GetMemorizedSpellSlots(margin.Tier).Any(s => ReferenceEquals(s, ParamSpellSlot));
         }
@@ -57,7 +62,7 @@ namespace Spellscribe
         internal void Pay()
         {
             if (!IsCurrent()) throw new InvalidOperationException("Spellscribe: payment requested for an expired transcription or spell slot.");
-            ParamSpellSlot.Spend();
+            if (!book.Spend(ConvertedFrom)) throw new InvalidOperationException("Cannot spend the shared spell slot.");
             margin.Record(null, 0);
         }
     }
@@ -83,7 +88,7 @@ namespace Spellscribe
         {
             if (__instance is TranscriptionCast cast)
                 __result = string.Format(Strings.L("Transcription.Cast").ToString(), __result,
-                    cast.ConvertedFrom.Name, cast.ParamSpellSlot.Index + 1);
+                    cast.SpellLevel);
         }
     }
 
@@ -97,10 +102,7 @@ namespace Spellscribe
         }
     }
 
-    // UnitUseAbility.OnAction calls AbilityData.Spend when the native cast actually
-    // commits (also on normal spell failure). Keep native targeting, materials, rod
-    // charges and spell effects; spend the selected prepared slot instead of Owlcat's
-    // backwards scan for any equal spell, which can consume a different duplicate.
+    // Commit through the prepared source spell so the native arcanist book spends one shared use.
     [HarmonyPatch(typeof(AbilityData), "SpendFromSpellbook")]
     static class TranscriptionPayment
     {

@@ -16,6 +16,9 @@ namespace BulwarkMage
         public static readonly ReflectionLookup[] All =
         {
             // Archetype.Build (m_ParentClass) · Archetype.Register (m_Archetypes — 등록 예외, 계획 Global Constraints)
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Radius"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_TargetType"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Condition"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype", "m_ParentClass"),
             F("Kingmaker.Blueprints.Classes.BlueprintCharacterClass", "m_Archetypes"),
             // Proficiency.Build — 우리 특성의 이름·설명(선언 형식 BlueprintUnitFact, Walk)

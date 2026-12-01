@@ -60,6 +60,17 @@ namespace BulwarkMage
         {
             var t = new Dictionary<string, string>();
             Action<string, string> add = (g, k) => { if (t.ContainsKey(g)) throw new InvalidOperationException("BulwarkMage: IconTable target listed twice: " + g); t.Add(g, k); };
+            add(Guids.StormResource, "MagicMissile");
+            add(Guids.StormAbility, "MagicMissile");
+            add(Guids.StormFeature, "MagicMissile");
+            add(Guids.StormUpgrade, "MagicMissile");
+            add(Guids.VortexResource, "BullRush");
+            add(Guids.VortexAbility1, "BullRush");
+            add(Guids.VortexAbility2, "BullRush");
+            add(Guids.VortexAbility3, "BullRush");
+            add(Guids.VortexFeature1, "BullRush");
+            add(Guids.VortexFeature2, "BullRush");
+            add(Guids.VortexFeature3, "BullRush");
             add(Guids.RebukeResource, "ShieldBash");
             add(Guids.RebukeBaseFeature, "ShieldBash");
             add(Guids.RebukeSelection, "ShieldBash");
@@ -80,6 +91,8 @@ namespace BulwarkMage
         {
             var n = new Dictionary<string, string>();
             Action<string, string> add = (g, r) => { if (n.ContainsKey(g)) throw new InvalidOperationException("BulwarkMage: IconTable no-icon listed twice: " + g); n.Add(g, r); };
+            add(Guids.VortexGrant1, ReasonHidden);
+            add(Guids.VortexGrant2, ReasonHidden);
             add(Guids.Archetype, ReasonArchetype);
             add(Guids.RebukeSpent, ReasonHidden);
             foreach (var e in RebukeEffectSource.Keys)

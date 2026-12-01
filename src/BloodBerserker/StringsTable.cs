@@ -28,6 +28,10 @@ namespace BloodBerserker
             { "critical.desc", ("13레벨부터 치명타가 확정되면 피의 무기 주사위를 두 배로 굴립니다. 무기의 치명타 배율에 관계없이 13레벨에는 6d6, 19레벨에는 8d6입니다.", "From level 13, roll twice the blood weapon dice on a confirmed critical. The extra damage is 6d6 at level 13 and 8d6 at level 19 regardless of the weapon's critical multiplier.") },
             { "needsRage", ("혈분노 중에 사용할 수 있습니다.", "Requires active bloodrage.") },
             { "needsLife", ("살아 있는 적이 필요합니다. 연장 사거리에서는 생명력이 5보다 높아야 합니다.", "Requires a living enemy. Beyond normal range you need more than 5 actual hit points.") },
+            { "chainLoaded", ("사슬에 이미 주문이 장전되어 있습니다.", "The chain already holds a spell.") },
+            { "unknownSpell", ("블러드레이저 주문서에서 이 주문을 배워야 합니다.", "Learn this spell in your bloodrager spellbook.") },
+            { "spentSlot", ("이 단계의 블러드레이저 주문 슬롯을 모두 사용했습니다.", "No bloodrager casting slots of this level remain.") },
+            { "spellUnavailable", ("현재 이 블러드레이저 주문을 시전할 수 없습니다.", "This bloodrager spell is currently unavailable.") },
             { "needsSlot", ("아는 블러드레이저 주문, 사용 가능한 슬롯, 비어 있는 사슬이 필요합니다.", "Requires the known bloodrager spell, an available slot and an empty chain.") },
         };
     }

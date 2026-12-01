@@ -22,7 +22,7 @@ namespace BlastMagus
             if (spell == null) return; // legitimate no-op: params for a non-ability blueprint (get_Spell = Blueprint isinst BlueprintAbility, IL 0006)
             if (!BlastBlueprints.IsBlastAbility(spell)) return; // legitimate no-op: not one of the 6 blasts nor the blast strike SR source (IsBlastAbility throws before Build)
             // 키네티시스트 part 가 우리 것이 아니면(멀티클래스) 그 유닛의 블라스트는 키네티시스트 CL 이 맞다 → 덮지 않는다. 알 수 없음은 IsEnabled 가 오류 로그.
-            if (!BlastState.IsEnabled(Owner)) return; // legitimate no-op: blasts disabled for this unit (BlastPartGuard logged why)
+            if (spell == BlastStrike.SourceAbility ? !BlastState.CanUseWeapon(Owner) : !BlastState.IsEnabled(Owner)) return; // legitimate no-op: blasts disabled for this unit (BlastPartGuard logged why)
             var magus = BlastBlueprints.MagusClass;
             if (magus == null) throw new InvalidOperationException("BlastMagus: BlastCasterLevel before BlastBlueprints.Build() (MagusClass is null)");
             int level = Owner.Descriptor.Progression.GetClassLevel(magus);

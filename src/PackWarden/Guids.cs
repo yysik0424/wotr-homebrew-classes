@@ -13,6 +13,15 @@ namespace PackWarden
     public const string AspectToughBuff = "9279ce27e1214e58a28317416276cd42";
     public const string AspectToughPackBuff = "fdbc602cdfb34380a692f298d552eb9c";
     public const string AspectToughTempHpBuff = "e062e5bf57694ee8807e40105194e3a5";
+    public const string AspectSwiftAbility = "c8556ef8157146d1b8812cb3a5f017eb";
+    public const string AspectSwiftBuff = "90935aca29f546c48ebd23892c3ba3ca";
+    public const string AspectSwiftPackBuff = "5a6cbf81c2de4135934b8418803040e5";
+    public const string AspectIndomitableAbility = "5eef1bd0504d4b72ba27717a4c1114d1";
+    public const string AspectIndomitableBuff = "3b81885476614768a1a8bdbda8acad16";
+    public const string AspectIndomitablePackBuff = "5eff13d6965a4f8483923041e856610c";
+    public const string AspectKeenAbility = "aa5afd838dc544e5a03f74d5066b1860";
+    public const string AspectKeenBuff = "a63d8103ea814eb3a8af15253cdd9cf7";
+    public const string AspectKeenPackBuff = "191663da0d8344e0925b397b3c0561a3";
     public const string AspectBothFeature = "5b2d0fa5056d43ec8613fa4f985882fc";
     public const string AspectsFeature = "2039f76dd5de4d988e4fd2ceac661d88";
     public const string CallFeature = "94fbb46ed2fd4a06947c06eb296068a8";
@@ -72,7 +81,10 @@ namespace PackWarden
             public const string HunterOrisonsFeature = "85a5e66b176c0aa4c8ed1acdf946321e";
             public const string AnimalCompanionSelectionHunter = "715ac15eb8bd5e342bc8a0a3c9e3e38f";
             public const string AnimalCompanionEmptyCompanion = "472091361cf118049a2b4339c4ea836a";
-            public const string HunterAnimalFocusFeature = "443365823b7d6d14b8d12f4e7bce1077";
+            public const string LongstriderIconSource = "14c90900b690cac429b229efdf416127";
+        public const string TrueStrikeIconSource = "2c38da66e5a599347ac95b3294acbe00";
+        public const string ResistanceIconSource = "7bc8e27cba24f0e43ae64ed201ad5785";
+        public const string HunterAnimalFocusFeature = "443365823b7d6d14b8d12f4e7bce1077";
             public const string HunterExtraAnimalFocus = "cbc90fcdb60809744989d386a98cd21c";
             public const string MasterHunter = "d8a126a3ed3b62943a597c937a4bf840"; // 코드 참조 없음: 20레벨에 그대로 유지(2026-11-07). 설계 8절 대조용
             public const string TandemStudyTarget = "3dac0ae65dec4b619c035df07751b59d";

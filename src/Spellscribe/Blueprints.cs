@@ -24,7 +24,7 @@ namespace Spellscribe
         internal static void BuildAll()
         {
             Bard = Get<BlueprintCharacterClass>(Rules.Bard);
-            Book = BuildBook(Get<BlueprintSpellbook>(Rules.WizardBook));
+            Book = BuildBook(Get<BlueprintSpellbook>(Rules.ArcanistBook));
             var cantrips = BuildCantrips(Get<BlueprintFeature>(Rules.WizardCantrips));
             var scrolls = Get<BlueprintFeature>(Rules.ScrollFeat);
             TranscriptionFeature = Feature("Transcription", Get<BlueprintFeature>(Rules.GrimoireTraining));
@@ -51,31 +51,25 @@ namespace Spellscribe
             }).ToArray());
         }
 
-        static BlueprintSpellbook BuildBook(BlueprintSpellbook wizard)
+        static BlueprintSpellbook BuildBook(BlueprintSpellbook arcanist)
         {
-            if (!wizard.IsArcane || wizard.Spontaneous || wizard.AllSpellsKnown || !wizard.CanCopyScrolls ||
-                wizard.CastingAttribute != StatType.Intelligence || wizard.SpellsPerLevel <= 0 ||
-                wizard.SpellsPerDay == null || wizard.SpellList == null || wizard.SpellsPerDay.GetCount(17, 9) < 1 ||
-                wizard.SpellsPerDay.GetCount(16, 9) > 0)
-                throw new InvalidOperationException("Spellscribe requires a prepared, nine-level wizard spellbook");
-            var slots = Make<BlueprintSpellsTable>("DailySlots", table => {
-                table.Levels = wizard.SpellsPerDay.Levels.Select(row => new SpellsLevelEntry {
-                    Count = row.Count.Select((count, tier) => tier >= 1 && tier <= 9
-                        ? Math.Min(count, Rules.MaxBaseSlotsPerTier) : count).ToArray()
-                }).ToArray();
-            });
+            if (!arcanist.IsArcanist || !arcanist.Spontaneous || !arcanist.IsArcane || !arcanist.CanCopyScrolls ||
+                arcanist.CastingAttribute != StatType.Intelligence || arcanist.SpellSlots == null ||
+                arcanist.SpellsPerDay == null || arcanist.SpellList == null || arcanist.SpellsPerLevel <= 0)
+                throw new InvalidOperationException("Spellscribe requires the native Arcanist preparation and daily spell tables.");
             return Make<BlueprintSpellbook>("Book", b => {
                 b.Name = Strings.L("Book.name");
                 SetField(b, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(Rules.Bard));
-                SetField(b, "m_SpellsPerDay", Ref<BlueprintSpellsTableReference>(slots.AssetGuid.ToString()));
-                SetField(b, "m_SpellList", Ref<BlueprintSpellListReference>(wizard.SpellList.AssetGuid.ToString()));
-                b.CastingAttribute = wizard.CastingAttribute;
-                b.CantripsType = wizard.CantripsType;
-                b.SpellsPerLevel = wizard.SpellsPerLevel;
-                b.CanCopyScrolls = true;
-                b.IsArcane = true;
-                // The wizard's school slots are granted by specialist features, which a bard does not gain.
-                b.HasSpecialSpellList = false;
+                SetField(b, "m_SpellsPerDay", Ref<BlueprintSpellsTableReference>(arcanist.SpellsPerDay.AssetGuid.ToString()));
+                SetField(b, "m_SpellSlots", Ref<BlueprintSpellsTableReference>(arcanist.SpellSlots.AssetGuid.ToString()));
+                SetField(b, "m_SpellList", Ref<BlueprintSpellListReference>(arcanist.SpellList.AssetGuid.ToString()));
+                b.CastingAttribute = arcanist.CastingAttribute;
+                b.CantripsType = arcanist.CantripsType;
+                b.SpellsPerLevel = arcanist.SpellsPerLevel;
+                b.IsArcanist = arcanist.IsArcanist;
+                b.Spontaneous = arcanist.Spontaneous;
+                b.CanCopyScrolls = arcanist.CanCopyScrolls;
+                b.IsArcane = arcanist.IsArcane;
                 b.SpecialSpellListName = NoText();
             });
         }

@@ -69,13 +69,24 @@ namespace PhantomBlade
             new RushRow(19, 5),
         });
 
+        // Each third fighter level improves Rush; Full Assault uses the same strike plan.
+        public const int RushDiceCapLevel = 15;
+        public static readonly ReadOnlyCollection<RushDiceRow> RushDiceByLevel = new ReadOnlyCollection<RushDiceRow>(new[]
+        {
+            new RushDiceRow(RushLevel, 1, 4),
+            new RushDiceRow(6, 1, 6),
+            new RushDiceRow(9, 1, 8),
+            new RushDiceRow(12, 1, 10),
+            new RushDiceRow(RushDiceCapLevel, 2, 6),
+        });
+
          
         // 본편 근거(blueprints.zip 2026-11-09 직독): Classes/Monk/MonkProgression.jbp (8a91753b978e3b34b9425419179aafd6) LevelEntries 의
         //   L1 MonkUnarmedStrike(c3fbeb2f…) → Weapons/Items/Standard/NaturalWeapon/Unarmed1d6.jbp (덮어쓰기 없음 → Weapons/Types/Special/Unarmed.jbp m_BaseDamage 1d6)
         //   L4 MonkUnarmedStrikeLevel4(8267a069…) → Unarmed1d8 · L8 …Level8(f790a36b…) → Unarmed1d10 · L12 …Level12(b3889f44…) → Unarmed2d6
         //   L16 …Level16(078636a2…) → Unarmed2d8 · L20 …Level20(df38e56f…) → Unarmed2d10 (각 특성의 EmptyHandWeaponOverride.m_Weapon, 무기 m_Size Medium).
          
-        public static readonly ReadOnlyCollection<RushDiceRow> RushDiceByLevel = new ReadOnlyCollection<RushDiceRow>(new[]
+        public static readonly ReadOnlyCollection<RushDiceRow> GhostSlashDiceByLevel = new ReadOnlyCollection<RushDiceRow>(new[]
         {
             new RushDiceRow(1, 1, 6),
             new RushDiceRow(4, 1, 8),
@@ -106,19 +117,28 @@ namespace PhantomBlade
             return hit;
         }
 
-        // 그 레벨의 주먹 주사위(1..20 전부 정의됨 — 본편 표가 1레벨부터 있다). 모르는 레벨이면 던진다.
+        // Ghost Slash keeps the full medium monk progression.
         public static RushDiceRow DiceFor(int level)
         {
             RequireKnownLevel(level);
-            RushDiceRow? hit = null;
-            foreach (var d in RushDiceByLevel) if (d.FromLevel <= level) hit = d;
-            if (!hit.HasValue) throw new InvalidOperationException("PhantomBlade: RushDiceByLevel has no row at or below level " + level);
-            return hit.Value;
+            return FindDiceRow(GhostSlashDiceByLevel, level);
         }
 
-        // 러시 주먹 주사위 수·면(타격 시점의 현재 전사 레벨). 러시가 없는 레벨(< RushLevel)에서 부르면 호출자 결함 — 던진다.
-        public static int RushDiceCount(int level) { RequireRush(level); return DiceFor(level).Count; }
-        public static int RushDieSize(int level) { RequireRush(level); return DiceFor(level).Size; }
+        static RushDiceRow RushDiceFor(int level)
+        {
+            RequireRush(level);
+            return FindDiceRow(RushDiceByLevel, level);
+        }
+
+        static RushDiceRow FindDiceRow(ReadOnlyCollection<RushDiceRow> rows, int level)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+                if (level >= rows[i].FromLevel) return rows[i];
+            throw new InvalidOperationException("PhantomBlade: no dice row for level " + level);
+        }
+
+        public static int RushDiceCount(int level) { return RushDiceFor(level).Count; }
+        public static int RushDieSize(int level) { return RushDiceFor(level).Size; }
 
         // 라운드당 러시 타수(RushTable). 러시가 없는 레벨(< RushLevel)·모르는 레벨이면 던진다.
         public static int RushStrikes(int level)
@@ -196,7 +216,7 @@ namespace PhantomBlade
                 if (u == 0) first = now;
                 u++;
             }
-            var dice = DiceFor(level);
+            var dice = RushDiceFor(level);
             return new RushPlan(true, StrikesPerHit(fullAttackRound), dice.Count, dice.Size, u, first, touch);
         }
 
@@ -308,16 +328,7 @@ namespace PhantomBlade
         // 명중 하나가 일으킬 수 있는 최대 타수(령 동작의 같은 프레임 상한 SpiritRules.MaxSwingsPerBurst 가 읽는다).
         public static int MaxStrikesPerHit { get { return Math.Max(NormalStrikesPerHit, FullAttackStrikesPerHit); } }
 
-        public static int AbsorbPercent(int level) { Require(level >= StandLevel, "level", level); return 25; }
 
-        // 설계 §4.4: 흡수량 = min(풀, 받은 피해 × 비율 / 100) 내림
-        public static int AbsorbAmount(int incoming, int percent, int pool)
-        {
-            Require(incoming >= 0, "incoming", incoming);
-            Require(percent >= 0, "percent", percent);
-            Require(pool >= 0, "pool", pool);
-            return Math.Min(pool, (int)((long)incoming * percent / 100));
-        }
 
         // max(1, 매력 수정치) — 게임 쪽 ChaMin1Property(StandBlueprints.BuildProperties)의 거울. 풀 최대치·전력 공격 횟수·귀신참 횟수(GhostSlash.UsesPerDay)가 모두 이 하나를 쓴다(C4).
         public static int ChaMin1(int chaMod) { return Math.Max(1, chaMod); }

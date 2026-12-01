@@ -6,9 +6,12 @@ using Kingmaker.UnitLogic.Commands;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Facts;
+using Kingmaker.Blueprints.Items.Weapons;
+using Kingmaker.Enums;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Commands.Base;
 using Kingmaker.UnitLogic.FactLogic;
+using Kingmaker.EntitySystem.Stats;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
 using WotrClassMod.Common;
@@ -19,6 +22,7 @@ namespace GreySeer
     internal static class Blueprints
     {
         internal static BlueprintFeature Training, Cantrips;
+        internal static BlueprintFeature GiantWeaponWielder;
         internal static BlueprintActivatableAbility AutoStrike, AutoGuarded, BladeFirst;
         internal static BlueprintBuff NextBlade, NextSpell;
         internal static BlueprintArchetype Archetype;
@@ -55,6 +59,15 @@ namespace GreySeer
             BladeFirst = MakeToggle("BladeFirst", "first", Guids.BladeFirst, Guids.BladeFirstBuff, strikeIcon);
             NextBlade = MakeOpening("NextBlade", "bladeOpening", Guids.NextBlade, strikeIcon);
             NextSpell = MakeOpening("NextSpell", "spellOpening", Guids.NextSpell, guardedIcon);
+            var quarterstaff = WeaponSpiritShaman.SpiritCategories.Rows.Single(row => row.Category == nameof(WeaponCategory.Quarterstaff));
+            StaffStorage.Build(Get<BlueprintWeaponType>(quarterstaff.TypeGuid).Icon);
+            GiantWeaponWielder = Get<BlueprintFeature>(Guids.GiantWeaponWielder);
+            var heavyGrip = Create<BlueprintFeature>("GreySeerHeavyGripPenalty", Guids.HeavyGripPenalty, f => {
+                Name(f, "heavyGrip", GiantWeaponWielder.Icon ?? twoWeapon.Icon);
+                f.Ranks = 1;
+                f.IsClassFeature = true;
+            });
+            AddComponents(heavyGrip, new HeavyGripPenalty());
             Training = Create<BlueprintFeature>("GreySeerSwordAndStaff", Guids.Training, f => {
                 Name(f, "training", twoWeapon.Icon);
                 f.Ranks = 1;
@@ -63,18 +76,21 @@ namespace GreySeer
             var grant = new AddFacts();
             SetField(grant, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(Guids.Mark), Ref<BlueprintUnitFactReference>(Guids.SafeMark),
                 Ref<BlueprintUnitFactReference>(Guids.AutoStrike), Ref<BlueprintUnitFactReference>(Guids.AutoGuarded),
-                Ref<BlueprintUnitFactReference>(Guids.BladeFirst) });
+                Ref<BlueprintUnitFactReference>(Guids.BladeFirst), Ref<BlueprintUnitFactReference>(Guids.StaffMenu),
+                Ref<BlueprintUnitFactReference>(Guids.HeavyGripPenalty) });
             AddComponents(Training, grant, new WeaponAccuracy(), new SpellLink(), new LinkedAccuracy());
             Archetype = Create<BlueprintArchetype>("GreySeerArchetype", Guids.Archetype, a => {
                 SetField(a, "m_ParentClass", Arcanist);
                 a.LocalizedName = Strings.L("archetype.name");
                 a.LocalizedDescription = Strings.L("archetype.desc");
                 a.LocalizedDescriptionShort = Strings.L("archetype.short");
-                a.RecommendedAttributes = Arcanist.RecommendedAttributes.ToArray();
-                a.NotRecommendedAttributes = Arcanist.NotRecommendedAttributes.ToArray();
+                a.OverrideAttributeRecommendations = true;
+                a.RecommendedAttributes = Arcanist.RecommendedAttributes.Concat(new[]{StatType.Strength}).Distinct().ToArray();
+                a.NotRecommendedAttributes = Arcanist.NotRecommendedAttributes.Where(s => s != StatType.Strength).ToArray();
                 a.RemoveFeatures = removals;
                 a.AddFeatures = new[] { Entry(1, weaponChoice, Training, twoWeapon), Entry(7, Get<BlueprintFeature>(Guids.Improved)), Entry(13, Get<BlueprintFeature>(Guids.Greater)) };
             });
+            AddComponents(Archetype, new EntryStrength());
             RequireOwnLocalizedStrings();
             RequireOwnBuffFx(true);
             var old = (BlueprintArchetypeReference[])FindField(typeof(BlueprintCharacterClass), "m_Archetypes").GetValue(Arcanist);
@@ -92,7 +108,7 @@ namespace GreySeer
             return entry;
         }
 
-        static void Name(BlueprintUnitFact fact, string key, UnityEngine.Sprite icon)
+        internal static void Name(BlueprintUnitFact fact, string key, UnityEngine.Sprite icon)
         {
             if (icon == null) throw new InvalidOperationException("Grey Seer: missing icon for " + key);
             SetField(fact, "m_DisplayName", Strings.L(key + ".name"));

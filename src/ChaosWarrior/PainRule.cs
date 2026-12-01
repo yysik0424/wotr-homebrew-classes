@@ -27,7 +27,7 @@ namespace ChaosWarrior
         }
 
         static int Cap { get { return ChaosRules.Dials.PainPenaltyCap; } }
-        static int Threshold { get { return ChaosRules.Dials.PainConfusionThreshold; } }
+        static int Threshold { get { return ChaosRules.Dials.PainSpreadThreshold; } }
 
         // 고통 합산식(개편 설계 §12-4 · 계획 원장 C — 한 곳): 명중당 겹 = PainStacksPerHit + PainAmplifyExtra × 증폭 순위 + PainResonanceExtra × 공명 순위 + (신경독침 무기면 PainNeuroStingExtra).
         // 순위 < 0 → 던짐. 증폭 + 공명 순위 > MaxDraws(분노 한 번에 뽑을 수 있는 최대) → 던짐(표식 순위가 뽑기 수를 넘는 상태는 계약 위반이다).
@@ -47,14 +47,14 @@ namespace ChaosWarrior
         }
 
         // oldTotal ∉ 0..문턱 → 던짐 · add ∉ 1..MaxAddPerHit → 던짐. 면역 → {min(합, 문턱), F, F} · 합 ≥ 문턱 → {0, T, T}(한 번에 문턱을 건너뛰어도 1회) · 그 밖 {합, F, F}.
-        public static PainStep Next(int oldTotal, int add, bool mindImmune)
+        public static PainStep Next(int oldTotal, int add, bool mindImmune, bool forSpread = false)
         {
             if (oldTotal < 0 || oldTotal > Threshold) throw new ArgumentOutOfRangeException("oldTotal", oldTotal, "ChaosWarrior: pain total must be 0.." + Threshold);
             if (add < 1 || add > MaxAddPerHit) throw new ArgumentOutOfRangeException("add", add, "ChaosWarrior: pain add must be 1.." + MaxAddPerHit);
             int sum = oldTotal + add;
             if (mindImmune) return new PainStep(Math.Min(sum, Threshold), false, false);
-            if (sum >= Threshold) return new PainStep(0, true, true);
-            return new PainStep(sum, false, false);
+            int trigger = forSpread ? Threshold : ChaosRules.Dials.PainConfusionThreshold;
+            return sum >= trigger ? new PainStep(0, true, true) : new PainStep(sum, false, false);
         }
 
         // 계수 버프의 Ranks = 혼란 문턱(총 겹 0..문턱을 한 버프에 담는다 — 면역 대상이 문턱에서 멈춘 값까지).

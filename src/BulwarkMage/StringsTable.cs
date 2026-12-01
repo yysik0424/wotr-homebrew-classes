@@ -31,6 +31,11 @@ namespace BulwarkMage
         {
             return new Dictionary<string, (string ko, string en)>
         {
+            ["storm.name"] = ("아케인 스톰", "Arcane Storm"),
+            ["vortex.name"] = ("아케인 볼텍스", "Arcane Vortex"),
+            ["storm.desc"] = ("표준 행동으로 자신 반경 20피트의 적에게 위저드 레벨당 1d6 역장 피해를 주고 10피트 밀어낸다. 10레벨 하루 1회, 15레벨부터 2회. 인내 내성 성공 시 피해는 절반이고 밀려나지 않는다.", "As a standard action, deal 1d6 force damage per wizard level to enemies within 20 feet and push them 10 feet away. Once per day at level 10, twice from level 15. A successful Fortitude save halves the damage and prevents the push."),
+            ["vortex.desc"] = ("표준 행동으로 주변 적에게 위저드 레벨 2당 1d6 역장 피해를 주고 자신 쪽으로 끌어당긴다. 5·10·15레벨에 반경 10·15·20피트, 하루 1·2·3회. 인내 내성 성공 시 피해는 절반이고 끌려오지 않는다.", "As a standard action, deal 1d6 force damage per two wizard levels to nearby enemies and pull them toward you. At levels 5, 10 and 15 the radius is 10, 15 and 20 feet and daily uses are 1, 2 and 3. A successful Fortitude save halves the damage and prevents the pull."),
+            ["wave.save"] = ("인내 절반 및 이동 저지", "Fortitude half and negates movement"),
             ["archetype.name"] = ("중장법사", "Bulwark Mage"),
             // 아키타입의 짧은 설명(LocalizedDescriptionShort). 긴 설명 "archetype.desc" 는 ChoiceText 가 만든다.
             ["archetype.short"] = (

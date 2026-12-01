@@ -40,6 +40,8 @@ namespace ChaosWarrior
         int RankOf(object inst);
         // 계수 버프를 대상에 붙인다(순위 rank, rounds 라운드). 붙지 않으면 null.
         object AddCounter(object unit, int rank, int rounds);
+        IReadOnlyList<object> SpreadCountersOn(object unit);
+        object AddSpreadCounter(object unit, int rank, int rounds);
         // 벌점 버프를 그 계수의 소유자에게 붙이고 계수의 자식으로 저장한다(게임: Buff.StoreFact — 계수가 지워질 때 엔진이 같이 지운다). 붙지 않으면 null.
         object AddPenaltyChild(object counter, int rank, int rounds);
         // 이미 붙은 벌점을 계수의 자식으로 저장한다(이미 저장돼 있으면 무동작).
@@ -207,24 +209,40 @@ namespace ChaosWarrior
             }
             if (restore && !step.Clear) dud(site, "pain penalty restored from its counter (" + old + " -> " + step.NewTotal + ") after the penalty was removed");
 
-            if (step.Save)
+            bool spread = false;
+            if (PainRule.AoeApplies(level))
             {
-                Resolve(w, target, level, report, dud);
-                if (PainRule.AoeApplies(level))
+                var tracker = PainLedger.Find(Readable(w.SpreadCountersOn(target)), w.CasterOf, w.Caster);
+                // Before 0.19.13 both effects used the same counter. A saved rank of one
+                // on the new tracker represents zero progress immediately after a spread.
+                int progress = tracker == null ? old : w.RankOf(tracker) - 1;
+                var areaStep = PainRule.Next(progress, add, immune, true);
+                int rank = areaStep.NewTotal + 1;
+                if (tracker == null) tracker = w.AddSpreadCounter(target, rank, rounds);
+                else
                 {
-                    var around = w.Around(target, ChaosRules.Dials.PainAoeFeet);
-                    if (around == null) throw new InvalidOperationException("ChaosWarrior: units around the target unreadable");
-                    foreach (var a in around)
-                    {
-                        // 거리도 핵심이 다시 본다(세계의 반경 질의가 넓어도 15 ft 밖은 제외 — 독립 검토 m2).
-                        if (!a.IsEnemyOfCaster || !a.Alive || ReferenceEquals(a.Unit, target) || a.DistFeet > ChaosRules.Dials.PainAoeFeet) continue;
-                        if (MindImmunity.Decide(w.ProbeCanApply(a.Unit), w.SpellImmune(a.Unit))) continue;
-                        Resolve(w, a.Unit, level, report, dud);
-                    }
+                    w.SetRank(tracker, rank);
+                    w.RefreshRounds(tracker, rounds);
                 }
-                return PainOutcome.Thresholded;
+                if (tracker != null && w.RankOf(tracker) == rank) spread = areaStep.Save;
+                else if (w.TargetAlive) report(site, "spread counter rank not applied");
             }
-            if (immune && step.NewTotal == ChaosRules.Dials.PainConfusionThreshold) return PainOutcome.Capped;
+
+            if (step.Save) Resolve(w, target, level, report, dud);
+            if (spread)
+            {
+                var around = w.Around(target, ChaosRules.Dials.PainAoeFeet);
+                if (around == null) throw new InvalidOperationException("ChaosWarrior: units around the target unreadable");
+                foreach (var a in around)
+                {
+                    // 거리도 핵심이 다시 본다(세계의 반경 질의가 넓어도 15 ft 밖은 제외 — 독립 검토 m2).
+                    if (!a.IsEnemyOfCaster || !a.Alive || ReferenceEquals(a.Unit, target) || a.DistFeet > ChaosRules.Dials.PainAoeFeet) continue;
+                    if (MindImmunity.Decide(w.ProbeCanApply(a.Unit), w.SpellImmune(a.Unit))) continue;
+                    Resolve(w, a.Unit, level, report, dud);
+                }
+            }
+            if (step.Save || spread) return PainOutcome.Thresholded;
+            if (immune && step.NewTotal == ChaosRules.Dials.PainSpreadThreshold) return PainOutcome.Capped;
             return PainOutcome.Stacked;
         }
 

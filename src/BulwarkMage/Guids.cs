@@ -75,6 +75,21 @@ namespace BulwarkMage
 
         // 이 모드 코드(생산)가 읽는 본편 블루프린트. 경로 = blueprints.zip(md5 5da11edf2659) 안의 jbp, 시험 `jbp: game guids` 가 AssetId 와 대조한다.
         // 점검 전용 본편 GUID(대조군·아이템·학파 진행표)는 Checks\ScenarioPlan.cs 에 둔다(생산 코드가 쓰지 않는다).
+
+        public const string StormResource = "295ed970561f43eda64e369c19f2e239";
+        public const string StormAbility = "827c5092446348a98a041f1c41748f85";
+        public const string StormFeature = "8dd46c671b9d4f60a5c904b45d4c9d37";
+        public const string StormUpgrade = "af129cbb9e704a2ca34e9bb6fd5c8a08";
+        public const string VortexResource = "35e65e4a733448cf802f4b396a781b88";
+        public const string VortexAbility1 = "3ff6ccd45601483e82480d88e339e648";
+        public const string VortexAbility2 = "0fd19622f5ce4e89b2e44a430a3513c2";
+        public const string VortexAbility3 = "919a2408b767487e9fcc4168dbbeccbd";
+        public const string VortexFeature1 = "a0bab99aa0e04e6db878f3c2d4efd7f0";
+        public const string VortexFeature2 = "7d8550c6bec645acb3fe7c756d07e2bf";
+        public const string VortexFeature3 = "8b29af86f1484c4f93b4a649100666b2";
+        public const string VortexGrant1 = "81f9f4b786fe447780e720393929a58d";
+        public const string VortexGrant2 = "5ebff61b46484a0db17bd0155d1431e3";
+
         public static class Game
         {
             public const string WizardClass = "ba34257984f4c41408ce1dc2004e342e";               // Classes/Wizard/WizardClass.jbp

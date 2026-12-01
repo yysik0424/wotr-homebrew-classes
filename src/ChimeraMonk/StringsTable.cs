@@ -18,8 +18,8 @@ namespace ChimeraMonk
             {
                 ["archetype.name"] = ("키메라 몽크", "Chimera Monk"),
                 ["archetype.desc"] = (
-                    "수행으로 몸을 바꾸는 몽크. 2레벨부터 짝수 레벨마다 열여덟 변이 중 하나를 고른다. 키메라 변이약은 능력치와 자연 방어를 높이고 선택한 변이를 강화한다. 지혜는 변이의 내성 DC와 변이약 사용 횟수를 결정한다. 플러리·맨손 공격·지혜 AC·기 능력은 그대로다. 몽크 보너스 특기는 모두 얻는다. 타격 자세 선택 네 번과 명경지수, 빠른 이동을 잃는다.",
-                    "A monk who reshapes the body through practice. Starting at 2nd level, choose one of eighteen mutations at each even level. Chimeric mutagen raises an ability score and natural armor and strengthens each mutation. Wisdom determines mutation save DCs and daily mutagen uses. Flurry, unarmed strike, Wisdom AC and ki powers are kept. You keep all monk bonus feats and give up the four style strike picks, Still Mind and Fast Movement."),
+                    "수행으로 몸을 바꾸는 몽크. 2레벨부터 짝수 레벨마다 열일곱 변이 중 하나를 고른다. 키메라 변이약은 선택한 능력치를 높이고 선택한 변이를 강화한다. 지혜는 변이의 내성 DC와 변이약 사용 횟수를 결정한다. 플러리·맨손 공격·지혜 AC·기 능력은 그대로다. 몽크 보너스 특기는 모두 얻는다. 타격 자세 선택 네 번과 명경지수, 빠른 이동을 잃는다.",
+                    "A monk who reshapes the body through practice. Starting at 2nd level, choose one of seventeen mutations at each even level. Chimeric mutagen raises one ability score and strengthens each mutation. Wisdom determines mutation save DCs and daily mutagen uses. Flurry, unarmed strike, Wisdom AC and ki powers are kept. You keep all monk bonus feats and give up the four style strike picks, Still Mind and Fast Movement."),
                 // T3: 변이 선택 + 변이(설계 §7 표 16종, 판정 D1·D5 반영 + 2026-11-16 소유자 결정 3종 − 2026-11-17 소유자 결정 추가 꼬리 삭제 = 18). 「변이약 중」 = 키메라 변이약 버프가 걸려 있는 동안.
                 ["mut.selection.name"] = ("키메라 변이", "Chimeric Mutation"),
                 ["mut.Tail.name"] = ("꼬리", "Tail"),
@@ -32,7 +32,7 @@ namespace ChimeraMonk
                 ["mut.Aspect.name"] = ("부분 변환", "Partial Aspect"),
                 // 2026-11-16 소유자 결정 4번: 부분 변환 II · III(형태 선택지 문구는 "mut.Aspect.<형태>" 한 벌을 같이 쓴다).
                 ["mut.Aspect2.name"] = ("부분 변환 II", "Partial Aspect II"),
-                ["mut.Aspect3.name"] = ("부분 변환 III", "Partial Aspect III"),
+                ["mut.Aspect3.name"] = ("부분 변환 III (폐지)", "Partial Aspect III (retired)"),
                 ["mut.Wings.name"] = ("날개", "Wings"),
                 ["mut.Breath.name"] = ("브레스", "Breath"),
                 ["mut.ExtraArm.name"] = ("추가 팔", "Extra Arm"),
@@ -42,6 +42,10 @@ namespace ChimeraMonk
                 ["mut.ExtraEyes.name"] = ("추가 눈", "Extra Eyes"),
                 ["mut.ExtraEars.name"] = ("추가 귀", "Extra Ears"),
                 ["mut.ExtraSenses.name"] = ("추가 감각", "Extra Senses"),
+                ["mut.HookedTendons.name"] = ("갈고리 힘줄", "Hooked Tendons"),
+                ["mut.EchoOrgan.name"] = ("반향 기관", "Echo Organ"),
+                ["mut.ShockCartilage.name"] = ("충격 흡수 연골", "Shock-Absorbing Cartilage"),
+                ["mut.GlandBurst.name"] = ("분비샘 폭발", "Gland Burst"),
                 ["mut.ExtraHeart.name"] = ("추가 심장", "Extra Heart"),
                 ["mut.ExtraLung.name"] = ("추가 폐", "Extra Lung"),
                 ["mut.Breath.Fire.name"] = ("브레스: 화염", "Breath: Fire"),
@@ -74,13 +78,13 @@ namespace ChimeraMonk
                 ["venom.spent.name"] = ("독 — 이번 라운드 사용", "Venom — used this round"), ["venom.spent.desc"] = ("이번 라운드에 이미 독을 주입했다.", "Venom already delivered this round."),
                 // T4: 키메라 변이약(설계 §8).
                 ["mutagen.name"] = ("키메라 변이약", "Chimeric Mutagen"),
-                ["mutagen.desc"] = ("표준 행동으로 마신다(변신 중 불가, 한 번에 하나). 힘·민첩·지혜 중 하나에 연금술 +4(10레벨 +6, 16레벨 +8), 자연 갑옷 +2(+4, +6), 정신 능력치 페널티 없음. 몽크 레벨 라운드 지속, 하루 3 + 지혜 수정치 회(최소 1).", "Drink as a standard action (not while polymorphed, one at a time): +4 alchemical to Strength, Dexterity or Wisdom (+6 at 10, +8 at 16) and +2 natural armor (+4, +6), no mental penalty. Lasts 1 round per monk level, 3 + Wisdom modifier per day (minimum 1)."),
+                ["mutagen.desc"] = ("표준 행동으로 마신다(변신 중 불가, 한 번에 하나). 힘·민첩·지혜 중 하나에 연금술 +4(10레벨 +6, 16레벨 +8), 정신 능력치 페널티 없음. 몽크 레벨 라운드 지속, 하루 3 + 지혜 수정치 회(최소 1).", "Drink as a standard action (not while polymorphed, one at a time): +4 alchemical to Strength, Dexterity or Wisdom (+6 at 10, +8 at 16), no mental penalty. Lasts 1 round per monk level, 3 + Wisdom modifier per day (minimum 1)."),
                 ["mutagen.Strength.name"] = ("키메라 변이약 — 힘", "Chimeric Mutagen — Strength"),
-                ["mutagen.Strength.desc"] = ("힘 연금술 보너스와 자연 갑옷.", "Alchemical Strength bonus and natural armor."),
+                ["mutagen.Strength.desc"] = ("힘 연금술 보너스.", "Alchemical Strength bonus."),
                 ["mutagen.Dexterity.name"] = ("키메라 변이약 — 민첩", "Chimeric Mutagen — Dexterity"),
-                ["mutagen.Dexterity.desc"] = ("민첩 연금술 보너스와 자연 갑옷.", "Alchemical Dexterity bonus and natural armor."),
+                ["mutagen.Dexterity.desc"] = ("민첩 연금술 보너스.", "Alchemical Dexterity bonus."),
                 ["mutagen.Wisdom.name"] = ("키메라 변이약 — 지혜", "Chimeric Mutagen — Wisdom"),
-                ["mutagen.Wisdom.desc"] = ("지혜 연금술 보너스와 자연 갑옷.", "Alchemical Wisdom bonus and natural armor."),
+                ["mutagen.Wisdom.desc"] = ("지혜 연금술 보너스.", "Alchemical Wisdom bonus."),
                 ["mut.Aspect.Wolverine.name"] = ("부분 변환: 울버린", "Aspect: Wolverine"),
             };
             MutationText.AddTo(d);
@@ -213,7 +217,6 @@ namespace ChimeraMonk
             var laterStages = ChimeraRules.AspectStages.Where(s => s.Requires != null).ToArray();
             if (laterStages.Length == 0) throw new InvalidOperationException("ChimeraMonk: mutation text: no later partial aspect stage");
             P alch = Ranges(l => Plus(MutagenPlan.Progression(ChimeraRules.Dials.MutagenAlchemical, ChimeraRules.Levels.MutagenTierLevels)[l - 1]));
-            P nat = Ranges(l => Plus(MutagenPlan.Progression(ChimeraRules.Dials.MutagenNaturalArmor, ChimeraRules.Levels.MutagenTierLevels)[l - 1]));
             Put(d, "mut.selection", Lines(
                 F("몽크 {0}레벨에 변이를 하나씩 고른다(모두 {1}번, 선택지 {2}종). 같은 변이는 한 번만 고를 수 있다.",
                   "Choose one mutation at each of monk levels {0} ({1} picks, {2} options). Each mutation can be taken only once.",
@@ -222,11 +225,33 @@ namespace ChimeraMonk
                   "Prerequisites: {0} need monk level {1}.",
                   new P(string.Join("·", gated.Select(m => Name(d, "mut." + m.Id, true))), string.Join(", ", gated.Select(m => Name(d, "mut." + m.Id, false)))), gate),
                 Lines(laterStages.Select(s => F("{0} — {1} 변이와 몽크 {2}레벨 필요.", "{0} needs {1} and monk level {2}.", NameOf(d, "mut." + s.Id), NameOf(d, "mut." + s.Requires), s.GateLevel)).ToArray()),
-                F("{0}: 키메라 몽크가 {1}레벨에 얻는 능력이다. 일반 행동으로 마시면 몽크 레벨과 같은 수의 라운드 동안 힘·민첩·지혜 가운데 고른 하나에 연금술 보너스(몽크 {2})와 AC에 자연 방어 보너스(몽크 {3})를 얻는다. 하루에 {4} + 지혜 수정치만큼(최소 {5}회) 쓸 수 있고, 변신 중에는 마실 수 없다.",
-                  "{0}: an ability the Chimera Monk gains at level {1}. Drinking it is a standard action; for a number of rounds equal to your monk level you gain an alchemical bonus to Strength, Dexterity or Wisdom (your choice; {2}) and a natural armor bonus to AC ({3}). Usable {4} + your Wisdom modifier times per day (minimum {5}); it cannot be drunk while polymorphed.",
-                  mutagen, Min, alch, nat, ChimeraRules.Dials.MutagenDailyBase, ChimeraRules.Dials.MutagenDailyMin),
+                F("{0}: 키메라 몽크가 {1}레벨에 얻는 능력이다. 일반 행동으로 마시면 몽크 레벨과 같은 수의 라운드 동안 힘·민첩·지혜 가운데 고른 하나에 연금술 보너스(몽크 {2})를 얻는다. 하루에 {3} + 지혜 수정치만큼(최소 {4}회) 쓸 수 있고, 변신 중에는 마실 수 없다.",
+                  "{0}: an ability the Chimera Monk gains at level {1}. Drinking it is a standard action; for a number of rounds equal to your monk level you gain an alchemical bonus to Strength, Dexterity or Wisdom (your choice; {2}). Usable {3} + your Wisdom modifier times per day (minimum {4}); it cannot be drunk while polymorphed.",
+                  mutagen, Min, alch, ChimeraRules.Dials.MutagenDailyBase, ChimeraRules.Dials.MutagenDailyMin),
                 F("각 변이 설명의 「{0}」 줄은 변이약이 지속되는 동안에만 받는 추가 효과다.",
                   "The line \"{0}\" in each mutation lists the extra effect you get only while the mutagen lasts.", whileMutagen)));
+
+            P advancedGate = F("몽크 {0}레벨부터 선택한다.", "Available at monk level {0}.", ChimeraRules.Dials.OrganMinLevel);
+            Put(d, "mut.HookedTendons", Lines(advancedGate,
+                F("자기 턴의 첫 맨손 또는 자연 무기 근접 명중은 적의 {0}피트 이동을 {1}라운드 막는다.",
+                  "Your first unarmed or natural melee hit on your turn prevents the enemy's {0}-foot step for {1} round.", 5, ChimeraRules.Dials.OrganShortRounds),
+                F("변이약 중에는 그동안 이동 속도도 절반이 된다.", "During your mutagen, its movement speed is also halved for that duration.")));
+            Put(d, "mut.EchoOrgan", Lines(advancedGate,
+                F("표준 행동, 하루 {0}회. {1}피트 원뿔 안 적의 은신·투명화를 {2}라운드 억제한다.",
+                  "As a standard action {0} times per day, suppress stealth and invisibility on enemies in a {1}-foot cone for {2} round.",
+                  ChimeraRules.Dials.OrganDailyUses, ChimeraRules.Dials.EchoFeet, ChimeraRules.Dials.OrganShortRounds),
+                F("변이약 중에는 {0}라운드 지속한다.", "During your mutagen, this lasts {0} rounds.", ChimeraRules.Dials.OrganLongRounds)));
+            Put(d, "mut.ShockCartilage", Lines(advancedGate,
+                F("매 라운드 처음 받는 무기 명중의 물리 피해를 몽크 레벨만큼 줄인다. 맨손과 자연 공격도 포함한다.",
+                  "Reduce physical damage from the first weapon hit each round by your monk level, including unarmed and natural attacks."),
+                F("변이약 중에는 양수인 지혜 수정치를 감소량에 더한다.", "During your mutagen, add your positive Wisdom modifier to the reduction.")));
+            Put(d, "mut.GlandBurst", Lines(advancedGate,
+                F("표준 행동, 하루 {0}회. 반경 {1}피트의 적은 인내 실패 시 {2}라운드간 고통(Sickened) 상태가 된다.",
+                  "As a standard action {0} times per day, sicken enemies within {1} feet for {2} rounds on a failed Fortitude save.",
+                  ChimeraRules.Dials.OrganDailyUses, ChimeraRules.Dials.GlandFeet, ChimeraRules.Dials.OrganLongRounds),
+                F("DC는 {0} + 몽크 레벨 절반 + 지혜 수정치다. 변이약 중에는 반경이 {1}피트로 늘고 내성에 성공해도 {2}라운드 지속한다.",
+                  "The DC is {0} + half monk level + Wisdom modifier. During your mutagen, the radius increases to {1} feet and a successful save still sickens for {2} round.",
+                  dcBase, ChimeraRules.Dials.BoostedGlandFeet, ChimeraRules.Dials.OrganShortRounds)));
 
             // ---- 자연 공격(사지) 변이
             P dice = Ranges(l => ChimeraRules.LimbDice(l, false).ToString());
@@ -252,6 +277,9 @@ namespace ChimeraMonk
                 F("전제: 몽크 {0}레벨.", "Prerequisite: monk level {0}.", gate)));
             // ---- 폐지된 변이(소유자 결정 2026-11-17): 선택지에 없다. 이미 고른 캐릭터의 특성 목록에 (숨김이 안 먹는 화면에서) 보일 수 있는 설명.
             if (!ChimeraRules.RetiredMutations.SequenceEqual(new[] { "ExtraTail" })) throw new InvalidOperationException("ChimeraMonk: mutation text has a retired text only for ExtraTail, retired mutations are " + string.Join(",", ChimeraRules.RetiredMutations));
+            Put(d, MutationsPlan.RetiredAspectKey, Lines(new P("폐지된 세 번째 형태입니다.", "This third aspect has been retired."),
+                new P("현재 고를 수 있는 부분 변환은 두 단계입니다.", "Partial Aspect now has two stages."),
+                new P("재훈련으로 다른 변이를 고를 수 있습니다.", "You can choose another mutation when retraining.")));
             Put(d, "mut.ExtraTail", Lines(
                 new P("폐지된 변이다. 아무 효과도 없다.", "This mutation has been retired. It has no effect."),
                 F("폐지 이유: 게임 엔진이 꼬리 공격을 캐릭터당 {0}개로 제한해, 이 변이를 골라도 꼬리 공격 횟수가 늘지 않았다.",
@@ -268,7 +296,7 @@ namespace ChimeraMonk
             Put(d, "mut.Scales", Lines(
                 new P("AC에 자연 방어 보너스를 얻는다.", "Gain a natural armor bonus to AC."),
                 F("수치: 몽크 {0}.", "Value by monk level: {0}.", Ranges(l => Plus(ChimeraRules.ScalesValue(l, false)))),
-                F("자연 방어의 부적, 나무껍질 주문, {0}의 자연 방어와 모두 합산된다.", "It stacks with an amulet of natural armor, barkskin and the natural armor of the {0}.", mutagen),
+                new P("자연 방어의 부적이나 나무껍질 주문의 강화 보너스와 합산된다.", "It stacks with the enhancement bonus from an amulet of natural armor or barkskin."),
                 F("{0} +{1} 추가.", "{0} an additional +{1}.", whileMutagen, ChimeraRules.Dials.ScalesMutagenBonus),
                 new P("주의: 같은 종류의 자연 방어를 주는 변신 효과와는 큰 쪽만 적용된다.", "Note: with a polymorph effect that grants the same kind of natural armor, only the larger applies.")));
 
@@ -409,7 +437,7 @@ namespace ChimeraMonk
                 F("{0} 범위 {1}피트.", "{0} the range is {1} ft.", whileMutagen, ChimeraRules.Dials.SensesMutagenFeet),
                 F("전제: 몽크 {0}레벨.", "Prerequisite: monk level {0}.", gate)));
             Put(d, "mut.ExtraHeart", Lines(
-                F("생명점 +{0}(레벨과 상관없는 고정값).", "+{0} hit points (a flat amount, not per level).", ChimeraRules.Dials.HeartHp),
+                F("몽크 레벨당 최대 생명점 +{0}.", "Gain +{0} maximum hit points per monk level.", ChimeraRules.Dials.HeartHpPerMonkLevel),
                 new P("출혈 효과에 면역.", "Immunity to bleed effects."),
                 F("{0} 빠른 치유 {1}(매 라운드 생명점 {1} 회복).", "{0} fast healing {1} (recover {1} hit points every round).", whileMutagen, ChimeraRules.Dials.HeartMutagenFastHealing)));
             int surge = ChimeraRules.Dials.BreathSurgeBase, lungSurge = ChimeraRules.Dials.LungSurgeBonus;

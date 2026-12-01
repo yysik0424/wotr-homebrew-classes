@@ -38,8 +38,8 @@ namespace PhantomBlade
     // 소유자 결정 2026-11-16(설계 §14): ① 10레벨 재충전 폐지(Refill10 은 효과 없는 숨김 특성으로만 남는다) ② 풀 최대치 × StandRules.PoolMultiplier ③ 귀신참 = 전용 하루 횟수 GhostSlashResource.
     public static class StandBlueprints
     {
-        // 주먹 6종 = 본편 몽크 맨손 피해표(중형) 단계(StandRules.RushDiceByLevel, Task 6b). 1d6·1d8·2d6 은 옛 GUID 그대로, 1d10·2d8·2d10 은 2026-11-09 발급.
-        public static BlueprintItemWeapon Fist1d6, Fist1d8, Fist1d10, Fist2d6, Fist2d8, Fist2d10;
+        // 수호령 주먹과 구버전 호환 무기. 1d6·1d8·2d6 은 옛 GUID 그대로, 1d10·2d8·2d10 은 2026-11-09 발급.
+        public static BlueprintItemWeapon Fist1d4, Fist1d6, Fist1d8, Fist1d10, Fist2d6, Fist2d8, Fist2d10;
         public static BlueprintAbilityResource PoolResource, LegacyFullAttackResource;
         // Guardian techniques share the resource granted by the level-five Ghost Slash feature.
         public static BlueprintAbilityResource GhostSlashResource;
@@ -164,10 +164,7 @@ namespace PhantomBlade
 
             // --- 특성(설계 §4.3·4.4) ---
             StandFeature = MakeFeature("PhantomBladeStandFeature", Guids.StandFeature, "Stand.Name", "Stand.Description", standIcon);
-            AddComponents(StandFeature, new AbsorptionPoolOnLoad(),
-                Facts(StandToggle),
-                Resources(PoolResource),
-                Increase(PoolResource, PoolProperty));
+            AddComponents(StandFeature, new AbsorptionPoolOnLoad(), Facts(StandToggle));
 
              
             // 19레벨 = 비어 있던 갑옷 숙달 자리(설계 §4.5 19행) → Rush19(5타). 레벨표에 다는 곳은 AddRushFeatures(StandRules.RushTable 한 곳).
@@ -195,9 +192,7 @@ namespace PhantomBlade
             RangedGuard6 = MakeFeature("PhantomBladeRangedGuard6", Guids.RangedGuard6, "RangedGuard.Name", "RangedGuard.Description", guardIcon);
             RangedGuard14 = MakeFeature("PhantomBladeRangedGuard14", Guids.RangedGuard14, "RangedGuard.Name", "RangedGuard.Description", guardIcon);
 
-            // 흡수·원거리 방어는 스탠드 버프에(토글을 끄면 함께 꺼진다). 받는 피해의 25%를 흡수한다. Absorb18은 이전 저장에서만 참조한다.
-            // (전투 종료 재충전 컴포넌트 StandRefill 은 2026-11-16 폐지 — 풀을 채우는 것은 엔진의 휴식·레벨업뿐이다.)
-            // StandRushState: 러시 라운드당 N 타 상태(F1, Task 6b 카운터). 상태는 유닛 것 — 토글을 꺼도 지우지 않는다(fix round 1 ①).
+            // Keep the retired component at index zero for existing StandBuff runtimes.
             AddComponents(StandBuff, new StandAbsorb(), new StandRangedGuard(), new StandRushState());
             if (StandBuff.ComponentsArray.OfType<StandAbsorb>().Count() != 1 || StandBuff.ComponentsArray.OfType<StandRangedGuard>().Count() != 1 || StandBuff.ComponentsArray.OfType<StandRushState>().Count() != 1)
                 throw new InvalidOperationException("PhantomBlade: StandAbsorb/StandRangedGuard/StandRushState readback failed");
@@ -238,7 +233,7 @@ namespace PhantomBlade
         // 명중 능력치 = 매력, 민첩과 무관: ReplaceAttackRollBonusStat + AttackRollBonusStat = Charisma → 엔진이 굴림 동안 ContextData<AttackBonusStatReplacement> 를 열고
         //   (<Deliver>d__36 IL 0457~046D), RuleCalculateAttackBonusWithoutTarget.OnTrigger 가 비교 없이 그 능력치로 바꾼다(IL 003E~0054). 공격 보너스 = BAB(IL 001A~0038) + 매력 수정치 + 기타.
          
-        // 피해 = 러시 주사위(StandRules.RushDiceByLevel, 시전 시 레벨) + 매력 수정치(ContextValue CasterProperty StatBonusCharisma — 본편 선례 Equipment/DLC6BonusItems/RobeOfMagmaAreaEffect.jbp 3f0d2399…), 역장.
+        // 피해 = 귀신참 주사위(StandRules.GhostSlashDiceByLevel, 시전 시 레벨) + 매력 수정치(ContextValue CasterProperty StatBonusCharisma — 본편 선례 Equipment/DLC6BonusItems/RobeOfMagmaAreaEffect.jbp 3f0d2399…), 역장.
         // 치명타 = 본편 광선 규칙: ContextActionDealDamage(IgnoreCritical=false)가 굴림의 확정 치명타에 무기(RayType: 20/×2) 배수를 쓴다(GetDamageInfo IL 0069~00C4). 추가 배수 없음.
         // 비용(소유자 결정 2026-11-16, 설계 §14 ③) = 전용 하루 횟수 GhostSlashResource 1회(GhostSlash.UsesPerCast): AbilityResourceLogic(CostIsCustom) + GhostSlashCost(선례 MagusSpellRecall 1bd76e00…).
         //   흡수 풀은 건드리지 않는다(종전: 풀에서 ⌈레벨/2⌉). 횟수 = max(1, 매력 수정치) — 전력 공격과 같은 구성(MakeResource + Resources + Increase(…, ChaMin1Property)), 자원은 별개.
@@ -320,8 +315,8 @@ namespace PhantomBlade
             SetField(rank, "m_Class", EmptyArrayOf(rank, "m_Class"));
             SetField(rank, "m_CustomPropertyList", EmptyArrayOf(rank, "m_CustomPropertyList"));
 
-            // 피해 변형: StandRules.RushDiceByLevel 행마다 하나(러시 주먹과 같은 원장, C4).
-            var rows = StandRules.RushDiceByLevel;
+            // 귀신참 전용 피해표 행마다 변형 하나.
+            var rows = StandRules.GhostSlashDiceByLevel;
             var variants = rows.Select(r => GhostSlashDamage(r)).ToArray();
             var pick = new ContextActionGhostSlashDamage { ByDiceRow = variants.Select(v => new ActionList { Actions = new GameAction[] { v } }).ToArray() };
             // 작열 광선과 같이: 여러 발 중 정밀 피해(급소 공격 등)는 한 번만(ContextActionDisableBonusForDamage — ScorchingRay.jbp 의 같은 액션 값 그대로).
@@ -579,7 +574,7 @@ namespace PhantomBlade
         {
             get
             {
-                var fists = new[] { Fist1d6, Fist1d8, Fist1d10, Fist2d6, Fist2d8, Fist2d10 };
+                var fists = new[] { Fist1d4, Fist1d6, Fist1d8, Fist1d10, Fist2d6, Fist2d8, Fist2d10 };
                 if (fists.Any(w => w == null)) throw new InvalidOperationException("PhantomBlade: StandFists read before StandBlueprints.Build()");
                 return fists;
             }
@@ -610,18 +605,15 @@ namespace PhantomBlade
             // BlueprintItemWeapon.Icon 의 형식 폴백(ClawType.Icon, IL 확인)을 쓴다 — MakeFist 에서 null 이 아님을 확인.
             var visual = GetF(template, "m_VisualParameters");
             if (visual == null) throw new InvalidOperationException("PhantomBlade: ForceWispTouchWeapon.m_VisualParameters is null");
+            Fist1d4 = MakeFist("PhantomBladeFist1d4", Guids.StandFist1d4, 1, 4, visual);
             Fist1d6 = MakeFist("PhantomBladeFist1d6", Guids.StandFist1d6, 1, 6, visual);
             Fist1d8 = MakeFist("PhantomBladeFist1d8", Guids.StandFist1d8, 1, 8, visual);
             Fist1d10 = MakeFist("PhantomBladeFist1d10", Guids.StandFist1d10, 1, 10, visual);
             Fist2d6 = MakeFist("PhantomBladeFist2d6", Guids.StandFist2d6, 2, 6, visual);
             Fist2d8 = MakeFist("PhantomBladeFist2d8", Guids.StandFist2d8, 2, 8, visual);
             Fist2d10 = MakeFist("PhantomBladeFist2d10", Guids.StandFist2d10, 2, 10, visual);
-            // 단일 원장 대조(C4): 주먹 목록의 주사위 순서 == StandRules.RushDiceByLevel 행 순서. 표에 단계를 더하거나 바꾸고 주먹을 안 고치면 빌드가 실패한다.
-            var table = StandRules.RushDiceByLevel;
-            var fists = StandFists;
-            string want = string.Join(",", table.Select(r => r.Count + "d" + r.Size).ToArray());
-            string got = string.Join(",", fists.Select(w => w.BaseDamage.Rolls + "d" + (int)w.BaseDamage.Dice).ToArray());
-            if (want != got) throw new InvalidOperationException("PhantomBlade: stand fists [" + got + "] do not match StandRules.RushDiceByLevel [" + want + "]");
+            // Resolve every active die to exactly one weapon. Keep the old 2d8 and 2d10 blueprint IDs for saves.
+            foreach (var row in StandRules.RushDiceByLevel) FistFor(row.Count, row.Size);
         }
 
         // 주사위는 인자로 받고, 이름("…<n>d<d>")과 어긋나면 실패한다(이름이 거짓말이 되지 않게). 표와의 대조는 BuildWeapons 가 목록 전체로 한다.

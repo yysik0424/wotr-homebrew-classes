@@ -407,6 +407,8 @@ namespace PackWarden
         {
             try
             {
+                Aspects.RestoreMissingAspects(Owner);
+                Aspects.RestoreDualAspects(Owner);
                 RetiredStudy.AfterLoad(Owner);
                 var toggle = Owner.GetFact(PackCall.CallToggleFeature);
                 if (toggle != null) Owner.RemoveFact(toggle);

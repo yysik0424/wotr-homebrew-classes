@@ -107,15 +107,23 @@ namespace ChimeraMonk
 
         // 폐지된 변이(ChimeraRules.RetiredMutations)의 행. GUID = Guids.Retired.Mutation<Id>(없으면 던짐 — 폐지 목록에 올리고 GUID 를 안 남기면 세이브의 사실이 블루프린트를 잃는다).
         //  선택지 행(Rows)·선행 조건 표(Prerequisites)에는 넣지 않는다 → 선택 화면·CanPick·MutationPicks 어디에서도 고를 수 없다(Row(id) 가 던진다).
+        public const string RetiredAspectKey = "mut.Aspect3";
         public static IReadOnlyList<RetiredRow> RetiredRows()
         {
-            return ChimeraRules.RetiredMutations.Select(id =>
+            var retired = ChimeraRules.RetiredMutations.Select(id =>
             {
                 string constName = "Mutation" + id; // 우리 상수 이름(게임 멤버가 아니다)
                 var f = typeof(Guids.Retired).GetField(constName);
                 if (f == null || !f.IsLiteral) throw new InvalidOperationException("ChimeraMonk: no Guids.Retired." + constName + " for the retired mutation " + id);
                 return new RetiredRow(id, (string)f.GetRawConstantValue(), "mut." + id);
-            }).ToArray();
+            }).ToList();
+            retired.Add(new RetiredRow("Aspect3", Guids.Retired.MutationAspect3, RetiredAspectKey));
+            foreach (string key in AspectFormKeys)
+            {
+                var field = typeof(Guids.AspectForm3).GetField(key);
+                retired.Add(new RetiredRow("Aspect3" + key, (string)field.GetRawConstantValue(), RetiredAspectKey));
+            }
+            return retired;
         }
 
         // 변이 표 무결성(C2) — 빈 목록 = 일치. Mutations.Build 가 첫머리에서 부르고 비어 있지 않으면 던진다. 시험 `retired: plan` 이 같은 함수를 실행한다.

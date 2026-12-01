@@ -37,6 +37,16 @@ namespace OathboundRevenant
         public const string TalentMarkOfDeath = "4c2cfd983de64a8d8d9875dcdffa6f3b";
         public const string TalentUnyieldingOath = "537f9c9eb3994f70afdae9d12c971fa2";
         public const string TalentLastBreath = "1fd8d55b1ae24e939812c3be135d02e9";
+        public const string TalentDeathBreath = "a437c2bce80c405baff461489b8f77ee";
+        public const string TalentExecutionOath = "7ddce6dff63248b4ac143107eb950f2a";
+        public const string TalentGraveCall = "b5cc6bb1a4bf4d6bac2537bafbb1dfe7";
+        public const string TalentGreaterDeathBreath = "897e0caa283946ff8064346d06e02160";
+        public const string TalentRuthlessExecution = "c8063b580f384992ae3d889796b6655d";
+        public const string TalentGraveHost = "f7c64ea127b14136aa0c9818ec849baa";
+        public const string DeathBreathAbility = "40e553c280954f27b073360788d3ef9e";
+        public const string GraveCallAbility = "5309e1973f744432bbfe6f530f557feb";
+        public const string GraveCallResource = "dcae784e8d584cac857d77c8d1e9f3f5";
+        public const string GraveOrdersBuff = "6b840850021c456489be60e2f255ad19";
          
         public const string SmiteMarkBuff = "9ae8017187fc4f4a8a7b0be79f04b1c7";
         public const string OathRegenSpent = "d49507b8c2f64b959831c40b303f6280";
@@ -93,6 +103,12 @@ namespace OathboundRevenant
         {
             switch (id)
             {
+                case "DeathBreath": return TalentDeathBreath;
+                case "ExecutionOath": return TalentExecutionOath;
+                case "GraveCall": return TalentGraveCall;
+                case "GreaterDeathBreath": return TalentGreaterDeathBreath;
+                case "RuthlessExecution": return TalentRuthlessExecution;
+                case "GraveHost": return TalentGraveHost;
                 case "PursuitOath": return TalentPursuitOath; case "TerribleGaze": return TalentTerribleGaze; case "DeathsTouch": return TalentDeathsTouch;
                 case "GhostStride": return TalentGhostStride; case "DeathsResolve": return TalentDeathsResolve; case "DenseFear": return TalentDenseFear;
                 case "GraveArmor": return TalentGraveArmor; case "OathShield": return TalentOathShield; case "SoulHarvest": return TalentSoulHarvest;

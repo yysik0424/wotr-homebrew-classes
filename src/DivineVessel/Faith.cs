@@ -76,7 +76,7 @@ namespace DivineVessel
             if (owner == null || choice == null) return null;
             return choice.AllFeatures.FirstOrDefault(f => f != null && owner.HasFact(f))
                 ?? owner.Progression.Features.Enumerable.Select(f => f.Blueprint)
-                       .FirstOrDefault(f => f.Groups.Contains(FeatureGroup.Deities));
+                       .FirstOrDefault(f => f.Groups?.Contains(FeatureGroup.Deities) == true);
         }
 
         internal static bool IsVessel(UnitDescriptor unit)

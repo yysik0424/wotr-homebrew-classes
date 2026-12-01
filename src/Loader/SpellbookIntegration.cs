@@ -28,6 +28,7 @@ namespace HomebrewClasses.Loader
         internal const string Stigma = "b897fe0947e4b804082b1a687c21e6e2", StigmaArchetype = "c5f6e53e71059fb4d802ce81a277a12d";
         internal const string Witch = "dd04f9239f655ea438976742728e4909";
         internal const string Scribe = "e70d751ea371c0a12b3a49dada565a45", Bard = "bc04fc157a8801d41b877ad0d9af03dd";
+        internal const string SingingSword = "40ccf6b6ad4fcd09aa41a9958961ca94", Skald = "8f159d2f22ced074ea32995eb5a446a0";
         const string Wizard = "5a38c9ac8607890409fcb8f6342da6f4";
         const string LegacyArcanist = "33903fe5c4abeaa45bc249adb9d98848";
         const string Angel = "e1fbb0e0e610a3a4d91e5e5284587939", Lich = "3f16e9caf7c683c40884c7c455ed26af";
@@ -43,22 +44,27 @@ namespace HomebrewClasses.Loader
         static Family prophecy, warlock;
         static HashSet<string> enabled;
         static Action<string> error;
+        static Action<string> info;
         static bool ready;
-        static bool retryAtMainMenu;
+        static bool retryScan;
+        static float retryDelay;
         static readonly AccessTools.FieldRef<BlueprintsCache, object> CacheLock =
             AccessTools.FieldRefAccess<BlueprintsCache, object>("m_Lock");
         static readonly MethodInfo shallowCopy = AccessTools.Method(typeof(object), "MemberwiseClone");
 
-        internal static void Install(IEnumerable<string> modules, Action<string> logError)
+        internal static void Install(IEnumerable<string> modules, Action<string> logError, Action<string> logInfo)
         {
             enabled = new HashSet<string>(modules);
-            if (!enabled.Overlaps(new[] {"ProphecyBreaker","Spellfist","Warlock","Spellscribe"})) return;
+            if (!enabled.Overlaps(new[] {"ProphecyBreaker","Spellfist","Warlock","Spellscribe","SingingSword"})) return;
             error = logError;
+            info = logInfo;
             var h = new Harmony(BundlePatches.Owner + ".Spellbooks");
-            h.Patch(AccessTools.Method(typeof(StartGameLoader), "LoadAllJson", new[] { typeof(string) }),
-                postfix: new HarmonyMethod(typeof(SpellbookIntegration), nameof(Build)) { priority = Priority.Last });
+            // Mod registration can still be writing to the blueprint cache after LoadAllJson.
+            // The menu runs after startup, and direct loads must resolve generated feature IDs before reading the save.
             h.Patch(AccessTools.DeclaredMethod(typeof(Kingmaker.MainMenu), "Start"),
-                postfix: new HarmonyMethod(typeof(SpellbookIntegration), nameof(RetryAtMainMenu)));
+                postfix: new HarmonyMethod(typeof(SpellbookIntegration), nameof(Build)));
+            h.Patch(AccessTools.DeclaredMethod(typeof(Kingmaker.Game), "LoadGame", new[] { typeof(Kingmaker.EntitySystem.Persistence.SaveInfo) }),
+                prefix: new HarmonyMethod(typeof(SpellbookIntegration), nameof(Build)));
             if (enabled.Contains("ProphecyBreaker"))
                 h.Patch(AccessTools.Method(typeof(AddSpellbookLevel), "OnActivate"),
                     transpiler: new HarmonyMethod(typeof(SpellbookIntegration), nameof(RouteLevelGain)));
@@ -85,25 +91,40 @@ namespace HomebrewClasses.Loader
         static void Build()
         {
             if (ready) return;
-            try { BuildSelections(); ready = true; }
+            bool wasPending = retryScan;
+            retryScan = false;
+            try
+            {
+                if (!BuildSelections())
+                {
+                    retryScan = true;
+                    // Debounce cache churn on the main thread without rescanning every frame.
+                    retryDelay = 1f;
+                    if (!wasPending) info("Spellbook integration: blueprint registration is still in progress; scan deferred.");
+                    return;
+                }
+                ready = true;
+                info("Spellbook integration: selection scan completed.");
+            }
             catch (Exception ex) { error("Spellbook integration initialization: " + ex); }
         }
 
-        static void RetryAtMainMenu()
+        internal static void Tick(float dt)
         {
-            if (!retryAtMainMenu || ready) return;
-            retryAtMainMenu = false;
-            Build();
+            if (!retryScan) return;
+            retryDelay -= dt;
+            if (retryDelay <= 0f) Build();
         }
 
-        static void BuildSelections()
+        static bool BuildSelections()
         {
             var families = new List<Family>();
             Collect(families, "ProphecyBreaker", Prophecy, Oracle);
             Collect(families, "Spellfist", Fist, Magus);
             Collect(families, "Warlock", Pact, Stigma);
             Collect(families, "Spellscribe", Scribe, Bard);
-            if (families.Count == 0) return;
+            Collect(families, "SingingSword", SingingSword, Skald);
+            if (families.Count == 0) return true;
             var mythics = new HashSet<BlueprintFeatureSelectMythicSpellbook> {
                 Get<BlueprintFeatureSelectMythicSpellbook>(Angel), Get<BlueprintFeatureSelectMythicSpellbook>(Lich)
             };
@@ -116,6 +137,7 @@ namespace HomebrewClasses.Loader
             Family legacyFist = fist == null ? null : new Family { Archetype = fist.Archetype, Main = fist.Main, Donor = Get<BlueprintSpellbook>(LegacyArcanist) };
             if (legacyFist != null) donorIds.Add(legacyFist.Donor.AssetGuid);
             var bookField = AccessTools.Field(typeof(BlueprintFeatureReplaceSpellbook), "m_Spellbook");
+            var loadedOptions = new List<BlueprintFeatureReplaceSpellbook>();
             // Native Load uses this lock, while a mod can also register a blueprint directly.
             // Finish discovery before publishing any mythic or prestige changes.
             var cache = ResourcesLibrary.BlueprintsCache;
@@ -126,16 +148,17 @@ namespace HomebrewClasses.Loader
                     cache.ForEachLoaded((id, bp) => {
                         if (bp is BlueprintFeatureSelectMythicSpellbook mythic) mythics.Add(mythic);
                         if (bp is BlueprintFeatureSelection selection) cachedSelections.Add(selection);
-                        if (bp is BlueprintFeatureReplaceSpellbook option && bookField.GetValue(option) is BlueprintSpellbookReference r && donorIds.Contains(r.Guid))
-                            donorOptions.Add(id);
+                        if (bp is BlueprintFeatureReplaceSpellbook option) loadedOptions.Add(option);
                     });
                 }
             }
             catch (InvalidOperationException)
             {
-                retryAtMainMenu = true;
-                throw;
+                return false;
             }
+            foreach (var option in loadedOptions)
+                if (bookField.GetValue(option) is BlueprintSpellbookReference r && donorIds.Contains(r.Guid))
+                    donorOptions.Add(option.AssetGuid);
             foreach (var selection in mythics) ExtendMythic(selection, families);
             // Spell advancement is chosen from selections on prestige level entries (including TTT's replacement Loremaster selection).
             var direct = BlueprintRoot.Instance.Progression.CharacterClasses
@@ -159,6 +182,7 @@ namespace HomebrewClasses.Loader
                     catch (Exception ex) { error("Spellbook integration " + selection.name + " / " + family.Archetype.name + ": " + ex); }
                 }
             }
+            return true;
         }
 
         static void Collect(List<Family> families, string module, string archetypeId, string donor)

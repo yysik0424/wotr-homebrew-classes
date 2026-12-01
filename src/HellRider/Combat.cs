@@ -76,7 +76,7 @@ namespace HellRider
                 b.Type = AbilityType.Supernatural; b.Range = AbilityRange.Medium;
                 b.ActionType = UnitCommand.CommandType.Standard;
                 b.CanTargetPoint = true;
-                b.LocalizedDuration = b.LocalizedSavingThrow = NoText();
+                b.LocalizedDuration = Strings.L("Banner.duration"); b.LocalizedSavingThrow = NoText();
             });
             AddComponents(a,new PlantStandard());
             Magic.Spend(a,Magic.Pool("Banner",banner,3,true));

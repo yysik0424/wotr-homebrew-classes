@@ -89,7 +89,7 @@ namespace SorrowInquisitor
             int level = Level(u);
             if (kind == Rite.Gather || kind == Rite.Vow)
                 return Uses(u,p) == 0 ? 0 : Math.Max(0, Rules.Slots(level) - p.Beads.Count);
-            if (kind == Rite.Standard && level >= 6 || kind == Rite.Move && level < 6 || kind == Rite.Swift && level < 11) return 0;
+            if (kind == Rite.Standard && level >= Rules.MoveSentenceLevel || kind == Rite.Move && level < Rules.MoveSentenceLevel || kind == Rite.Swift && level < 11) return 0;
             if (kind != Rite.Discard && (!Ready(p) || kind == Rite.Blade && !Bane(u))) return 0;
             return Math.Min(p.Beads.Count, Rules.Limit(level, kind));
         }
@@ -159,9 +159,10 @@ namespace SorrowInquisitor
         }
     }
 
-    public sealed class RiteGate : BlueprintComponent, IAbilityCasterRestriction, IAbilityTargetRestriction
+    public sealed class RiteGate : BlueprintComponent, IAbilityCasterRestriction, IAbilityTargetRestriction, IAbilityVisibilityProvider
     {
         public Rite Kind;
+        public bool IsAbilityVisible(AbilityData ability) => Kind != Rite.Standard || Rosary.Level(ability.Caster.Unit) < Rules.MoveSentenceLevel;
         public bool IsCasterRestrictionPassed(UnitEntityData u)
         {
             if (u == null || !Blueprints.Registered || !u.HasFact(Blueprints.Training)) return false;
@@ -176,7 +177,8 @@ namespace SorrowInquisitor
             return Rosary.Enemy(u,t);
         }
         public string GetAbilityCasterRestrictionUIText() => Rosary.Text("unavailable");
-        public string GetAbilityTargetRestrictionUIText(UnitEntityData caster, TargetWrapper target) => Rosary.Text("target");
+        public string GetAbilityTargetRestrictionUIText(UnitEntityData caster, TargetWrapper target) =>
+            Rosary.Text(Kind == Rite.Gather && Rosary.Ally(caster, target.Unit) ? "gather.noAffliction" : "target");
     }
 
     public sealed class PerformRite : AbilityApplyEffect

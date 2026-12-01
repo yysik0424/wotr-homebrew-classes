@@ -13,7 +13,6 @@ using Kingmaker.UnitLogic.Class.LevelUp.Actions;
 using Newtonsoft.Json;
 using Kingmaker.UI.MVVM._VM.CharGen.Phases.Spells;
 using UniRx;
-using UnityEngine;
 using WotrClassMod.Common;
 
 namespace ProphecyBreaker
@@ -128,55 +127,6 @@ namespace ProphecyBreaker
             completing = scroll; completingItem = item; completingUnit = unit;
             try { scroll.Copy(item,unit); }
             finally { completing = null; completingItem = null; completingUnit = null; }
-        }
-    }
-
-    public sealed class ReplacementPicker : MonoBehaviour
-    {
-        static ReplacementPicker current;
-        BlueprintAbility incoming;
-        internal static bool Pending(BlueprintAbility spell) => current != null && current.incoming == spell;
-        BlueprintAbility[] choices;
-        Func<bool> active;
-        Action<BlueprintAbility> confirm;
-        string title;
-        Font font;
-        Rect rect;
-
-        internal static void Open(int tier,BlueprintAbility spell,BlueprintAbility[] choices,Func<bool> active,Action<BlueprintAbility> confirm)
-        {
-            if (current != null) current.Close();
-            var p = new GameObject("Prophecy Breaker Research").AddComponent<ReplacementPicker>();
-            current = p;
-            p.title = string.Format(Strings.L("Replace").ToString(),tier,spell.Name);
-            p.incoming = spell; p.choices = choices; p.active = active; p.confirm = confirm;
-            p.font = Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","Noto Sans CJK KR","Arial"},16);
-            float w = Mathf.Min(550,Screen.width-16), h = Mathf.Min(300,Screen.height-16);
-            p.rect = new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h);
-        }
-        void Close() { confirm = null; if (current == this) current = null; Destroy(gameObject); }
-        void OnDestroy() { if (current == this) current = null; if (font != null) Destroy(font); }
-        void OnGUI()
-        {
-            if (confirm == null) return;
-            if (!active()) { Close(); return; }
-            var previous = GUI.skin.font;
-            int depth = GUI.depth;
-            try {
-                if (font != null) GUI.skin.font = font;
-                GUI.depth = -1000;
-                rect = GUI.ModalWindow(GetInstanceID(),rect,Draw,title);
-            } finally { GUI.skin.font = previous; GUI.depth = depth; }
-        }
-        void Draw(int id)
-        {
-            GUILayout.BeginArea(new Rect(16,34,rect.width-32,rect.height-48));
-            foreach (var spell in choices)
-                if (GUILayout.Button(spell.Name,GUILayout.MinHeight(32)) && confirm != null) {
-                    var accept = confirm; Close(); accept(spell);
-                }
-            if (GUILayout.Button(Strings.L("Cancel").ToString())) Close();
-            GUILayout.EndArea();
         }
     }
 }

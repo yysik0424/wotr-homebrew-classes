@@ -492,7 +492,7 @@ namespace PhantomBlade
         }
     }
 
-    // The absorption pool belongs to the permanent feature, including when the phantom is dismissed.
+    // Keep the original component and serialized migration flag on the permanent feature.
     public sealed class AbsorptionPoolOnLoad : UnitFactComponentDelegate<AbsorptionPoolOnLoad.Migration>, IAreaHandler, IGlobalSubscriber
     {
         public sealed class Migration
@@ -503,13 +503,12 @@ namespace PhantomBlade
         public void OnAreaBeginUnloading() { }
         public void OnAreaDidLoad()
         {
-            var pool = StandBlueprints.PoolResource;
-            int excess = Owner.Resources.GetResourceAmount(pool) - pool.GetMaxAmount(Owner);
-            if (excess > 0) Owner.Resources.Spend(pool, excess);
+            var resources = Owner.Resources;
+            var retiredPool = StandBlueprints.PoolResource;
+            if (resources.ContainsResource(retiredPool)) resources.Remove(retiredPool);
 
             var legacy = StandBlueprints.LegacyFullAttackResource;
             var shared = StandBlueprints.GhostSlashResource;
-            var resources = Owner.Resources;
             if (Data.Combined || !resources.ContainsResource(legacy) || !resources.ContainsResource(shared)) return;
             int available = resources.GetResourceAmount(shared);
             int carry = GhostSlash.SharedRemaining(shared.GetMaxAmount(Owner), available, resources.GetResourceAmount(legacy));

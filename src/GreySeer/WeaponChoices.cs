@@ -25,6 +25,10 @@ namespace GreySeer
         static readonly Dictionary<WeaponCategory, BlueprintFeature> choices = new Dictionary<WeaponCategory, BlueprintFeature>();
         static BlueprintFeature legacyLongsword;
 
+        internal static bool IsEligible(BlueprintItemWeapon item) =>
+            item.IsMelee && !item.Double && item.Category != WeaponCategory.Quarterstaff &&
+            item.Category != WeaponCategory.SpikedLightShield && item.Category != WeaponCategory.SpikedHeavyShield;
+
         internal static string ChoiceId(WeaponCategory category)
         {
             using (var md5 = MD5.Create())
@@ -39,8 +43,7 @@ namespace GreySeer
             {
                 if (!SpiritCategories.IsAvailable(row, id => ResourcesLibrary.TryGetBlueprint(BlueprintGuid.Parse(id)) != null)) continue;
                 var item = Get<BlueprintItemWeapon>(row.ItemGuid);
-                if (!item.IsMelee || item.IsTwoHanded || item.Double || item.Category == WeaponCategory.Quarterstaff ||
-                    item.Category == WeaponCategory.SpikedLightShield || item.Category == WeaponCategory.SpikedHeavyShield) continue;
+                if (!IsEligible(item)) continue;
                 if (item.Category.ToString() != row.Category)
                     throw new InvalidOperationException("Grey Seer weapon category mismatch: " + row.Category);
 
@@ -66,7 +69,8 @@ namespace GreySeer
                 choices.Add(category, choice);
                 options.Add(Ref<BlueprintFeatureReference>(choice.AssetGuid.ToString()));
             }
-            if (!choices.ContainsKey(WeaponCategory.Longsword) || !choices.ContainsKey(WeaponCategory.Rapier))
+            if (!choices.ContainsKey(WeaponCategory.Longsword) || !choices.ContainsKey(WeaponCategory.Rapier) ||
+                !choices.ContainsKey(WeaponCategory.Greatsword))
                 throw new InvalidOperationException("Grey Seer: missing core melee weapon choices.");
             return Create<BlueprintFeatureSelection>("GreySeerStaffWeaponSelection", Guids.WeaponSelection, f => {
                 SetField(f, "m_DisplayName", Strings.L("choice.name"));
@@ -82,7 +86,7 @@ namespace GreySeer
 
         internal static bool Matches(UnitEntityData unit, ItemEntityWeapon weapon)
         {
-            if (weapon == null || !weapon.Blueprint.IsMelee || weapon.Blueprint.IsTwoHanded || weapon.Blueprint.Double) return false;
+            if (weapon == null || !IsEligible(weapon.Blueprint)) return false;
             var category = weapon.Blueprint.Category;
             BlueprintFeature choice;
             if (!choices.TryGetValue(category, out choice)) return false;

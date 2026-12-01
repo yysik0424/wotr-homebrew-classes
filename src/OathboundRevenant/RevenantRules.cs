@@ -109,8 +109,20 @@ namespace OathboundRevenant
             public static readonly int HalfLevelDivisor = 2;
             // 출처: 설계 §6 「3·6·9·12·15·18 (6번)」.
             public static readonly int TalentPicks = 6;
-            // 출처: 설계 §6 표 10 + §8-c 표 10 = 20종.
-            public static readonly int TalentOptions = 20;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int BreathDice = 10;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int GreaterBreathDice = 15;
+            // 출처: 본편 SummonedRavener_Ability_UndeadBreath 원뿔 길이.
+            public static readonly int BreathFeet = 50;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int ExecutionDice = 4;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int RuthlessDice = 8;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int KnightsInHost = 2;
+            // 출처: 소유자 2026-11-27 죽음 기사 15·18레벨 재주 설계.
+            public static readonly int TalentOptions = 26;
             // 출처: Bulwark src\BulwarkMage\TowerShield.cs:57-62 복제 깊이 6(ContextRankConfig 배열 → 참조 객체 → 필드 여유).
             public static readonly int CloneDepth = 6;
             // 출처: 계획 Global Constraints 「자원 배선」 행 — 응시·외침·지배·반격·맹세는 사용 1회당 자원 1.

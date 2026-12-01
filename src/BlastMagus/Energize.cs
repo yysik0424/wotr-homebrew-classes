@@ -300,7 +300,7 @@ namespace BlastMagus
             // FighterGroup 형식 = WeaponFighterGroupFlags([Flags], 정의 None=1). 0 은 「플래그 하나도 없음」(None 아님) — 본편 jbp 에서 0 인 형식은
             // Stub·Touch·MeleeTouch·Ray·Incorporeal*·KineticBlast*(Energy/Physical/Blade)·Torch 뿐(blueprints.zip Weapons/Types 전수, 2026-11-07).
             if (w.Blueprint.FighterGroup == 0) return;
-            if (!BlastState.IsEnabled(Owner)) return; // legitimate no-op: blasts disabled/unknown for this unit — BlastState already logged once (BlastPartGuard / IsEnabled)
+            if (!BlastState.CanUseWeapon(Owner)) return; // legitimate no-op: blasts disabled/unknown for this unit — BlastState already logged once (BlastPartGuard / IsEnabled)
             // 원소(2026-11-15 판정): 이 버프의 원소로 고정 — 유닛의 *BlastBase 를 세지 않는다(원소가 여럿이면 플레이어가 자식 토글로 고른다).
             var e = element;
             var magus = BlastBlueprints.MagusClass;

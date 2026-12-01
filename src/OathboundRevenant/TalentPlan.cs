@@ -36,6 +36,12 @@ namespace OathboundRevenant
             new TalentSpec("VengefulRiposte", RevenantRules.Levels.TalentLevels[3], null, "T7"),
             new TalentSpec("MarkOfDeath", RevenantRules.Levels.TalentLevels[3], null, "T4"),
             new TalentSpec("UnyieldingOath", RevenantRules.Levels.TalentLevels[4], null, "T7"),
+            new TalentSpec("DeathBreath", RevenantRules.Levels.TalentLevels[4], null, "T7"),
+            new TalentSpec("ExecutionOath", RevenantRules.Levels.TalentLevels[4], null, "T7"),
+            new TalentSpec("GraveCall", RevenantRules.Levels.TalentLevels[4], null, "T7"),
+            new TalentSpec("GreaterDeathBreath", RevenantRules.Levels.TalentLevels[5], "DeathBreath", "T7"),
+            new TalentSpec("RuthlessExecution", RevenantRules.Levels.TalentLevels[5], "ExecutionOath", "T7"),
+            new TalentSpec("GraveHost", RevenantRules.Levels.TalentLevels[5], "GraveCall", "T7"),
             new TalentSpec("LastBreath", RevenantRules.Levels.TalentLevels[5], "UnyieldingOath", "T7"),
         };
     }

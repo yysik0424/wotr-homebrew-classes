@@ -9,8 +9,10 @@ namespace PackWarden
         public static int AuxLevel(int hunterLevel) { return Math.Max(1, hunterLevel - 4); }
 
         // ---- 보조 동물 수 (소유자 결정 2026-11-16) ----
-        // 헌터 클래스 레벨 범위. 출처: 본편 헌터 = 20레벨 클래스(이 모드의 20레벨 능력 Aspects「두 상 동시 활성」, Checks\TestUnit 의 「20 을 넘으면 실패」와 같은 상한).
+        // 헌터 클래스 레벨 범위. 출처: 본편 헌터 = 20레벨 클래스(Checks\TestUnit 의 「20 을 넘으면 실패」와 같은 상한).
         public const int MinHunterLevel = 1, MaxHunterLevel = 20;
+        // 두 상 동시 활성은 무리 조련사 15레벨에 얻는다 (소유자 결정 2026-11-30).
+        public const int DualAspectLevel = 15;
 
         // Keep saved slot indices stable while the hunter level sets the number of active auxiliaries.
         public const int FirstAuxiliaryLevel = 7, SecondAuxiliaryLevel = 13;
@@ -109,6 +111,8 @@ namespace PackWarden
         public static int StatBonus(int statModifier) { return Math.Max(0, statModifier); }
 
         // 설계 4.6: 임시 HP = 상 보너스(지혜 수정치, 음수는 0) × 헌터 레벨
+        // Swift Aspect grants a fixed ten feet of movement (owner decision, 2026-11-30).
+        public const int SwiftSpeedFeet = 10;
         public static int ToughTempHp(int statModifier, int hunterLevel) { return StatBonus(statModifier) * hunterLevel; }
 
         // ---- 재소집 (소유자 결정 2026-11-16: 대기 삭제) ----

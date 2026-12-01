@@ -90,6 +90,7 @@ namespace OathboundRevenant
             Auras.OathShieldFactory = () => Comp(new OathShieldComponent());
             Auras.BuildLate("OathShield");
 
+            KnightTalents.Build();
             Channel.VerifyResources();
             // 되읽기: 영혼 수확 = 자체 부품 1개뿐(본편 무기 트리거 없음) · 반격·맹세의 소비 주체 부품이 실제로 붙었다(ResourcePlan 의 비능력 소비자).
             var sh = Talents.Get("SoulHarvest").ComponentsArray;

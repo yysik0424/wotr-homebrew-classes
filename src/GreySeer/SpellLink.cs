@@ -239,6 +239,7 @@ namespace GreySeer
         public void HandleExecutionProcessEnd(AbilityExecutionContext context)
         {
             if (context.MaybeCaster != Owner) return;
+            StaffRayPart.Forget(context);
             var pending = Owner.Get<PendingSwordStrikes>();
             if (pending == null || !pending.Casts.TryGetValue(context, out var link)) return;
             pending.Casts.Remove(context);

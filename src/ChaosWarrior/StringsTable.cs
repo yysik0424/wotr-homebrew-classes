@@ -307,14 +307,14 @@ namespace ChaosWarrior
                 F("겹마다 명중 굴림·내성 굴림·기술 판정 {0} — 페널티는 {1}겹({2})까지만 커진다. 마지막으로 쌓인 뒤 {3}라운드 유지.",
                   "{0} on attack rolls, saving throws and skill checks per stack — the penalty grows only up to {1} stacks ({2}). Lasts {3} rounds after the last stack.",
                   Signed(Dl.PainPerStack), Dl.PainPenaltyCap, Signed(Dl.PainPerStack * Dl.PainPenaltyCap), Dl.PainDurationRounds),
-                F("{0}겹 이상이 되는 순간 의지 내성(DC {1} + 워프리스트 레벨의 절반 + 지혜 수정치) — 실패하면 {2}라운드 혼란. 성패와 무관하게 고통은 사라진다.",
-                  "On reaching {0} or more stacks the target makes a Will save (DC {1} + half the warpriest level + Wisdom modifier) or is confused for {2} rounds; the pain ends either way.",
+                F("{0}겹 이상이 되는 순간 의지 내성(DC {1} + 워프리스트 레벨의 절반 + 지혜 수정치) — 실패하면 {2}라운드 혼란. 성패와 무관하게 이 대상의 고통은 사라진다.",
+                  "On reaching {0} or more stacks the target makes a Will save (DC {1} + half the warpriest level + Wisdom modifier) or is confused for {2} rounds; the target’s pain clears on either result.",
                   Dl.PainConfusionThreshold, Dl.PainDcBase, Dice(Dl.ConfusionDiceCount, Dl.ConfusionDiceSides)),
                 F("여러 카오스 워리어의 고통은 따로 쌓이고 가장 큰 것 하나만 적용된다. 정신 영향 효과에 면역인 대상은 {0}겹에서 멈춘다.",
-                  "Stacks from different chaos warriors are separate and only the largest applies. Creatures immune to mind-affecting effects stop at {0} stacks.", Dl.PainConfusionThreshold),
+                  "Stacks from different chaos warriors are separate and only the largest applies. Creatures immune to mind-affecting effects stop at {0} stacks.", Dl.PainSpreadThreshold),
                 new P("마법 해제는 페널티만 지우고 겹 수는 남는다 — 다음 명중에서 페널티가 겹 수에 맞게 돌아온다.", "Dispel magic removes only the penalty; the stack count stays and the next hit restores the penalty to match it.")));
-            Put(d, "pain.aoe.desc", F("{0}레벨: 고통 문턱에서 대상 반경 {1}피트 안의 다른 적도 같은 의지 내성을 한다.", "At level {0}, when pain reaches its threshold, other enemies within {1} ft of the target make the same Will save.",
-                ChaosRules.Levels.PainAoeLevel, Dl.PainAoeFeet));
+            Put(d, "pain.aoe.desc", F("{0}레벨: 적에게 쌓은 고통을 별도로 세어 {2}겹마다 대상 반경 {1}피트 안의 다른 적도 같은 의지 내성을 한다.", "At level {0}, count pain separately for the spread. At {2} stacks, other enemies within {1} ft of the target make the same Will save.",
+                ChaosRules.Levels.PainAoeLevel, Dl.PainAoeFeet, Dl.PainSpreadThreshold));
 
             // ---- 신속 시전 권리 6개(상한마다)
             foreach (var r in QuickenSpec.Rights)

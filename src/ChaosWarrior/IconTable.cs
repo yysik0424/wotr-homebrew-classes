@@ -146,6 +146,7 @@ namespace ChaosWarrior
             add(Guids.PainProbeBuff, ReasonHidden);    // Pain.cs: BuildKit.Buff(..., hidden: true) — 내부 판정용
             add(Guids.PainSaveSource, ReasonHidden);   // Pain.cs: BuildKit.Buff(..., hidden: true) — 내성 이유 출처
             add(Guids.PainOverflowBuff, ReasonHidden); // 개편 O7 Pain.cs: BuildKit.Buff(..., hidden: true) — 옛 세이브 전용 초과 버프(R3-F1 재구성 뒤 새로 붙지 않음)
+            add(Guids.PainSpreadCounter, ReasonHidden);
             add(Guids.PainCounterBuff, ReasonHidden);  // R3-F1 재구성 Pain.cs: BuildKit.Buff(..., hidden: true) — 고통 계수(총 겹, 해제 불가)
             foreach (var t in RageStrikeSpec.Tiers) add(t.BuffGuid, ReasonHidden);   // Rage.cs: 분노 중 자연 무기 단계 버프(숨김 — 설명은 rage.desc)
             return n;

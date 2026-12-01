@@ -21,7 +21,13 @@ namespace Falconer
         internal static int Die(int level) => 2 + Strikes(level) * 2;
         internal static int MissingBonus(int requested, int existing) => Math.Max(0, requested - existing);
         internal static int EyeRounds(int wisdom) => Math.Max(1, wisdom);
-        internal static float Scale(int level) => level <= 10 ? 1f + Math.Max(0, level - 1) * .3f / 9 : 1.3f + Math.Min(10, level - 10) * .03f;
+        // Half the original .42 eagle prefab scale at each ranger level.
+        const float YoungHawkScale = .21f;
+        internal static float HawkModelScale(int level)
+        {
+            float growth = level <= 10 ? 1f + Math.Max(0, level - 1) * .3f / 9 : 1.3f + Math.Min(10, level - 10) * .03f;
+            return YoungHawkScale * growth;
+        }
         internal static string Id(string key)
         {
             using (var hash = SHA256.Create())

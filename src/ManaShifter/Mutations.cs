@@ -30,11 +30,15 @@ namespace ManaShifter
     {
         internal static BlueprintFeature Elemental, Crystal, Perfect;
         internal static BlueprintFeatureSelection Selection;
-        internal static BlueprintAbility QuickStrike;
+        internal static BlueprintAbility QuickStrike, Menu;
         internal static BlueprintAbilityResource Mana, PerfectUses;
         internal static readonly Dictionary<MutationKind, BlueprintFeature> Learned = new Dictionary<MutationKind, BlueprintFeature>();
         internal static readonly Dictionary<MutationKind, BlueprintBuff> Active = new Dictionary<MutationKind, BlueprintBuff>();
-        internal static readonly Dictionary<BlueprintAbility, BlueprintBuff> ElementIndicators = new Dictionary<BlueprintAbility, BlueprintBuff>();
+        internal static readonly Dictionary<BlueprintAbility, MutationKind> Indicators = new Dictionary<BlueprintAbility, MutationKind>();
+        // Saved permanent Empower/rider buffs and opt-out markers from before timed techniques.
+        internal static readonly List<BlueprintBuff> LegacyToggles = new List<BlueprintBuff>();
+        internal static readonly TimeSpan TechniqueDuration = TimeSpan.FromMinutes(1);
+        internal const int ManaCost = 1;
         internal static BlueprintBuff RimeEffect, FlareEffect, FireBurn, AcidBurn;
 
         static BlueprintBuff Buff(string key, string label, Sprite icon)
@@ -52,7 +56,7 @@ namespace ManaShifter
             field.SetValue(buff, Enum.Parse(field.FieldType, name));
         }
 
-        static void Option(MutationOption spec)
+        static BlueprintAbility Option(MutationOption spec)
         {
             string key = "Mutation" + spec.Kind;
             var icon = Get<BlueprintUnitFact>(spec.IconId).Icon;
@@ -66,15 +70,28 @@ namespace ManaShifter
             }
             if (spec.Kind == MutationKind.Extend || spec.Kind == MutationKind.Heighten || spec.Kind == MutationKind.Persistent)
                 AddComponents(feature, new MutationPrerequisite { RiderRequired = spec.Kind == MutationKind.Extend });
-            if (spec.Kind == MutationKind.Empower || MutationCatalog.IsRider(spec.Kind) || spec.Kind == MutationKind.Maximize)
+            bool sustained = MutationCatalog.IsSustained(spec.Kind);
+            bool oldToggle = spec.Kind == MutationKind.Empower || MutationCatalog.IsRider(spec.Kind);
+            if (sustained)
             {
-                Active.Add(spec.Kind, Buff(key + "Buff", key, icon));
-                if (spec.Kind == MutationKind.Maximize)
-                    Flag(Active[spec.Kind], "RemoveOnRest");
+                var legacy = Buff(key + (oldToggle ? "Buff" : "Disabled"), key, icon);
+                Flag(legacy, "HiddenInUi, RemoveOnRest");
+                LegacyToggles.Add(legacy);
+            }
+            if (sustained || spec.Kind == MutationKind.Maximize)
+            {
+                var buff = Buff(key + (sustained ? "Minute" : "Buff"), key, icon);
+                Flag(buff, "RemoveOnRest");
+                Active.Add(spec.Kind, buff);
                 AddComponents(feature, new MutationTrainingEnds { Kind = spec.Kind });
             }
-            if (Active.ContainsKey(spec.Kind) || spec.Kind == MutationKind.Quicken)
-                B.Grant(feature, Command(spec.Kind, key, icon, spec.Kind == MutationKind.Maximize ? Mana : null));
+            // Keep the original serialized AddFacts component at the same index for save reconciliation.
+            if (oldToggle || spec.Kind == MutationKind.Maximize || spec.Kind == MutationKind.Quicken)
+                B.Grant(feature);
+            var command = Command(spec.Kind, key, icon, spec.Kind == MutationKind.Maximize ? Mana : null);
+            if (spec.Kind != MutationKind.Quicken)
+                Indicators.Add(command, spec.Kind);
+            return command;
         }
 
         static BlueprintAbility Command(MutationKind kind, string label, Sprite icon, BlueprintAbilityResource cost)
@@ -150,21 +167,26 @@ namespace ManaShifter
                 "Your natural attacks currently deal additional " + en.ToLowerInvariant() + " damage. Use the same elemental mutation again to turn it off.");
         }
 
-        static void Element(MutationKind kind, string iconId)
+        static BlueprintAbility Element(MutationKind kind, string iconId)
         {
             string key = "Mutation" + kind;
             var icon = Get<BlueprintAbility>(iconId).Icon;
             var buff = Buff(key + "Buff", "Active" + kind, icon);
             var command = Command(kind, key, icon, null);
             Active.Add(kind, buff);
-            ElementIndicators.Add(command, buff);
-            B.Grant(Elemental, command);
+            Indicators.Add(command, kind);
+            return command;
         }
 
         internal static void RegisterText()
         {
             foreach (var spec in MutationCatalog.Choices)
-                B.Text("Mutation" + spec.Kind, spec.Ko, spec.En, spec.KoreanDescription, spec.EnglishDescription);
+            {
+                bool sustained = MutationCatalog.IsSustained(spec.Kind);
+                B.Text("Mutation" + spec.Kind, spec.Ko, spec.En,
+                    (sustained ? "마나 1점을 써서 1분 동안 켭니다. 일찍 끄는 것은 무료입니다. " : "") + spec.KoreanDescription,
+                    (sustained ? "Spend 1 mana to activate for 1 minute. Switching off early is free. " : "") + spec.EnglishDescription);
+            }
             ElementText(MutationKind.Fire, "화염", "Fire");
             ElementText(MutationKind.Cold, "냉기", "Cold");
             ElementText(MutationKind.Electricity, "전기", "Electricity");
@@ -172,6 +194,11 @@ namespace ManaShifter
             B.Text("Elemental", "원소 변이", "Elemental Mutation",
                 "화염·냉기·전기·산성 중 하나를 켭니다. 자연 공격 적중마다 1d4 원소 피해를 주며, 쉬프터 5레벨마다 1d4씩 증가합니다. 기본 한도는 3d4, 심화 한도는 5d4입니다.",
                 "Choose fire, cold, electricity or acid. Your natural weapon hits deal +1d4 of that element, plus 1d4 per five shifter levels, up to 3d4 (5d4 with Intensify).");
+            B.AddText("ToggleOn", "켜짐", "On");
+            B.AddText("ToggleOff", "꺼짐", "Off");
+            B.Text("MutationMenu", "메타매직 변이", "Metamorphic Techniques",
+                "원소 선택과 전환은 무료입니다. 배운 지속형 변이는 각각 마나 1점으로 1분 동안 켜며, 다시 누르면 무료로 끕니다. 신속과 극대화는 각각 신속 행동과 마나 1점을 씁니다.",
+                "Choose or switch elements for free. Each sustained technique costs 1 mana for 1 minute. Select it again to end it for free. Quickening and Maximizing each cost a swift action and 1 mana.");
             B.Text("MutationTraining", "메타매직 변이", "Metamorphic Technique", "새로운 메타매직 변이 하나를 배웁니다.", "Learn one new metamorphic technique.");
             B.Text("MutationMana", "마나", "Mana", "휴식마다 3 + 쉬프터 레벨 절반 + 지혜 수정치만큼 회복합니다(최소 1점).",
                 "Fully restored on rest. Capacity is 3 + half your shifter level + your Wisdom modifier (minimum 1).");
@@ -189,11 +216,29 @@ namespace ManaShifter
             Mana = Resource("MutationMana", baseIcon, true);
             GivePool(Elemental, Mana);
             AddComponents(Elemental, new MutationCombat());
-            Element(MutationKind.Fire, "4783c3709a74a794dbe7c8e7e0b1b038");
-            Element(MutationKind.Cold, "9af2ab69df6538f4793b2f9c3cc85603");
-            Element(MutationKind.Electricity, "d2cff9243a7ee804cb6d5be47af30c73");
-            Element(MutationKind.Acid, "0c852a2405dd9f14a8bbcfaf245ff823");
-            foreach (var spec in MutationCatalog.Choices) Option(spec);
+            Menu = B.Make<BlueprintAbility>("MutationMenu", ability => {
+                B.Name(ability, "MutationMenu", baseIcon);
+                ability.Type = AbilityType.Supernatural;
+                ability.ActionType = UnitCommand.CommandType.Free;
+                ability.Range = AbilityRange.Personal;
+                ability.CanTargetSelf = true;
+            });
+            var elements = new[] {
+                Element(MutationKind.Fire, "4783c3709a74a794dbe7c8e7e0b1b038"),
+                Element(MutationKind.Cold, "9af2ab69df6538f4793b2f9c3cc85603"),
+                Element(MutationKind.Electricity, "d2cff9243a7ee804cb6d5be47af30c73"),
+                Element(MutationKind.Acid, "0c852a2405dd9f14a8bbcfaf245ff823")
+            };
+            var children = elements.Concat(MutationCatalog.Choices.Select(Option)).ToArray();
+            var parent = Ref<BlueprintAbilityReference>(Menu.AssetGuid.ToString());
+            foreach (var child in children) SetField(child, "m_Parent", parent);
+            var variants = new AbilityVariants();
+            SetField(variants, "m_Variants", children.Select(a => Ref<BlueprintAbilityReference>(a.AssetGuid.ToString())).ToArray());
+            AddComponents(Menu, variants);
+            // The earlier version granted one action per AddFacts (indices 2 through 5).
+            // Reuse all four components so the native save upgrade withdraws those four grants.
+            B.Grant(Elemental, Menu);
+            for (int i = 1; i < elements.Length; i++) B.Grant(Elemental);
             Selection = B.Selection("MutationTraining", baseIcon, MutationCatalog.Choices.Select(s => Learned[s.Kind]).ToArray());
             RimeEffect = Buff("RimeStatus", "MutationRime", Learned[MutationKind.Rime].Icon);
             Flag(RimeEffect, "Harmful");
@@ -238,8 +283,8 @@ namespace ManaShifter
         internal static bool On(UnitEntityData caster, MutationKind kind)
             => Active.TryGetValue(kind, out var buff) && caster.Buffs.HasFact(buff);
         internal static int Level(UnitEntityData caster) => caster.Progression.GetClassLevel(B.Shifter);
-        internal static int DC(UnitEntityData caster) => 10 + Level(caster) / 2 + caster.Stats.Wisdom.Bonus + (Has(caster, MutationKind.Heighten) ? 2 : 0);
-        internal static int Rounds(UnitEntityData caster, int rounds) => Has(caster, MutationKind.Extend) ? rounds * 2 : rounds;
+        internal static int DC(UnitEntityData caster) => 10 + Level(caster) / 2 + caster.Stats.Wisdom.Bonus + (On(caster, MutationKind.Heighten) ? 2 : 0);
+        internal static int Rounds(UnitEntityData caster, int rounds) => On(caster, MutationKind.Extend) ? rounds * 2 : rounds;
         internal static bool Save(UnitEntityData caster, UnitEntityData target, SavingThrowType type, MechanicsContext source = null)
         {
             int dc = DC(caster);
@@ -250,7 +295,7 @@ namespace ManaShifter
                 roll.Reason = source;
                 return source.TriggerRule(roll).Success;
             }
-            return Passed() && (!Has(caster, MutationKind.Persistent) || Passed());
+            return Passed() && (!On(caster, MutationKind.Persistent) || Passed());
         }
     }
 

@@ -147,6 +147,8 @@ namespace OathboundRevenant
             new ResourceRow("WailOfTheDead", Guids.WailResource, "WailOfTheDead", RevenantRules.Dials.UsesPerActivation, "Ability"),
             // T7: 언데드 지배(1/일, 능력) · 원한의 반격(3/일, RiposteAction 이 소비) · 꺼지지 않는 맹세(1/일, UnyieldingOathComponent 가 소비).
             new ResourceRow("CommandUndead", Guids.CommandResource, "CommandUndead", RevenantRules.Dials.UsesPerActivation, "Ability"),
+            new ResourceRow("DeathBreath", Guids.Game.LayOnHandsResource, "RevenantHands", RevenantRules.Dials.ChannelCostLoh, "Ability"),
+            new ResourceRow("GraveCall", Guids.GraveCallResource, "GraveCall", RevenantRules.Dials.UsesPerActivation, "Ability"),
             new ResourceRow("VengefulRiposte", Guids.RiposteResource, "VengefulRiposte", RevenantRules.Dials.UsesPerActivation, "RiposteAction"),
             new ResourceRow("UnyieldingOath", Guids.UnyieldingResource, "UnyieldingOath", RevenantRules.Dials.UsesPerActivation, "UnyieldingComponent"),
         };

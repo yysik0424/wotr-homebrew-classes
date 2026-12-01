@@ -8,6 +8,7 @@ using Kingmaker.EntitySystem.Entities;
 using Kingmaker.EntitySystem.Stats;
 using Kingmaker.Enums;
 using Kingmaker.ResourceLinks;
+using Kingmaker.UnitLogic;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
@@ -22,8 +23,11 @@ namespace PackWarden
     public static class Aspects
     {
         public static BlueprintBuff FierceBuff, ToughBuff, FiercePackBuff, ToughPackBuff, ToughTempHpBuff;
+        public static BlueprintBuff SwiftBuff, IndomitableBuff, SwiftPackBuff, IndomitablePackBuff;
+        public static BlueprintBuff KeenBuff, KeenPackBuff;
+        static (BlueprintBuff Leader, BlueprintBuff Member)[] aspectBuffs;
         public static BlueprintFeature AspectsFeature, BothFeature;
-        public static BlueprintActivatableAbility FierceAbility, ToughAbility;
+        public static BlueprintActivatableAbility FierceAbility, ToughAbility, SwiftAbility, IndomitableAbility, KeenAbility;
 
         public static void Build()
         {
@@ -31,48 +35,108 @@ namespace PackWarden
             var icon = Get<BlueprintUnitFact>(Guids.Game.HunterAnimalFocusFeature).Icon;
             if (icon == null) throw new InvalidOperationException("PackWarden: HunterAnimalFocusFeature has no icon");
 
-            // 팩 버프(구성원에게 붙음, 아이콘 표시).
+            var swiftIcon = Get<BlueprintUnitFact>(Guids.Game.LongstriderIconSource).Icon;
+            var indomitableIcon = Get<BlueprintUnitFact>(Guids.Game.ResistanceIconSource).Icon;
+            var keenIcon = Get<BlueprintUnitFact>(Guids.Game.TrueStrikeIconSource).Icon;
+            if (swiftIcon == null || indomitableIcon == null || keenIcon == null) throw new InvalidOperationException("PackWarden: missing aspect icon");
+
+            // Member buffs carry the stat effects. The leader only owns the toggles.
             FiercePackBuff = Buff("PackWardenAspectFiercePackBuff", Guids.AspectFiercePackBuff, "Aspect.Fierce", icon);
             AddComponents(FiercePackBuff,
-                new PackLeaderWisdomStatBonus { Stat = StatType.AdditionalAttackBonus, Descriptor = ModifierDescriptor.UntypedStackable },
+                // Keep the old runtime component name and slot so active buffs in old saves can clear its attack modifier.
+                new PackLeaderWisdomStatBonus { Stat = StatType.AdditionalAttackBonus, RemoveOnly = true },
                 new PackLeaderWisdomStatBonus { Stat = StatType.AdditionalDamage, Descriptor = ModifierDescriptor.UntypedStackable });
 
             ToughPackBuff = Buff("PackWardenAspectToughPackBuff", Guids.AspectToughPackBuff, "Aspect.Tough", icon);
             AddComponents(ToughPackBuff,
                 new PackLeaderWisdomStatBonus { Stat = StatType.AC, Descriptor = ModifierDescriptor.UntypedStackable });
 
+            SwiftPackBuff = Buff("PackWardenAspectSwiftPackBuff", Guids.AspectSwiftPackBuff, "Aspect.Swift", swiftIcon);
+            AddComponents(SwiftPackBuff, new AddStatBonus
+            {
+                Stat = StatType.Speed, Value = PackRules.SwiftSpeedFeet, Descriptor = ModifierDescriptor.UntypedStackable
+            });
+            IndomitablePackBuff = Buff("PackWardenAspectIndomitablePackBuff", Guids.AspectIndomitablePackBuff, "Aspect.Indomitable", indomitableIcon);
+            AddComponents(IndomitablePackBuff,
+                new PackLeaderWisdomStatBonus { Stat = StatType.SaveFortitude, Descriptor = ModifierDescriptor.UntypedStackable },
+                new PackLeaderWisdomStatBonus { Stat = StatType.SaveReflex, Descriptor = ModifierDescriptor.UntypedStackable },
+                new PackLeaderWisdomStatBonus { Stat = StatType.SaveWill, Descriptor = ModifierDescriptor.UntypedStackable });
+
+            KeenPackBuff = Buff("PackWardenAspectKeenPackBuff", Guids.AspectKeenPackBuff, "Aspect.Keen", keenIcon);
+            AddComponents(KeenPackBuff,
+                new PackLeaderWisdomStatBonus { Stat = StatType.AdditionalAttackBonus, Descriptor = ModifierDescriptor.UntypedStackable });
+
              
             ToughTempHpBuff = Buff("PackWardenAspectToughTempHpBuff", Guids.AspectToughTempHpBuff, "Aspect.ToughTempHp", icon);
             AddComponents(ToughTempHpBuff, new PackToughTempHp());
 
-            // 지도자 버프(활성화 능력의 버프, 표시됨 — 어느 상이 켜졌는지 보이게). 스탯 컴포넌트 없음, 전파기만.
-            FierceBuff = Buff("PackWardenAspectFierceBuff", Guids.AspectFierceBuff, "Aspect.Fierce", icon);
-            AddComponents(FierceBuff, new PackAspectPropagator { m_PackBuff = Ref<BlueprintBuffReference>(Guids.AspectFiercePackBuff) });
-
-            ToughBuff = Buff("PackWardenAspectToughBuff", Guids.AspectToughBuff, "Aspect.Tough", icon);
-            AddComponents(ToughBuff, new PackAspectPropagator { m_PackBuff = Ref<BlueprintBuffReference>(Guids.AspectToughPackBuff) });
-
-            FierceAbility = Ability("PackWardenAspectFierceAbility", Guids.AspectFierceAbility, Guids.AspectFierceBuff, "Aspect.Fierce", icon);
-            ToughAbility = Ability("PackWardenAspectToughAbility", Guids.AspectToughAbility, Guids.AspectToughBuff, "Aspect.Tough", icon);
-            if (FierceAbility.Buff != FierceBuff) throw new InvalidOperationException("PackWarden: FierceAbility.Buff readback failed");
-            if (ToughAbility.Buff != ToughBuff) throw new InvalidOperationException("PackWarden: ToughAbility.Buff readback failed");
+            FierceAbility = MakeToggle("Fierce", Guids.AspectFierceAbility, Guids.AspectFierceBuff, FiercePackBuff, icon, out FierceBuff);
+            ToughAbility = MakeToggle("Tough", Guids.AspectToughAbility, Guids.AspectToughBuff, ToughPackBuff, icon, out ToughBuff);
+            SwiftAbility = MakeToggle("Swift", Guids.AspectSwiftAbility, Guids.AspectSwiftBuff, SwiftPackBuff, swiftIcon, out SwiftBuff);
+            IndomitableAbility = MakeToggle("Indomitable", Guids.AspectIndomitableAbility, Guids.AspectIndomitableBuff, IndomitablePackBuff, indomitableIcon, out IndomitableBuff);
+            KeenAbility = MakeToggle("Keen", Guids.AspectKeenAbility, Guids.AspectKeenBuff, KeenPackBuff, keenIcon, out KeenBuff);
+            aspectBuffs = new[] { (FierceBuff, FiercePackBuff), (ToughBuff, ToughPackBuff), (SwiftBuff, SwiftPackBuff), (IndomitableBuff, IndomitablePackBuff), (KeenBuff, KeenPackBuff) };
 
             AspectsFeature = PackCall.Feature("PackWardenAspectsFeature", Guids.AspectsFeature, "Aspects", icon);
-            var addFacts = new AddFacts();
-            SetField(addFacts, "m_Facts", new[]
-            {
-                Ref<BlueprintUnitFactReference>(Guids.AspectFierceAbility),
-                Ref<BlueprintUnitFactReference>(Guids.AspectToughAbility)
-            });
+            var toggles = new[] { FierceAbility, ToughAbility, SwiftAbility, IndomitableAbility, KeenAbility };
+            var addFacts = new AddFacts { DoNotRestoreMissingFacts = false };
+            SetField(addFacts, "m_Facts", toggles.Select(t => Ref<BlueprintUnitFactReference>(t.AssetGuid.ToString())).ToArray());
             AddComponents(AspectsFeature, addFacts);
-            if (!addFacts.Facts.Contains(FierceAbility) || !addFacts.Facts.Contains(ToughAbility))
+            if (!addFacts.Facts.SequenceEqual(toggles))
                 throw new InvalidOperationException("PackWarden: AspectsFeature AddFacts readback failed");
 
             BothFeature = PackCall.Feature("PackWardenAspectBothFeature", Guids.AspectBothFeature, "AspectBoth", icon);
             AddComponents(BothFeature, new IncreaseActivatableAbilityGroupSize { Group = ActivatableAbilityGroup.HunterAnimalFocus });
 
             Archetype.AddAt(1, AspectsFeature);
-            Archetype.AddAt(20, BothFeature);
+            Archetype.AddAt(PackRules.DualAspectLevel, BothFeature);
+        }
+
+        internal static void RestoreMissingAspects(UnitEntityData owner)
+        {
+            var feature = owner.GetFact(AspectsFeature);
+            if (feature == null || !feature.Active) return;
+            var grant = feature.GetComponentWithRuntime<AddFacts>();
+            if (grant.Runtime == null)
+                throw new InvalidOperationException("PackWarden: missing AddFacts on active Aspects of the Pack");
+            if (grant.Component.Facts.All(toggle => owner.GetFact(toggle) != null)) return;
+
+            // The native component records new toggles in AppliedFacts, so respec removes them with their source.
+            grant.Runtime.ApplyPostLoadFixes();
+            foreach (var toggle in grant.Component.Facts)
+                if (owner.GetFact(toggle) == null)
+                    throw new InvalidOperationException("PackWarden: failed to restore " + toggle.name);
+        }
+
+        // Level-up only visits new progression entries. Older saves already past 15 need the same rank-one feature.
+        internal static void RestoreDualAspects(UnitEntityData owner)
+        {
+            var hunter = Get<BlueprintCharacterClass>(Guids.Game.HunterClass);
+            var data = owner.Progression.GetClassData(hunter);
+            if (data == null || data.Level < PackRules.DualAspectLevel || !data.Archetypes.Contains(Archetype.Bp)) return;
+
+            var feature = owner.GetFact(BothFeature) as Feature;
+            if (feature == null)
+                feature = owner.Progression.Features.AddFeature(BothFeature, null);
+            else if (feature.SourceLevel != 20 || feature.SourceProgression != hunter.Progression)
+                return;
+
+            // SetSource is also used by the game's AddFeaturesFromProgression. Updating the old level does not reapply the fact.
+            feature.SetSource(hunter.Progression, PackRules.DualAspectLevel);
+        }
+
+        static BlueprintActivatableAbility MakeToggle(string aspect, string abilityGuid, string leaderGuid,
+            BlueprintBuff memberBuff, UnityEngine.Sprite icon, out BlueprintBuff leaderBuff)
+        {
+            string prefix = "PackWardenAspect" + aspect;
+            string key = "Aspect." + aspect;
+            leaderBuff = Buff(prefix + "Buff", leaderGuid, key, icon);
+            var propagator = new PackAspectPropagator { m_PackBuff = Ref<BlueprintBuffReference>(memberBuff.AssetGuid.ToString()) };
+            AddComponents(leaderBuff, propagator);
+            var ability = Ability(prefix + "Ability", abilityGuid, leaderGuid, key, icon);
+            if (ability.Buff != leaderBuff || propagator.m_PackBuff.Get() != memberBuff)
+                throw new InvalidOperationException("PackWarden: " + aspect + " buff chain readback failed");
+            return ability;
         }
 
         static BlueprintBuff Buff(string name, string guid, string key, UnityEngine.Sprite icon)
@@ -108,7 +172,7 @@ namespace PackWarden
 
         static void RequireBuilt()
         {
-            if (FierceBuff == null || ToughBuff == null || FiercePackBuff == null || ToughPackBuff == null)
+            if (aspectBuffs == null)
                 throw new InvalidOperationException("PackWarden: Aspects.Build() has not run");
         }
 
@@ -119,13 +183,6 @@ namespace PackWarden
             return leader.Buffs.GetBuff(ToughBuff) != null;
         }
 
-        static bool IsFierceActive(UnitEntityData leader)
-        {
-            RequireBuilt();
-            if (leader == null) throw new ArgumentNullException("leader");
-            return leader.Buffs.GetBuff(FierceBuff) != null;
-        }
-
          
         public static void ApplyCurrentAspectTo(UnitEntityData leader, UnitEntityData member)
         {
@@ -133,16 +190,16 @@ namespace PackWarden
             if (leader == null) throw new ArgumentNullException("leader");
             if (member == null) throw new ArgumentNullException("member");
             if (ReferenceEquals(leader, member)) throw new InvalidOperationException("PackWarden: pack aspects must never be applied to the leader: " + leader);
-            if (IsFierceActive(leader)) member.Buffs.AddBuff(FiercePackBuff, leader, null, null);
-            if (IsToughActive(leader)) member.Buffs.AddBuff(ToughPackBuff, leader, null, null);
+            foreach (var aspect in aspectBuffs)
+                if (leader.Buffs.GetBuff(aspect.Leader) != null)
+                    member.Buffs.AddBuff(aspect.Member, leader, null, null);
         }
 
         public static void RemoveAspectsFrom(UnitEntityData member)
         {
             RequireBuilt();
             if (member == null) throw new ArgumentNullException("member");
-            RemoveBuff(member, FiercePackBuff, null);
-            RemoveBuff(member, ToughPackBuff, null);
+            foreach (var aspect in aspectBuffs) RemoveBuff(member, aspect.Member, null);
         }
 
         // leader 가 주어지면 그 지도자가 시전한 버프만 제거(한 파티에 무리 조련사 둘일 때 서로의 버프를 건드리지 않음).
@@ -245,9 +302,15 @@ namespace PackWarden
     {
         public StatType Stat;
         public ModifierDescriptor Descriptor;
+        public bool RemoveOnly;
 
         protected override void OnTurnOn()
         {
+            if (RemoveOnly)
+            {
+                Owner.Stats.GetStat(Stat).RemoveModifiersFrom(Runtime);
+                return;
+            }
             var leader = Buff.Context.MaybeCaster;
             if (leader == null)
                 throw new InvalidOperationException("PackWarden: pack aspect buff on " + Owner + " has no caster (must be added with the leader as caster)");

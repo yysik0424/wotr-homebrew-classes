@@ -30,7 +30,7 @@ namespace Warlock
             var candidates = RuntimePatronSelection();
             UnmappedAtBuild = PatronGroups.Unmapped(candidates);
             if (UnmappedAtBuild.Length == 0) ModContext.Log("INFO Warlock: unmapped patrons 0 (WitchPatronSelection.AllFeatures " + candidates.Length + ")");
-            else ModContext.LogError("Warlock: unmapped witch patrons [" + string.Join(", ", UnmappedAtBuild) + "] — a warlock with such a patron gets no group (design §4.3)");
+            else ModContext.LogError("Warlock: unmapped witch patrons [" + string.Join(", ", UnmappedAtBuild) + "] after runtime classification");
 
             Feature = KitBuild.Feature("WarlockPactFeature", Guids.PactFeature, KitSpec.PactKey, KitBuild.Icon(Guids.Game.MagicMissile));
             if (Heat.Buff == null) throw new InvalidOperationException("Warlock: Pact.Build() before Heat.Build() (BuildAll order)");
@@ -45,11 +45,29 @@ namespace Warlock
         }
 
         // 런타임 WitchPatronSelection.AllFeatures(다른 모드가 더한 후견인 포함 — F05). 해석 안 되는 항목 = 판정 불가 → 던진다.
+        static string[] PatronSpells(BlueprintFeature feature)
+        {
+            var progression = feature as BlueprintProgression;
+            var facts = (progression?.LevelEntries ?? new LevelEntry[0]).SelectMany(level => level.Features).Cast<BlueprintUnitFact>();
+            return facts.Concat(new[] { feature }).SelectMany(f => f.GetComponents<Kingmaker.UnitLogic.FactLogic.AddKnownSpell>())
+                .Where(c => c.Spell != null).Select(c => c.Spell.AssetGuid.ToString()).Distinct().ToArray();
+        }
+
         internal static string[] RuntimePatronSelection()
         {
             var sel = Get<BlueprintFeatureSelection>(Guids.Game.WitchPatronSelection);
             var all = sel.AllFeatures.ToArray();
             if (all.Any(f => f == null)) throw new InvalidOperationException("Warlock: WitchPatronSelection.AllFeatures has an unresolved entry");
+            var dark = ResourcesLibrary.TryGetBlueprint<BlueprintFeature>(PatronGroups.DarkPact);
+            foreach (var feature in dark == null ? all : all.Concat(new[] { dark }))
+            {
+                var id = feature.AssetGuid.ToString();
+                if (PatronGroups.GroupOf(id).HasValue) continue;
+                var examples = PatronGroups.Map.Select(t => Tuple.Create(t.Item2, PatronSpells(Get<BlueprintFeature>(t.Item1))));
+                var group = PatronGroups.InferGroup(feature.name, PatronSpells(feature), examples);
+                PatronGroups.AssignExternal(id, group);
+                ModContext.Log("Warlock: assigned external patron " + feature.name + " to " + group);
+            }
             return all.Select(f => f.AssetGuid.ToString()).ToArray();
         }
 
@@ -195,6 +213,8 @@ namespace Warlock
                 var groups = Kit.HeldGroups(Owner);
                 Group? recorded = Data.GrantedGroupGuid == null ? (Group?)null : PactRule.GroupOfFeature(Data.GrantedGroupGuid);
                 var decision = PatronGroups.Decide(patrons, groups, Data.FirstPatronGuid, recorded);
+                if (mode == PactMode.VerifyOnly && groups.Length == 0 && decision.Kind == PactKind.Grant &&
+                    !PatronGroups.Map.Any(t => t.Item1 == decision.Guids[0])) mode = PactMode.Final;
                 var plan = PactRule.Plan(decision, mode, unit);
                 foreach (var line in plan.Lines)
                     PactLog.Emit(line, decision.Kind == PactKind.Ambiguous

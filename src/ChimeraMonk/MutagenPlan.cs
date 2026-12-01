@@ -34,10 +34,7 @@ namespace ChimeraMonk
     {
         // 엔진 이름(Kingmaker.Enums.ModifierDescriptor / StatType / AbilityRankType). 설계 §8: 연금술(능력치) + 자연 갑옷(AC), 정신 페널티 없음.
         public const string DescriptorAlchemical = "Alchemical";
-        public const string DescriptorNaturalArmor = "NaturalArmor";
-        public const string StatAc = "AC";
         public const string RankAlchemical = "StatBonus";
-        public const string RankNaturalArmor = "ProjectilesCount";
 
         public static readonly StatKind[] Stats = { StatKind.Strength, StatKind.Dexterity, StatKind.Wisdom }; // 설계 §8 힘·민첩·지혜 택1
 
@@ -60,12 +57,10 @@ namespace ChimeraMonk
             var bonuses = new[]
             {
                 new StatBonusRow(DescriptorAlchemical, stat.ToString(), RankAlchemical),
-                new StatBonusRow(DescriptorNaturalArmor, StatAc, RankNaturalArmor),
             };
             var ranks = new[]
             {
                 new RankRow(RankAlchemical, Progression(ChimeraRules.Dials.MutagenAlchemical, ChimeraRules.Levels.MutagenTierLevels)),
-                new RankRow(RankNaturalArmor, Progression(ChimeraRules.Dials.MutagenNaturalArmor, ChimeraRules.Levels.MutagenTierLevels)),
             };
             return new MutagenBuffSpec(stat, BuffGuid(stat), AbilityGuid(stat), bonuses, ranks);
         }

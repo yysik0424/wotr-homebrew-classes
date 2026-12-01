@@ -74,11 +74,35 @@ namespace Warlock
         public const string DarkPact = Warlock.Guids.Game.WitchDarkPactPatronProgression;
 
         // null = 매핑표에 없음(어둠의 계약·다른 모드 후견인). 입력 null 은 던진다(없는 것과 미매핑을 섞지 않는다).
+        static readonly Dictionary<string, Group> inferred = new Dictionary<string, Group>();
+
+        public static Group InferGroup(string blueprintName, ICollection<string> spells, IEnumerable<Tuple<Group, string[]>> examples)
+        {
+            var name = System.Text.RegularExpressions.Regex.Replace(blueprintName ?? "", "([a-z])([A-Z])", "$1 $2").ToLowerInvariant();
+            var words = System.Text.RegularExpressions.Regex.Split(name, "[^a-z]+");
+            var themes = new[] {
+                Tuple.Create(Group.Death, "dark darkness shadow death grave undead ancestor curse plague"),
+                Tuple.Create(Group.Hell, "hell infernal inferno devil flame fire tyranny deception"),
+                Tuple.Create(Group.Abyss, "abyss demon chaos madness insanity corruption"),
+                Tuple.Create(Group.Fey, "winter frost ice fey nature beast plant forest transformation"),
+                Tuple.Create(Group.Storm, "storm thunder lightning wind ocean water elemental agility"),
+                Tuple.Create(Group.Star, "star celestial light healing mercy hope moon sun")
+            };
+            var named = themes.Where(t => t.Item2.Split(' ').Intersect(words).Any()).Select(t => t.Item1).Distinct().ToArray();
+            if (named.Length == 1) return named[0];
+            var matches = examples.Select(t => new { group = t.Item1, count = t.Item2.Distinct().Count(spells.Contains) }).ToArray();
+            int top = matches.Select(x => x.count).DefaultIfEmpty(0).Max();
+            var winners = matches.Where(x => x.count == top).Select(x => x.group).Distinct().ToArray();
+            return top > 0 && winners.Length == 1 ? winners[0] : Group.Star;
+        }
+
+        internal static void AssignExternal(string id, Group group) { inferred[id] = group; }
+
         public static Group? GroupOf(string patronGuid)
         {
             if (patronGuid == null) throw new ArgumentNullException("patronGuid");
             foreach (var t in Map) if (t.Item1 == patronGuid) return t.Item2;
-            return null;
+            return inferred.TryGetValue(patronGuid, out var group) ? (Group?)group : null;
         }
 
         public static string[] Unmapped(string[] candidates)
@@ -121,20 +145,25 @@ namespace Warlock
             {
                 var held = ownedGroups[0];
                 if (recordedFirst == null || recordedGroup == null) return Fail(PactKind.RecordMissing, owned);
-                if (recordedGroup.Value != held || GroupOf(recordedFirst) != recordedGroup) return Fail(PactKind.GroupMismatch, owned);
+                if (recordedGroup.Value != held || (!inferred.ContainsKey(recordedFirst) && GroupOf(recordedFirst) != recordedGroup)) return Fail(PactKind.GroupMismatch, owned);
                 if (!owned.Contains(recordedFirst)) return Fail(PactKind.FirstPatronMissing, owned);
                 return new PactDecision(PactKind.Keep, held, new[] { recordedFirst }, NotesBesides(owned, recordedFirst, held));
             }
 
             if (recordedFirst != null || recordedGroup != null)
             {
-                if (recordedFirst != null && recordedGroup != null && owned.Contains(recordedFirst) && GroupOf(recordedFirst) == recordedGroup)
+                if (recordedFirst != null && recordedGroup != null && owned.Contains(recordedFirst) && (inferred.ContainsKey(recordedFirst) || GroupOf(recordedFirst) == recordedGroup))
                     return new PactDecision(PactKind.RecoverFromRecord, recordedGroup.Value, new[] { recordedFirst }, NotesBesides(owned, recordedFirst, recordedGroup.Value));
                 return Fail(PactKind.RecordStale, owned);
             }
 
             if (owned.Length == 0) return Fail(PactKind.NoPatron, owned);
             var mapped = owned.Where(p => GroupOf(p) != null).ToArray();
+            if (mapped.Length > 1 && mapped.Any(inferred.ContainsKey))
+            {
+                var original = mapped.Where(p => !inferred.ContainsKey(p)).ToArray();
+                mapped = original.Length == 0 ? mapped.Take(1).ToArray() : original;
+            }
             if (mapped.Length == 1)
             {
                 var g = GroupOf(mapped[0]).Value;

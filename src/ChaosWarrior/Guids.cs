@@ -69,6 +69,7 @@ namespace ChaosWarrior
         //   독립 검토 R3-F1 재구성(소유자 2026-11-17) 뒤에는 「옛 세이브 전용」 — 등록만 하고 새로 붙이지 않는다(Pain.LegacyOverflowBuff). GUID 는 세이브 호환 때문에 그대로.
         public const string PainOverflowBuff = "8f07090aa73b42a3a33464bcceeb4922";
         // 독립 검토 R3-F1 재구성(소유자 2026-11-17 「계수 버프 하나로 재구성」): 고통 계수 버프(총 겹 0..8 의 단일 원장 — 숨김, NotDispelable, 벌점 버프의 부모). 생성 python -I uuid4 2026-11-17, git grep 중복 0.
+        public const string PainSpreadCounter = "09d04f83390e459e8e7f93650b15dd98";
         public const string PainCounterBuff = "1c5cbdd5c72e4448952672de73f56a42";
          
         public const string CheckWillMinus50 = "3e61983462c14c9b8228bdfb89f2ee71";

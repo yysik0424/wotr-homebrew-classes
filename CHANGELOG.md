@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.3-beta
+
+The Golemancer’s golem gains a slam from the next weapon set at alchemist levels 10, 15 and 20. Each set combines both hands’ standard properties and applies its highest enhancement bonus once. The installer contains all 27 classes.
+
+골렘은 연금술사 10·15·20레벨마다 다음 무기 세트로 슬램을 한 번 더 칩니다. 각 세트에서 양손의 일반 무기 속성과 가장 높은 강화 보너스 하나를 적용합니다. 설치 파일에 27개 직업을 모두 담았습니다.
+
 ## 0.17.39-beta
 
 그레이 시어가 주문과 선택 무기를 번갈아 맞히면 같은 적에 대한 다음 공격이 쉬워집니다. 아카니스트 1·7·13·19레벨에 보정이 +1·+2·+3·+4로 성장합니다. 별도 행동은 무료이며, 일반 연계는 비전 저수지 1점으로 두 행동을 원하는 순서로 묶습니다. **검격 먼저**를 켜면 무기가 먼저 공격합니다.

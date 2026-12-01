@@ -39,13 +39,19 @@ namespace BloodBerserker
                 (a.MetamagicData == null || a.MetamagicData.MetamagicMask == 0));
         }
 
+        [ThreadStatic] static string blockingReason;
+
         public bool IsCasterRestrictionPassed(UnitEntityData u)
         {
             var known = Known(u, Vampiric);
-            return known != null && known.IsAvailableForCast && known.Spellbook.GetAvailableForCastSpellCount(known) > 0 && !u.Buffs.HasFact(Blueprints.VampBuff) && !u.Buffs.HasFact(Blueprints.ShockBuff);
+            blockingReason = u.Buffs.HasFact(Blueprints.VampBuff) || u.Buffs.HasFact(Blueprints.ShockBuff) ? "chainLoaded" :
+                known == null ? "unknownSpell" : known.Spellbook.GetAvailableForCastSpellCount(known) <= 0 ? "spentSlot" :
+                !known.IsAvailableForCast ? "spellUnavailable" : null;
+            return blockingReason == null;
         }
 
-        public string GetAbilityCasterRestrictionUIText() { return Strings.Resolve(ModContext.StringPrefix + "needsSlot"); }
+        // The engine asks this component for text immediately after its restriction returns false.
+        public string GetAbilityCasterRestrictionUIText() => Strings.Resolve(ModContext.StringPrefix + (blockingReason ?? "needsSlot"));
 
         public override void Apply(AbilityExecutionContext context, TargetWrapper target)
         {

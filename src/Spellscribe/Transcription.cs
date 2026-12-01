@@ -35,7 +35,7 @@ namespace Spellscribe
             strings.Add("Transcription.Replace", ("{0}의 여백에 {1}이(가) 있습니다. 새로 목격한 {2}(으)로 교체할까요?", "{0} has {1} in the margin. Replace it with the newly witnessed {2}?"));
             strings.Add("Transcription.Take", ("새 주문 기록", "Record new spell"));
             strings.Add("Transcription.Keep", ("기존 기록 유지", "Keep current spell"));
-            strings.Add("Transcription.Cast", ("전투 필사 · {0} ({1}, 슬롯 {2})", "Combat Transcription · {0} ({1}, slot {2})"));
+            strings.Add("Transcription.Cast", ("전투 필사 · {0} ({1}단계 1회)", "Combat Transcription · {0} (one level-{1} use)"));
         }
 
         internal static TranscriptionObserver.Margin FindMargin(UnitEntityData unit)

@@ -81,15 +81,15 @@ namespace PhantomBlade
             return Math.Max(0, slash - assaultSpent);
         }
 
-        // 투사체 피해 주사위 = 러시 주먹 주사위(StandRules.DiceFor — 본편 몽크 맨손 중형, 설계 §13.1·§13.2)의 행 번호(StandRules.RushDiceByLevel 안).
+        // 투사체 피해 주사위 = 몽크 맨손 주사위(StandRules.DiceFor — 본편 몽크 맨손 중형, 설계 §13.1·§13.2)의 행 번호(StandRules.GhostSlashDiceByLevel 안).
         public static int DiceRowIndex(int level)
         {
             RequireGhostSlash(level);
             var d = StandRules.DiceFor(level);
-            var rows = StandRules.RushDiceByLevel;
+            var rows = StandRules.GhostSlashDiceByLevel;
             for (int i = 0; i < rows.Count; i++)
                 if (rows[i].FromLevel == d.FromLevel && rows[i].Count == d.Count && rows[i].Size == d.Size) return i;
-            throw new InvalidOperationException("PhantomBlade: StandRules.DiceFor(" + level + ") is not a row of RushDiceByLevel");
+            throw new InvalidOperationException("PhantomBlade: StandRules.DiceFor(" + level + ") is not a row of GhostSlashDiceByLevel");
         }
 
         // 하루(휴식 한 번) 시전 수 = 하루 횟수 ÷ 시전당 비용. 2026-11-16 부터 흡수 풀과 무관하다(종전: 풀 최대치 ÷ ⌈레벨/2⌉). 귀신참이 없는 레벨이면 Cost 가 던진다.

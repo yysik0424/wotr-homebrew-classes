@@ -46,6 +46,7 @@ namespace BulwarkMage
             Rebuke.Build();
             BondedShield.Build();
             IronConcentration.Build();
+            ArcaneWaves.Build();
             // 2026-11-17(Buff.OnRemove @00B0 NRE 약 100건: 강화·훈련 버프): 만든 버프 전부의 FxOnRemove null 금지(BlueprintUtil.EmptyFxOnRemove 머리말). 등록 전에 — 어긋나면 던진다.
             BlueprintUtil.RequireOwnBuffFx(true);
             // 2026-11-15: 우리가 만든 블루프린트 전부에 IconTable 아이콘(보이는 것에 없으면 빌드 실패).

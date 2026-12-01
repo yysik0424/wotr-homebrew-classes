@@ -5,6 +5,8 @@ namespace Deathdealer
     {
         static ReflectionLookup F(string t,string f) => new ReflectionLookup("Assembly-CSharp",t,f,LookupKind.Field,LookupMode.Walk);
         public static readonly ReflectionLookup[] All = {
+            new ReflectionLookup("Assembly-CSharp","Kingmaker.Controllers.AbilityExecutionProcess","DoApplyEffect",LookupKind.Method,LookupMode.Exact),
+            new ReflectionLookup("Assembly-CSharp","Kingmaker.UnitLogic.Abilities.AbilityData","GetParamsFromItem",LookupKind.Method,LookupMode.Exact),
             F("Kingmaker.Blueprints.Facts.BlueprintUnitFact","m_DisplayName"),
             F("Kingmaker.Blueprints.Facts.BlueprintUnitFact","m_Description"),
             F("Kingmaker.Blueprints.Facts.BlueprintUnitFact","m_DescriptionShort"),

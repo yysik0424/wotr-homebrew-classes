@@ -43,13 +43,13 @@ namespace PhantomBlade
     }
 
     // 투사체 한 발의 피해. ContextActionDealDamage 의 주사위 종류(DiceType)는 고정 필드라 레벨마다 바뀌는 러시 주사위를 한 액션으로 못 쓴다 →
-    // StandRules.RushDiceByLevel 행마다 본편 ContextActionDealDamage 하나씩(ByDiceRow[i], 빌드 때 행 i 의 주사위로 만들고 되읽음)을 두고, 현재 레벨의 행만 실행한다.
+    // StandRules.GhostSlashDiceByLevel 행마다 본편 ContextActionDealDamage 하나씩(ByDiceRow[i], 빌드 때 행 i 의 주사위로 만들고 되읽음)을 두고, 현재 레벨의 행만 실행한다.
     // 피해·치명타·피해 규칙은 본편 그대로(같은 MechanicsContext·ContextAttackData 안에서 ActionList.Run — 본편 Conditional 과 같은 호출).
     public class ContextActionGhostSlashDamage : ContextAction
     {
         public ActionList[] ByDiceRow;
 
-        public override string GetCaption() { return "Phantom Blade ghost slash damage (rush dice by level + Charisma, force)"; }
+        public override string GetCaption() { return "Phantom Blade ghost slash damage (monk dice by level + Charisma, force)"; }
 
         public override void RunAction()
         {
@@ -58,8 +58,8 @@ namespace PhantomBlade
             UnitEntityData caster = context.MaybeCaster;
             if (caster == null) throw new InvalidOperationException("PhantomBlade: ghost slash damage has no caster (Context.MaybeCaster is null)");
             var lists = ByDiceRow;
-            var rows = StandRules.RushDiceByLevel;
-            if (lists == null || lists.Length != rows.Count) throw new InvalidOperationException("PhantomBlade: ghost slash damage has " + (lists == null ? "no" : lists.Length.ToString()) + " dice variants, StandRules.RushDiceByLevel has " + rows.Count);
+            var rows = StandRules.GhostSlashDiceByLevel;
+            if (lists == null || lists.Length != rows.Count) throw new InvalidOperationException("PhantomBlade: ghost slash damage has " + (lists == null ? "no" : lists.Length.ToString()) + " dice variants, StandRules.GhostSlashDiceByLevel has " + rows.Count);
             int idx = GhostSlash.DiceRowIndex(StandOwner.Level(caster, "ghost slash damage", GhostSlash.FirstLevel));
             var list = lists[idx];
             var deal = list == null || list.Actions == null || list.Actions.Length != 1 ? null : list.Actions[0] as ContextActionDealDamage;
@@ -68,7 +68,7 @@ namespace PhantomBlade
             var row = rows[idx];
             var v = deal.Value;
             if (v == null || v.DiceCountValue == null || v.DiceCountValue.ValueType != ContextValueType.Simple || v.DiceCountValue.Value != row.Count || (int)v.DiceType != row.Size)
-                throw new InvalidOperationException("PhantomBlade: ghost slash damage variant " + idx + " dice do not match StandRules.RushDiceByLevel row " + row.Count + "d" + row.Size);
+                throw new InvalidOperationException("PhantomBlade: ghost slash damage variant " + idx + " dice do not match StandRules.GhostSlashDiceByLevel row " + row.Count + "d" + row.Size);
              
             // <Deliver>d__36 IL 0447~0453). 굴림은 AbilityExecutionProcess.ApplyEffect IL 000E 가 연 ContextAttackData 에 있다(귀신참은 NeedAttackRoll).
             var atk = ContextData<ContextAttackData>.Current;

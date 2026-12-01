@@ -6,7 +6,8 @@ namespace HellRider
 {
     internal static class Rules
     {
-        internal static int Devils(int level) => level >= 20 ? 3 : level >= 11 ? 2 : 1;
+        internal const int ThirdDevilLevel = 19;
+        internal static int Devils(int level) => level >= ThirdDevilLevel ? 3 : level >= 11 ? 2 : 1;
         internal static int DevilDice(int level) => level / 3;
         internal static int BreathDice(int level) => level / 2;
         internal static int RayUses(int charisma) => 1 + Math.Max(0, charisma) / 2;

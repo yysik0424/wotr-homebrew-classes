@@ -148,6 +148,7 @@ namespace Spiritsteel
                 SetField(a, "m_ParentClass", barbarian);
                 a.LocalizedName = Strings.L("class.name"); a.LocalizedDescription = Strings.L("class.desc");
                 a.LocalizedDescriptionShort = Strings.L("class.short");
+                a.OverrideAttributeRecommendations = true;
                 a.RecommendedAttributes = barbarian.RecommendedAttributes.Concat(new[]{StatType.Wisdom}).Distinct().ToArray();
                 a.NotRecommendedAttributes = barbarian.NotRecommendedAttributes.Where(t => t != StatType.Wisdom).ToArray();
                 a.RemoveFeatures = removed.ToArray(); a.AddFeatures = added.ToArray();

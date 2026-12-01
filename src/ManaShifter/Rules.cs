@@ -9,6 +9,8 @@ namespace ManaShifter
         internal const string Shifter = "a406d6ebea5c46bba3160246be03e96f";
         internal const string Aspect = "121829d239124685b430f5263031bf83";
         internal const string Major = "6e843ca5ae8e41aea17458fb4c16a15d";
+        // Classes/Shifter/ShifterFuryFeature.jbp, granted by the native level 6 progression.
+        internal const string Fury = "7af3fd83da684a7083d20a751c25b5f4";
         internal const string Two = "b42b4a58facf4d88b0d341f343bd2e42";
         internal const string Three = "29b6f12ebb17485fa783f6e284bab6b3";
         internal const string Final = "5a155f5c3f834a319feab52dc66ee185";

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Facts;
@@ -22,11 +23,26 @@ using static WotrClassMod.Common.BlueprintUtil;
 
 namespace Spellfist
 {
-    // 저수지 신속 시전, 경로 A(설계 §4.5·§11-6, 정찰 §5-3 A). Harmony 없음.
+    // Only reservoir cap components are subject to the Spellfist book restriction.
+    public sealed class ReservoirMetamagic : AutoMetamagic { }
+
+    [HarmonyPatch(typeof(AutoMetamagic), nameof(AutoMetamagic.ShouldApplyTo))]
+    static class ReservoirBookPatch
+    {
+        static bool Prefix(AutoMetamagic __0, AbilityData __2, ref bool __result)
+        {
+            if (!(__0 is ReservoirMetamagic)) return true;
+            var book = __2?.Spellbook;
+            if (book != null && Spellbook.Bp != null && book.Blueprint == Spellbook.Bp) return true;
+            __result = false;
+            return false;
+        }
+    }
+
     // 토글(즉시·휴식 유지·기본 꺼짐) → 버프 Buff(QuickenController) → 숨은 캡 버프 Caps[n-1] = AutoMetamagic{Quicken, MaxSpellLevel = n} 중 n = QuickenCap(잔량) 하나만 유지.
     // AutoMetamagic.ShouldApplyTo(정찰 §5-2, IL 직독 2026-11-08): MaxSpellLevel @0x0166~0x0185 (AbilityData.SpellLevel > n 이면 미적용), CheckSpellbook @0x0195 (참이면 m_Spellbook.SpellList 소속 검사 —
     // 우리 책 SpellList 는 빈 목록이라 false 여야 한다), Abilities 빈 목록 @0x00B2 = 전부, Descriptor 0 @0x00EC = 전부, School 0 @0x0133 = 전부, m_AllowedAbilities 기본 SpellOnly(0) @IsSuitableAbility 0x0089~0x00D8 = 주문만.
-     
+    // ReservoirBookPatch checks the actual casting book before the native level and ability filters.
     public static class Quicken
     {
         public static BlueprintActivatableAbility Toggle { get; private set; }
@@ -135,7 +151,7 @@ namespace Spellfist
             });
             // 핫픽스 3: AutoMetamagic..ctor 는 어떤 필드도 채우지 않는다(Assembly-CSharp ctor IL_0001 기반 ctor 만) → 세 컬렉션을 명시적으로 빈 것으로 둔다.
             // jbp 에서 읽힌 컴포넌트는 직렬화가 빈 배열을 주지만, new 로 만든 우리 것은 null 이고 get_IncludeClasses/ExcludeClasses 는 그때 null 을 돌려준다(IL_0007~000B).
-            var am = new AutoMetamagic { Metamagic = Metamagic.Quicken, MaxSpellLevel = n, Once = false, CheckSpellbook = false, Abilities = new List<BlueprintAbilityReference>() };
+            var am = new ReservoirMetamagic { Metamagic = Metamagic.Quicken, MaxSpellLevel = n, Once = false, CheckSpellbook = false, Abilities = new List<BlueprintAbilityReference>() };
             SetField(am, "m_IncludeClasses", new BlueprintCharacterClassReference[0]);
             SetField(am, "m_ExcludeClasses", new BlueprintCharacterClassReference[0]);
             AddComponents(b, am, new HideFeatureInInspect());
@@ -160,7 +176,7 @@ namespace Spellfist
                 || am.Descriptor.Value != 0 || am.School != Kingmaker.Blueprints.Classes.Spells.SpellSchool.None)
                 throw new InvalidOperationException("Spellfist: " + b.name + " AutoMetamagic cap " + n + " MaxSpellLevel/Metamagic/Once/CheckSpellbook/Descriptor/School readback failed");
             var types = b.ComponentsArray.Select(c => c.GetType()).ToArray();
-            if (!types.SequenceEqual(new[] { typeof(AutoMetamagic), typeof(HideFeatureInInspect) }) || !ReferenceEquals(b.ComponentsArray[0], am))
+            if (!types.SequenceEqual(new[] { typeof(ReservoirMetamagic), typeof(HideFeatureInInspect) }) || !ReferenceEquals(b.ComponentsArray[0], am))
                 throw new InvalidOperationException("Spellfist: " + b.name + " components [" + string.Join(", ", types.Select(t => t.Name)) + "] != [AutoMetamagic, HideFeatureInInspect]");
             return b;
         }
@@ -285,7 +301,7 @@ namespace Spellfist
             if (spell == null) throw new InvalidOperationException("Spellfist: QuickenController got RuleCastSpell.Spell == null");
             var book = spell.Spellbook;
             if (Spellbook.Bp == null) throw new InvalidOperationException("Spellfist: QuickenController active but Spellbook.Build() did not run");
-            if (book == null || book.Blueprint != Spellbook.Bp) return; // 우리 주문서 밖(멀티클래스 한계는 README)
+            if (book == null || book.Blueprint != Spellbook.Bp) return; // 다른 주문서의 시전
             // 원래 신속(메타마법 특기로 준비/변환된 Quicken) 주문은 저수지 신속이 아니다.
             if (spell.MetamagicData != null && spell.MetamagicData.Has(Metamagic.Quicken)) return;
             if (!marked)

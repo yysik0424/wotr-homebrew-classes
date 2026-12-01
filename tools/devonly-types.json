@@ -1,4 +1,5 @@
 {
+  "BlueMage": [],
   "BlastMagus": [],
   "BloodBerserker": [],
   "BulwarkMage": ["BulwarkMage.ProbeReading"],
@@ -20,6 +21,8 @@
   "Spellfist": [],
   "Spellscribe": [],
   "DivineVessel": [],
+  "SingingSword": [],
+  "ElementalAvatar": [],
   "Spiritsteel": [],
   "Warlock": [],
   "WeaponSpiritShaman": []

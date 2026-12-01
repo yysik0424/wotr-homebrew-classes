@@ -117,6 +117,18 @@ namespace ChaosWarrior
             return U(unit).Descriptor.Buffs.RawFacts.Where(b => b.Blueprint == Pain.CounterBuff).Cast<object>().ToList();
         }
 
+        public IReadOnlyList<object> SpreadCountersOn(object unit)
+        {
+            return U(unit).Descriptor.Buffs.RawFacts.Where(b => b.Blueprint == Pain.SpreadCounterBuff).Cast<object>().ToList();
+        }
+
+        public object AddSpreadCounter(object unit, int rank, int rounds)
+        {
+            var b = U(unit).AddBuff(Pain.SpreadCounterBuff, ctx, rounds.Rounds().Seconds);
+            if (b != null && b.Rank != rank) b.SetRank(rank, true);
+            return b;
+        }
+
         public IReadOnlyList<object> LegacyOverflowInstancesOn(object unit)
         {
             return U(unit).Descriptor.Buffs.RawFacts.Where(b => b.Blueprint == Pain.LegacyOverflowBuff).Cast<object>().ToList();

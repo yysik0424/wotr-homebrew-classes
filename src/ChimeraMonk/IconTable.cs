@@ -104,6 +104,18 @@ namespace ChimeraMonk
             add(Guids.Mutation.Scales, "DragonNaturalArmor"); add(Guids.Mutation.Wings, "WingsMutagen");
             add(Guids.Mutation.Breath, "DragonBreath"); add(Guids.Mutation.ExtraArm, "TwoWeaponFighting"); add(Guids.Mutation.ExtraLegs, "FastMovement");
             add(Guids.Mutation.ExtraEyes, "KeenSenses"); add(Guids.Mutation.ExtraEars, "BlindFight"); add(Guids.Mutation.ExtraSenses, "DragonBlindSense");
+            add(Guids.Mutation.HookedTendons, "ShifterClaws");
+            add(Guids.Mutation.EchoOrgan, "BlindFight");
+            add(Guids.Mutation.ShockCartilage, "Toughness");
+            add(Guids.Mutation.GlandBurst, "PoisonSpell");
+            add(Guids.EchoAbility, "BlindFight");
+            add(Guids.EchoResource, "BlindFight");
+            add(Guids.EchoMark, "BlindFight");
+            add(Guids.GlandAbility, "PoisonSpell");
+            add(Guids.GlandStrongAbility, "PoisonSpell");
+            add(Guids.GlandResource, "PoisonSpell");
+            add(Guids.TendonMark, "ShifterClaws");
+            add(Guids.TendonSlow, "ShifterClaws");
             add(Guids.Mutation.ExtraHeart, "Toughness"); add(Guids.Mutation.ExtraLung, "Endurance");
             add(Guids.BreathElement.Fire, "RedBreath"); add(Guids.BreathElement.Cold, "WhiteBreath"); add(Guids.BreathElement.Acid, "BlackBreath"); add(Guids.BreathElement.Electricity, "BlueBreath");
             add(Guids.MutagenResource, "AlchemistMutagen"); add(Guids.MutagenFeature, "AlchemistMutagen");

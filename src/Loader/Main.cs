@@ -19,7 +19,9 @@ namespace HomebrewClasses.Loader
             }
             var ids = ModuleLedger.Modules.Select(m => m.Id).ToArray();
             var routes = BundlePatches.Install(ids, message => entry.Logger.Error(message));
+            BismuthRelic.Install(entry.Logger.Error);
             ClassPicker.Install(entry.Logger.Error, entry.Logger.Log);
+            ReserveExperience.Install(settings, entry.Logger.Error);
             var resolver = new AssemblyNameResolver(ids);
             resolver.Install();
             var classes = new List<ClassHost>(ModuleLedger.Modules.Length);
@@ -35,18 +37,24 @@ namespace HomebrewClasses.Loader
                 classes.Add(host);
                 entry.Logger.Log(module.Id + " — " + host.Describe());
             }
-            SpellbookIntegration.Install(classes.Where(host => host.State == LoadState.Loaded).Select(host => host.Module.Id), entry.Logger.Error);
+            SpellbookIntegration.Install(classes.Where(host => host.State == LoadState.Loaded).Select(host => host.Module.Id), entry.Logger.Error, entry.Logger.Log);
             BubbleBuffsCompatibility.Install(UMM.FindMod("BubbleBuffs"), entry.Logger.Error);
             CombatPreview.Install(entry.Logger.Error);
+            QuickItemsCompatibility.Watch(entry.Logger.Log);
             entry.OnUpdate = (e, dt) =>
             {
                 foreach (var host in classes) host.Tick(dt);
+                SpellbookIntegration.Tick(dt);
                 CombatPreview.Tick();
+                QuickItemsCompatibility.Tick(entry.Logger.Error);
             };
             bool hasModMenu = UMM.FindMod("ModMenu") != null;
             entry.OnGUI = e =>
             {
                 if (hasDuplicate) GUILayout.Label(LoaderText.DuplicateWarning);
+                GUILayout.Label("대기 동료 경험치 / Reserve companion XP");
+                GUILayout.Label("본편 ‘활성 동료만 경험치 획득’ 사용 시 다음 파티 보상부터 적용됩니다.\nWith active-only XP enabled, this applies from the next party reward.");
+                settings.ReserveExperienceQuarters = GUILayout.Toolbar(settings.ReserveExperienceQuarters, ReserveExperience.Options);
                 GUILayout.Label(LoaderText.Restart);
                 if (hasModMenu) GUILayout.Label(LoaderText.LegacySave);
                 foreach (var host in classes)

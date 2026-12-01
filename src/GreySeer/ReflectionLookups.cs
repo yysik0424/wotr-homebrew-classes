@@ -13,6 +13,7 @@ namespace GreySeer
             F("Kingmaker.Blueprints.Classes.Selection.BlueprintFeatureSelection", "m_AllFeatures"),
             F("Kingmaker.DLC.DlcCondition", "m_DlcReward"), F("Kingmaker.DLC.DlcCondition", "m_HideInstead"),
             F("Kingmaker.UnitLogic.FactLogic.AddFacts", "m_Facts"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityVariants", "m_Variants"),
             F("Kingmaker.UnitLogic.ActivatableAbilities.BlueprintActivatableAbility", "m_Buff"),
             new ReflectionLookup("Assembly-CSharp", "Kingmaker.UnitLogic.Commands.UnitUseAbility", "m_AbilityOriginal", LookupKind.Field, LookupMode.Exact)
         };

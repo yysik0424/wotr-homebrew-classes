@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Kingmaker;
 using Kingmaker.Blueprints.Items.Ecnchantments;
 using Kingmaker.ElementsSystem;
 using Kingmaker.EntitySystem;
 using Kingmaker.EntitySystem.Entities;
+using Kingmaker.EntitySystem.Persistence;
 using Kingmaker.Enums;
 using Kingmaker.Items;
 using Kingmaker.PubSubSystem;
@@ -20,6 +22,7 @@ namespace Spiritsteel
         [JsonProperty] internal string RelicCategory;
         [JsonProperty] internal List<EntityRef<ItemEntity>> Retired = new List<EntityRef<ItemEntity>>();
         [JsonProperty] internal string MainEnhancement, SecondEnhancement;
+        [JsonProperty] internal bool LoadoutChecked;
         [JsonIgnore] internal bool Synchronizing;
         [JsonIgnore] internal string ReportedMissingId;
 
@@ -33,6 +36,7 @@ namespace Spiritsteel
             target.Retired = new List<EntityRef<ItemEntity>>(Retired);
             target.MainEnhancement = MainEnhancement;
             target.SecondEnhancement = SecondEnhancement;
+            target.LoadoutChecked = LoadoutChecked;
         }
         public void OnAreaBeginUnloading() { }
         public void OnAreaDidLoad()
@@ -40,16 +44,32 @@ namespace Spiritsteel
             if (!Owner.PreviewOf.IsEmpty) return;
             BoundWeapons.CleanRetired(this);
             BoundWeapons.Refresh(Owner);
+            BoundWeapons.RecoverLegacyLoadout(this);
         }
     }
 
     public sealed class BoundChoice : UnitFactComponentDelegate, IUnitReapplyFeaturesOnLevelUpHandler
     {
         public WeaponCategory Category;
-        protected override void OnActivate() { BoundWeapons.Refresh(Owner, Category); }
-        protected override void OnPostLoad() { BoundWeapons.Refresh(Owner, Category); }
+        protected override void OnActivate()
+        {
+            if (Game.Instance.SaveManager.CurrentState != SaveManager.State.Loading)
+                BoundWeapons.Refresh(Owner, Category);
+        }
+        protected override void OnPostLoad()
+        {
+            // Facts post-load before unit parts and saved inventory references finish resolving.
+            if (Owner.PreviewOf.IsEmpty) Owner.Ensure<BoundWeaponPart>();
+        }
         public void HandleUnitReapplyFeaturesOnLevelUp() { BoundWeapons.Refresh(Owner, Category); }
-        protected override void OnDeactivate() { BoundWeapons.OnRemove(Owner, Category); }
+        protected override void OnDeactivate()
+        {
+            // Reapply temporarily deactivates the same attached fact. Only a real removal
+            // detaches it from the owner's fact list before invoking this callback.
+            if (!IsReapplying && !Owner.IsDisposingNow && !Owner.Facts.List.Contains(Fact) &&
+                Game.Instance.SaveManager.CurrentState != SaveManager.State.Loading)
+                BoundWeapons.OnRemove(Owner, Category);
+        }
     }
 
     internal sealed class BoundRespecHandler : IUnitChangedAfterRespecHandler, IUnitLevelUpHandler, IGlobalSubscriber
@@ -134,7 +154,7 @@ namespace Spiritsteel
                 // During load another area's container may not have registered its entities yet.
                 // An existing saved ID always takes precedence over minting a replacement.
                 string category = entry.Head.Category.ToString();
-                if (part.HasRelicId && (item != null ? item.Blueprint != entry.Item : part.RelicCategory != null && part.RelicCategory != category))
+                if (part.HasRelicId && (item != null ? item.Blueprint.AssetGuid != entry.Item.AssetGuid : part.RelicCategory != null && part.RelicCategory != category))
                 {
                     Retire(part);
                     item = null;
@@ -158,11 +178,12 @@ namespace Spiritsteel
                     item.ForceStackable = false;
                     item.Identify();
                     part.Relic = item;
+                    part.LoadoutChecked = true;
                     owner.Inventory.Add(item);
                 }
                 item.ForceStackable = false;
                 var head = Head(item);
-                if (head == null || head.Blueprint != entry.Head) throw new InvalidOperationException("Spiritsteel: missing bound weapon head on " + item.UniqueId);
+                if (head == null || head.Blueprint.AssetGuid != entry.Head.AssetGuid) throw new InvalidOperationException("Spiritsteel: missing bound weapon head on " + item.UniqueId);
                 var enchant = enhancements[rank - 1];
                 Enhance(head, enchant, ref part.MainEnhancement);
                 if (head.Second != null) Enhance(head.Second, enchant, ref part.SecondEnhancement);
@@ -190,6 +211,22 @@ namespace Spiritsteel
             if (slot.HasItem || (!shield && (head.Blueprint.IsTwoHanded || head.Blueprint.Double) && owner.Body.SecondaryHand.HasItem)) return;
             if (shield && owner.Body.PrimaryHand.MaybeWeapon?.HoldInTwoHands == true) return;
             if (slot.CanInsertItem(item, false)) slot.InsertItem(item);
+        }
+
+        internal static void RecoverLegacyLoadout(BoundWeaponPart part)
+        {
+            if (part.LoadoutChecked || !part.HasRelicId) return;
+            var owner = part.Owner;
+            var item = Physical(owner);
+            if (item == null) return;
+            // Older builds could leave a replacement loose in the party bag. Repair once,
+            // without recalling a stashed item or moving gear out of any weapon set.
+            if (item.HoldingSlot == null && item.Collection != null && item.Collection == owner.Inventory)
+            {
+                var head = Head(item);
+                if (head != null) EquipIfEmpty(owner, item, head);
+            }
+            part.LoadoutChecked = true;
         }
 
         static void Retire(BoundWeaponPart part)

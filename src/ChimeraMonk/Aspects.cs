@@ -112,6 +112,7 @@ namespace ChimeraMonk
                     GraphClones.Add(g, clone);
                 }
                 var buff = (BlueprintBuff)GraphClones[form.BuffGuid];
+                AspectActivationFx.Bind(buff);
                 Buffs.Add(form.Key, buff);
 
                 // 강화 버프(W2): CRC 마다 같은 기술자·능력치, 값 = Custom 20행(배수 1).

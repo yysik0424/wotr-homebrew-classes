@@ -61,6 +61,14 @@ namespace OathboundRevenant
             ["revenanthandsmaximize.name"] = ("망자의 손 극대화", "Revenant's Hands Maximized"),
             ["revenanthandsmaximize.desc"] = ("홀리 챔피언: 망자의 손 안수가 극대화된다.", "Holy Champion: your Revenant's Hands lay on hands is maximized."),
             ["talentselection.name"] = ("죽음 기사의 재주", "Death Knight Talent"),
+            ["talent.deathbreath.name"] = ("죽음의 숨결", "Breath of Death"),
+            ["talent.executionoath.name"] = ("처형의 맹세", "Executioner’s Oath"),
+            ["talent.gravecall.name"] = ("무덤 기사의 부름", "Call of the Grave Knight"),
+            ["talent.greaterdeathbreath.name"] = ("강화된 죽음의 숨결", "Greater Breath of Death"),
+            ["talent.ruthlessexecution.name"] = ("가차 없는 처형", "Ruthless Execution"),
+            ["talent.gravehost.name"] = ("무덤 기사단", "Host of Grave Knights"),
+            ["talent.deathbreath.desc"] = ("표준 행동으로 안수 2회를 써서 50피트 원뿔 안의 적에게 10d6 음에너지 피해를 줍니다. 반사 내성에 성공하면 피해를 절반만 받습니다. 강화 재주가 있으면 15d6이며 반사 내성 실패 시 1라운드 비틀거립니다.", "Spend a standard action and 2 uses of lay on hands to deal 10d6 negative energy damage to enemies in a 50-foot cone. A successful Reflex save halves the damage. The upgrade deals 15d6 and staggers for 1 round on a failed Reflex save."),
+            ["talent.gravecall.desc"] = ("표준 행동으로 지정한 위치에 무덤 기사 한 명을 소환합니다. 하루 1회, 지속시간 1분. 무덤 기사단 재주가 있으면 두 명이 소환자의 악 처단 대상을 우선 공격합니다.", "As a standard action, summon a grave knight at the chosen point. Once per day. The knight stays for 1 minute. With Host of Grave Knights, two knights prioritize your smite target."),
             ["talent.pursuitoath.name"] = ("추적의 맹세", "Oath of Pursuit"),
             ["talent.pursuitoath.desc"] = ("스마이트 대상의 이동 속도가 절반이 된다.", "The target of your smite moves at half speed."),
             ["talent.terriblegaze.name"] = ("공포의 응시", "Terrible Gaze"),
@@ -272,21 +280,16 @@ namespace OathboundRevenant
 
             // ---- 선택 화면
             var gates = TalentPlan.Rows.Select(r => r.GateLevel).Distinct().OrderBy(x => x).ToList();
-            var gateLines = gates.Select(g => F("{0}레벨부터: {1}.", "From level {0}: {1}.", g,
+            var gateLines = gates.Select(g => F("{0}레벨부터: {1}.", "Level {0}: {1}.", g,
                 Join(TalentPlan.Rows.Where(r => r.GateLevel == g).Select(r => r.Requires == null ? Talent(d, r.Id) : F("{0}({1} 필요)", "{0} (needs {1})", Talent(d, r.Id), Talent(d, r.Requires))), "·", ", "))).ToList();
             var selection = new List<P>
             {
                 F("팔라딘 {0}레벨에 재주를 하나씩 고른다(모두 {1}번, 선택지 {2}종). 같은 재주는 한 번만 고를 수 있다.",
                   "At paladin levels {0} you choose one talent ({1} picks, {2} options). Each talent can be taken only once.",
                   List(RevenantRules.Levels.TalentLevels, "TalentLevels"), RevenantRules.Dials.TalentPicks, RevenantRules.Dials.TalentOptions),
-                new P("재주마다 고를 수 있는 가장 낮은 팔라딘 레벨이 정해져 있다.", "Each talent has a lowest paladin level at which it can be chosen."),
             };
             selection.AddRange(gateLines);
-            selection.Add(F("{0}·{1}·{2}·{3}은 {4}을 건 적에게만 효과가 있다.", "{0}, {1}, {2} and {3} work only on an enemy under your {4}.",
-                Talent(d, "PursuitOath"), Talent(d, "LifeDrain"), Talent(d, "CursedStrike"), Talent(d, "MarkOfDeath"), smite));
-            selection.Add(F("{0}는 {1} 사용 횟수를 쓰고, {2}·{3}·{4}·{5}·{6}는 저마다 하루 사용 횟수가 따로 있다.",
-                "{0} spends uses of {1}; {2}, {3}, {4}, {5} and {6} each have their own uses per day.",
-                Talent(d, "DeathsTouch"), hands, Talent(d, "TerribleGaze"), Talent(d, "WailOfTheDead"), Talent(d, "CommandUndead"), Talent(d, "VengefulRiposte"), Talent(d, "UnyieldingOath")));
+            selection.Add(new P("각 재주의 행동과 자원 소모량은 해당 재주 설명을 참고한다.", "Each talent lists its action and resource cost."));
             d.Add(StringsTable.TalentSelectionDescKey, (Lines(selection.ToArray()).Ko, Lines(selection.ToArray()).En));
 
             // ---- 재주 20종(TalentPlan 의 모든 행 — 문구가 없는 행이 생기면 던진다)
@@ -408,6 +411,30 @@ namespace OathboundRevenant
                               "The nearest living evil enemy within {0} feet of the dead target becomes the new target. No use of {1} is spent.", RevenantRules.Dials.MarkRadiusFeet, smite),
                             F("대상이 죽는 순간까지 {0}이 걸려 있어야 한다.", "The {0} must still be on the target when it dies.", smite),
                             prereq(row));
+                        break;
+                    case "DeathBreath":
+                        text = Lines(F("표준 행동으로 안수 {0}회를 써서 {1}피트 원뿔 안의 적에게 {2}d{3} 음에너지 피해를 줍니다.", "As a standard action, spend {0} uses of lay on hands. Enemies in a {1}-foot cone take {2}d{3} negative energy damage.", RevenantRules.Dials.ChannelCostLoh, RevenantRules.Dials.BreathFeet, RevenantRules.Dials.BreathDice, RevenantRules.Dials.SmiteDie),
+                            new P("반사 내성에 성공하면 피해를 절반만 받습니다.", "A successful Reflex save halves the damage."), prereq(row));
+                        break;
+                    case "ExecutionOath":
+                        text = Lines(new P("생명력이 절반 이하인 자신의 악 처단 대상에게 근접 무기로 명중하면 추가 피해를 줍니다.", "Deal extra damage when you hit your own smite target with a melee weapon while it is at half hit points or less."),
+                            F("자기 라운드당 한 번, 무기와 같은 물리 피해 +{0}d{1}.", "Once per round, add {0}d{1} physical damage of the weapon’s type.", RevenantRules.Dials.ExecutionDice, RevenantRules.Dials.SmiteDie), prereq(row));
+                        break;
+                    case "GraveCall":
+                        text = Lines(new P("표준 행동으로 지정한 위치에 무덤 기사 한 명을 소환합니다.", "As a standard action, summon a grave knight at the chosen point."),
+                            F("하루 {0}회, 지속시간 {0}분.", "{0} use per day. The knight stays for {0} minute.", RevenantRules.Dials.UsesPerActivation), prereq(row));
+                        break;
+                    case "GreaterDeathBreath":
+                        text = Lines(F("죽음의 숨결 피해가 {0}d{1}으로 증가합니다.", "Your Breath of Death damage increases to {0}d{1}.", RevenantRules.Dials.GreaterBreathDice, RevenantRules.Dials.SmiteDie),
+                            F("반사 내성에 실패한 적은 {0}라운드 동안 비틀거립니다. 안수 {1}회를 소모합니다.", "Enemies that fail their Reflex save are staggered for {0} round. Spend {1} uses of lay on hands.", RevenantRules.Dials.UsesPerActivation, RevenantRules.Dials.ChannelCostLoh), prereq(row));
+                        break;
+                    case "RuthlessExecution":
+                        text = Lines(F("처형의 맹세의 추가 피해가 +{0}d{1}으로 증가합니다.", "Your Executioner’s Oath now deals {0}d{1} extra damage.", RevenantRules.Dials.RuthlessDice, RevenantRules.Dials.SmiteDie),
+                            new P("생명력 절반 이하의 악 처단 대상에게 자기 라운드당 한 번 적용됩니다.", "Once per round against your smite target at half hit points or less."), prereq(row));
+                        break;
+                    case "GraveHost":
+                        text = Lines(F("무덤 기사의 부름으로 기사 {0}명을 소환합니다.", "Call of the Grave Knight summons {0} knights.", RevenantRules.Dials.KnightsInHost),
+                            F("기사는 소환자의 악 처단 대상을 우선 공격합니다. 하루 {0}회, 지속시간 {0}분.", "The knights prioritize your smite target. {0} use per day for {0} minute.", RevenantRules.Dials.UsesPerActivation), prereq(row));
                         break;
                     case "UnyieldingOath":
                         text = Lines(new P("쓰러질 피해를 받아도 한 번 버틴다.", "Stay standing through damage that would drop you."),

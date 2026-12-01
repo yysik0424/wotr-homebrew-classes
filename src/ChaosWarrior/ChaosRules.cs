@@ -144,7 +144,9 @@ namespace ChaosWarrior
             // 출처: 개편 설계 §6-b [소유자 2026-11-16] 벌점은 5겹까지(1~5겹 = −1~−5, 6~8겹 = −5 그대로) — 원장 C. 벌점 버프의 Ranks.
             public static readonly int PainPenaltyCap = 5;
             // 출처: 개편 설계 §6-b [소유자 2026-11-16] 8겹 이상이 되는 순간 혼란 내성 · 정신 면역은 8겹에서 멈춤 — 원장 C(PainThreshold 5 대체). 고통 계수 버프의 Ranks(총 겹 0..이 값, 소유자 2026-11-17 「계수 버프 하나로 재구성」).
-            public static readonly int PainConfusionThreshold = 8;
+            public static readonly int PainSpreadThreshold = 8;
+            // 출처: 소유자 결정 2026-11-30. 직접 맞은 적의 혼란은 6겹.
+            public static readonly int PainConfusionThreshold = 6;
             // 출처: 커밋 bbfb86d Pain.OverflowRanks = 8 − 5 — 계수 이전 개발판의 숨김 초과 버프(Guids.PainOverflowBuff) Ranks. 옛 세이브의 그 인스턴스를 읽어 계수로 옮길 때만 쓴다(PainRule.LegacyTotal). 지금 다이얼이 바뀌어도 옛 모양은 그대로다.
             public static readonly int PainLegacyOverflowRanks = 3;
             // 출처: 설계 §8 의지 DC 10 + ½ 워프리스트 레벨 + 지혜
@@ -153,8 +155,8 @@ namespace ChaosWarrior
             public static readonly int PainDcLevelDivisor = 2;
             // 출처: 설계 §8 혼란 1d4라운드(주사위 개수)
             public static readonly int ConfusionDiceCount = 1;
-            // 출처: 설계 §8 혼란 1d4라운드(주사위 면)
-            public static readonly int ConfusionDiceSides = 4;
+            // 출처: 소유자 결정 2026-11-27, 고통 8겹 혼란 지속 1d2라운드.
+            public static readonly int ConfusionDiceSides = 2;
             // 출처: 설계 §8 광역 반경 15 ft
             public static readonly int PainAoeFeet = 15;
              

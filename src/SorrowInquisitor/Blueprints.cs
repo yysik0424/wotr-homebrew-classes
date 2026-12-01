@@ -70,7 +70,7 @@ namespace SorrowInquisitor
                 a.RecommendedAttributes = Inquisitor.RecommendedAttributes.ToArray();
                 a.NotRecommendedAttributes = Inquisitor.NotRecommendedAttributes.ToArray();
                 a.RemoveFeatures = removals;
-                a.AddFeatures = new[] { Entry(1, Training), Entry(5, blade), Entry(6, move), Entry(7, reprisal),
+                a.AddFeatures = new[] { Entry(1, Training), Entry(5, blade), Entry(Rules.MoveSentenceLevel, move), Entry(7, reprisal),
                     Entry(11, swift, vow), Entry(16, divine) };
             });
             RequireOwnLocalizedStrings(); RequireOwnBuffFx(true);
@@ -91,6 +91,7 @@ namespace SorrowInquisitor
                 a.CanTargetSelf = self; a.CanTargetPoint = false; a.CanTargetEnemies = !self;
                 a.CanTargetFriends = rite == Rite.Gather || rite == Rite.Vow;
                 a.SpellResistance = false; a.LocalizedDuration = a.LocalizedSavingThrow = NoText();
+                if (rite == Rite.Vow) a.LocalizedDuration = Strings.L("vow.duration");
             });
             AddComponents(bp, new PerformRite { Kind = rite }, new RiteGate { Kind = rite });
         }

@@ -5,6 +5,9 @@ namespace ProphecyBreaker
     {
         static ReflectionLookup F(string type, string field) => new ReflectionLookup("Assembly-CSharp",type,field,LookupKind.Field,LookupMode.Walk);
         public static readonly ReflectionLookup[] All = {
+            F("Kingmaker.UI.MVVM._VM.MessageBox.MessageModalVM","m_OnClose"),
+            F("Kingmaker.UI.MVVM._PCView.Common.MessageModal.MessageModalPCView","m_MessageText"),
+            F("Kingmaker.UI.MVVM._ConsoleView.Common.MessageModal.MessageModalConsoleView","m_MessageText"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype","m_ParentClass"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype","m_BaseAttackBonus"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype","m_ReplaceSpellbook"),

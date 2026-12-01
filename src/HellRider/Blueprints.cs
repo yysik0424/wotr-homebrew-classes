@@ -140,7 +140,7 @@ namespace HellRider
                 a.RemoveFeatures = removed;
                 a.AddFeatures = new[] { Row(1,selection), Row(3,charge), Row(5,banner), Row(8,breath), Row(9,command),
                     Row(11,Feature("Two",charge.Icon), ray), Row(13,brand), Row(14,Greater),
-                    Row(15,Feature("RayTwo",ray.Icon)), Row(17,presence), Row(19,Feature("RayThree",ray.Icon)), Row(20,Feature("Three",charge.Icon)) };
+                    Row(15,Feature("RayTwo",ray.Icon)), Row(17,presence), Row(Rules.ThirdDevilLevel,Feature("RayThree",ray.Icon),Feature("Three",charge.Icon)) };
             });
             RequireOwnLocalizedStrings();
             RequireOwnBuffFx(true);

@@ -56,15 +56,21 @@ namespace ChimeraMonk
             public static readonly int[] LimbStepLevels = { 1, 8, 16 };                    // 판정(소유자 결정 2026-11-16, 설계 「2026-11-16 소유자 결정」 1번): 구간 1–3/4–7/8–11/12–15/16–19/20 의 기본 단계 0,0,1,1,2,2 — 인접 구간이 같은 주사위인 것은 의도(옛 설계 §6 의 4·12·20 단계 폐기)
             public static readonly int[] ScalesStepLevels = { 5, 10, 15, 20 };             // 설계 §7 비늘 5·10·15·20레벨 +1
             public static readonly int[] MutagenTierLevels = { 1, 10, 16 };                // 설계 §8 +4 / 10레벨 +6 / 16레벨 +8
-            public static readonly int[] AspectStageGateLevels = { 0, 8, 14 };             // 판정(소유자 결정 2026-11-16): 부분 변환 최대 3 · 단계별 최소 몽크 레벨 I = 조건 없음, II = 8, III = 14 (원소 수 = 단계 수)
+            public static readonly int[] AspectStageGateLevels = { 0, 8 }; // 판정(소유자 결정 2026-11-27): 부분 변환은 두 형태까지.
         }
 
         public static class Dials
         {
+            public static readonly int OrganMinLevel = 14; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int OrganDailyUses = 3; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int EchoFeet = 30; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int GlandFeet = 10; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int BoostedGlandFeet = 15; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int OrganShortRounds = 1; // 14레벨 변이 설계, 2026-11-27.
+            public static readonly int OrganLongRounds = 2; // 14레벨 변이 설계, 2026-11-27.
             public static readonly int MutagenDailyBase = 3;          // 설계 §8 [판정] 하루 3 + 지혜
             public static readonly int MutagenDailyMin = 1;           // 설계 §8 [작성자] max(1, …)
             public static readonly int[] MutagenAlchemical = { 4, 6, 8 };   // 설계 §8 연금술 +4/+6/+8
-            public static readonly int[] MutagenNaturalArmor = { 2, 4, 6 }; // 설계 §8 자연 갑옷 +2/+4/+6
             public static readonly int ScalesBase = 2;                // 설계 §7 비늘 고를 때 +2
             public static readonly int ScalesMax = 6;                 // 설계 §7·§11 [판정] 최대 +6
             public static readonly int ScalesMutagenBonus = 1;        // 설계 §7 비늘 강화 +1
@@ -84,12 +90,12 @@ namespace ChimeraMonk
             public static readonly int EarsMutagenPerception = 2;     // 판정 D5(2026-11-14) 추가 귀 강화 = 지각 +2(정신 집중 +2 폐기)
             public static readonly int SensesFeet = 30;               // 설계 §7 추가 감각 맹목감지 30 ft
             public static readonly int SensesMutagenFeet = 60;        // 설계 §7 추가 감각 강화 60 ft
-            public static readonly int HeartHp = 2;                   // 설계 §7 추가 심장 체력 +2
+            public static readonly int HeartHpPerMonkLevel = 2; // 판정(소유자 결정 2026-11-27): 몽크 레벨당 최대 생명점 +2.
             public static readonly int HeartMutagenFastHealing = 2;   // 설계 §7 추가 심장 강화 빠른 치유 2
             public static readonly int WingsMutagenSpeedFeet = 10;    // 설계 §7 날개 강화 이동 +10 ft
             public static readonly int ArmMutagenAttack = 1;          // 설계 §7 추가 팔 강화 명중 +1
             public static readonly int MutationPicks = 9;             // 설계 §6 [판정] 변이 9번
-            public static readonly int MutationOptions = 18;          // 설계 §7 변이 16종 + 판정(소유자 결정 2026-11-16) 뿔 · 부분 변환 II · 부분 변환 III − 판정(소유자 결정 2026-11-17) 추가 꼬리 삭제
+            public static readonly int MutationOptions = 21; // 판정(소유자 결정 2026-11-27): 부분 변환 III 폐지.
             public static readonly int BreathSurgeBase = 1;           // 판정 B1(2026-11-14) 분출 자원 최대 1
             public static readonly int LungSurgeBonus = 1;            // 판정 B1 추가 폐 = 분출 자원 +1
         }
@@ -161,6 +167,10 @@ namespace ChimeraMonk
                 new MutationSpec("ExtraSenses", Levels.GateLevel, null, MutationKind.Passive),
                 new MutationSpec("ExtraHeart", 0, null, MutationKind.Passive),
                 new MutationSpec("ExtraLung", 0, null, MutationKind.Passive),
+                new MutationSpec("HookedTendons", Dials.OrganMinLevel, null, MutationKind.Passive),
+                new MutationSpec("EchoOrgan", Dials.OrganMinLevel, null, MutationKind.Ability),
+                new MutationSpec("ShockCartilage", Dials.OrganMinLevel, null, MutationKind.Passive),
+                new MutationSpec("GlandBurst", Dials.OrganMinLevel, null, MutationKind.Ability),
             });
             return l.ToArray();
         }

@@ -284,7 +284,7 @@ namespace BlastMagus
                 return true;
             }
 
-            public bool Enabled() { return BlastState.IsEnabled(Owner); } // 꺼짐/알 수 없음 — BlastState 가 이미 로그를 남긴다
+            public bool Enabled() { return BlastState.CanUseWeapon(Owner); } // 꺼짐/알 수 없음 — BlastState 가 이미 로그를 남긴다
 
             public bool Pending() { return BlastState.Pending(Owner); } // 이미 발동한 활성(전력 공격 두 번째 명중); 알 수 없으면 BlastState 가 오류 로그
 
@@ -303,10 +303,7 @@ namespace BlastMagus
 
             public StrikeNumbers Numbers()
             {
-                var kbf = BlastStrike.KineticBlast;
-                if (kbf == null) throw new InvalidOperationException("BlastMagus: blast strike before BlastStrike.Build() (KineticBlast is null)");
-                int rank = Owner.Progression.Features.GetRank(kbf);
-                if (rank <= 0) throw new InvalidOperationException("BlastMagus: blast strike on " + Owner.CharacterName + " with KineticBlastFeature rank " + rank);
+                int rank = BlastRules.BlastRank(Owner.Progression.GetClassLevel(BlastBlueprints.MagusClass));
                  
                 bool composite = BlastBlueprints.HasCompositeBlast(Owner, ElementOfOwner());
                 int intMod = Owner.Stats.Intelligence.Bonus;
@@ -351,9 +348,11 @@ namespace BlastMagus
             {
                 var bp = BlastStrike.SourceAbility;
                 if (bp == null) throw new InvalidOperationException("BlastMagus: blast strike before BlastStrike.Build() (SourceAbility is null)");
-                var reference = BlastStrike.ReferenceBlast(ElementOfOwner()); // 원소 0/2개면 ElementOf 가 던진다
                 var data = new AbilityData(bp, Owner.Descriptor);
                 var context = data.CreateExecutionContext(target, null);
+                // The ranged blast uses kineticist CL in a multiclass, so it cannot verify the magus strike.
+                if (BlastState.SharesBurn(Owner)) return context;
+                var reference = BlastStrike.ReferenceBlast(ElementOfOwner()); // 원소 0/2개면 ElementOf 가 던진다
                 // 기대 CL = 같은 유닛의 본편 원소 블라스트가 받는 CL(RuleCalculateAbilityParams.OnTrigger 009B~00AE: Max(1, Replace) + m_BonusCasterLevel —
                 // 음수 레벨·CL 보너스 포함). 메이거스 레벨과 직접 비교하면 에너지 흡수 상태에서 매번 던진다(리뷰 Important 1).
                 // 기준 컨텍스트 생성은 부작용 없음: AbilityExecutionContext/MechanicsContext ctor 는 필드·방향 설정뿐(dnlib, 보고서 fix-round-1).
@@ -449,7 +448,7 @@ namespace BlastMagus
                 "Next melee weapon hit delivers the blast · spell resistance depends on the chosen element";
         }
 
-        public bool IsCasterRestrictionPassed(UnitEntityData caster) { return BlastState.IsEnabled(caster); } // null 이면 IsEnabled 가 던진다
+        public bool IsCasterRestrictionPassed(UnitEntityData caster) { return BlastState.CanUseWeapon(caster); } // null 이면 IsEnabled 가 던진다
 
         public string GetAbilityCasterRestrictionUIText() { return Strings.Resolve(ModContext.StringPrefix + "BlastStrike.Disabled"); }
     }

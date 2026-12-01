@@ -39,6 +39,8 @@ namespace OathboundRevenant
             new TooltipRow("TerribleGaze", Guids.GazeAbility, Made, Hidden, Guids.GameText.SaveWillNegates, "Units/NPC/Commoners/Ghost/GhostBrain/FrightfulMoan.jbp"),
             new TooltipRow("WailOfTheDead", Guids.WailAbility, Made, Hidden, Guids.GameText.SaveWillNegates, "Units/NPC/Commoners/Ghost/GhostBrain/FrightfulMoan.jbp"),
             new TooltipRow("CommandUndead", Guids.CommandUndeadAbility, Copied, null, null, "Spells/Level2/CommandUndead.jbp"),
+            new TooltipRow("DeathBreath", Guids.DeathBreathAbility, Made, Hidden, Hidden, "Classes/Cleric/ChannelNegativeEnergy.jbp"),
+            new TooltipRow("GraveCall", Guids.GraveCallAbility, Made, Hidden, Hidden, "Classes/Cleric/ChannelNegativeEnergy.jbp"),
             new TooltipRow("LastBreath", Guids.LastBreathAbility, Made, Hidden, Hidden, "Classes/Cleric/ChannelNegativeEnergy.jbp"),
         };
 

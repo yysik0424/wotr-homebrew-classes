@@ -23,6 +23,8 @@ namespace ManaShifter
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "PerStepIncrease"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "IncreasedByStat"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "ResourceBonusStat"),
+            F("Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility", "m_Parent"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityVariants", "m_Variants"),
             F("Kingmaker.UnitLogic.Abilities.Components.AbilityResourceLogic", "m_RequiredResource"),
             F("Kingmaker.UnitLogic.Abilities.Components.AbilityResourceLogic", "m_IsSpendResource"),
             F("Kingmaker.Designers.Mechanics.Facts.AddAbilityResources", "m_Resource"),

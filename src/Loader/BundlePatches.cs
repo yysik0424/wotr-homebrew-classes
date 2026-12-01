@@ -55,6 +55,7 @@ namespace HomebrewClasses.Loader
             static bool Prefix(string key, ref string __result)
             {
                 var routes = active;
+                if (BismuthText.Resolve(key, ref __result)) return false;
                 return routes == null || !routes.TryResolve(key, ref __result);
             }
         }

@@ -16,7 +16,7 @@ namespace ChimeraMonk
         // PatchAll 을 쓰지 않는다: 공용 BlueprintsCacheInitPatch(BuildHook)는 BlueprintsCache.Init 에서 BuildAll 을 부르는데, 그때 DarkCodex FCT 가 아직 없다(계획 부록 A-0).
         // 그래서 공용 Postfix(→ BuildAll)는 DarkCodex 뒤 순서 속성을 단 DarkCodexHook 이 StartGameLoader.LoadAllJson 에서 대신 부른다(DarkCodexHook.cs).
         // 아래 형식만 하나씩 패치한다 = 이 DLL 의 [HarmonyPatch] 형식 전부에서 공용 BlueprintsCacheInitPatch 를 뺀 것(시험 `wiring: hook is LoadAllJson after DarkCodex` 가 집합을 고정).
-        static readonly Type[] PatchTypes = { typeof(LocaleChangedPatch), typeof(GetTextPatch), typeof(DarkCodexHook), typeof(NaturalAttackAnimationPatch) };
+        static readonly Type[] PatchTypes = { typeof(LocaleChangedPatch), typeof(GetTextPatch), typeof(DarkCodexHook), typeof(NaturalAttackAnimationPatch), typeof(HookedStepAvailable), typeof(HookedStepEnabled) };
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
@@ -62,6 +62,7 @@ namespace ChimeraMonk
                 new KeyValuePair<string, Action>("NaturalWeapons.Build", NaturalWeapons.Build),
                 new KeyValuePair<string, Action>("BodyMutations.Build", BodyMutations.Build),
                 new KeyValuePair<string, Action>("Breath.Build", Breath.Build),
+                new KeyValuePair<string, Action>("AdvancedMutations.Build", AdvancedMutations.Build),
                 new KeyValuePair<string, Action>("Venom.Build", Venom.Build),
                 new KeyValuePair<string, Action>("Aspects.Build", Aspects.Build),
                 // 2026-11-16: 꼬리·뿔 변이 외형(VisualPlan). 변이 껍데기(Mutations.Build) 뒤면 된다.

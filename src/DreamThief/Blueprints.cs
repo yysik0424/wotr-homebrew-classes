@@ -133,11 +133,14 @@ namespace DreamThief
             AddComponents(Shroud, new ShroudCombat());
             var star = Ability("FallingStar", "throw", knifeIcon, DreamRules.ThrowFeet, UnitCommand.CommandType.Standard, 0);
             var dream = Ability("DreamThrow", "dream", SleepSource.Icon, DreamRules.ThrowFeet, UnitCommand.CommandType.Standard, 1);
+            dream.LocalizedDuration = Strings.L("dream.duration");
+            dream.LocalizedSavingThrow = Strings.L("dream.save");
             foreach (var throwAbility in new[] { star, dream })
             {
                 AddComponents(throwAbility, new KnifeRequired(), new KnifeFlight(), new ThrowKnife { Sleep = throwAbility == dream });
             }
             var shroud = Ability("ShroudAbility", "shroud", starIcon, 0, UnitCommand.CommandType.Swift, 1);
+            shroud.LocalizedDuration = Strings.L("shroud.duration");
             AddComponents(shroud, new ActivateShroud());
             var walkFeatures = new List<BlueprintFeature>();
             for (int i = 0; i < 3; i++)

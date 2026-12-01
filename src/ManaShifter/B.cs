@@ -42,7 +42,7 @@ namespace ManaShifter
             AddText(key + ".desc", descKo, descEn);
         }
 
-        static void AddText(string key, string ko, string en)
+        internal static void AddText(string key, string ko, string en)
         {
             var value = (ko, en);
             if (string.IsNullOrWhiteSpace(ko) || string.IsNullOrWhiteSpace(en))
