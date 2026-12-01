@@ -36,7 +36,8 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
 | 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.12-beta. Prepare and cast like an arcanist, gaining 9th-level spells at bard level 18. Combat Transcription spends a shared daily use. | — |
 | 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
-| 25 | [Singing Sword](#singing-sword) | Skald | Development build 0.20.0-beta. Cast skald spells with Intelligence and chain six dances into four movements. Use Intelligence for each dance’s combat maneuver. | — |
+| 25 | [Singing Sword](#singing-sword) | Skald | Development build 0.21.0-beta. Cast skald spells with Intelligence and chain six dances into four movements. Use Intelligence for each dance’s combat maneuver. | — |
+| 26 | [Elemental Avatar](#elemental-avatar) | Kineticist | Development build 0.21.0-beta. Channel your first element with Charisma and assume its spirit form. At level 20 your elder form lasts until dismissed. | Kineticist Elements Expanded for Wood, Void and Aether |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -3654,7 +3655,7 @@ At level 20, tier 9 has four base divine casts and two arcane casts. With Intell
 
 ### Choices
 
-1. **Inscribe.** Choose two arcane spells per oracle level or learn from a scroll. When a tier already contains four spells, choose an existing spell of *that tier* to replace. Cancelling a scroll replacement keeps both the old spell and the scroll.
+1. **Inscribe.** Choose two arcane spells per oracle level or learn from a scroll. As of 0.21.0-beta, when all four slots are full, the game's confirmation dialog lists your existing spells at *that tier*. Click the name you want to remove, or move the highlight with the up and down arrows, mouse wheel, or controller D-pad. Choose **Replace spell** to confirm. Cancelling keeps your inscriptions and any scroll you were copying.
 2. **Prepare.** Pick two inscriptions from the tier for the next outing. Preparation changes take effect after rest and leave the other inscriptions available for a later day.
 3. **Cast.** If you ready *shield* and *true strike* at tier 1, you can cast *shield* twice or cast each spell once. Either choice spends both tier 1 research casts for the day. Higher arcane tiers and divine spell slots have their own allowances.
 
@@ -4231,6 +4232,8 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 ### How to start and sustain a sequence
 
+**PC action bar in development build 0.21.0-beta.** Selecting a Singing Sword shows all six dances in a row above the main action bar. Locked slots display their unlock level. A gold border marks the active dance, and the caption shows the current and next movements. In combat, click an available dance to enter it as a swift action.
+
 1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
 2. **Create an opening with that dance.** Offensive Spin asks you to land a melee hit. For Defensive Spin, an enemy only needs to attack you in melee. The skald who created an opening can use it after switching dances.
 3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitavtive → Aria → Finale, even if you choose the same dance again. Switching replaces the previous dance’s basic effect. Each movement’s extra effect triggers once when its condition is met.
@@ -4240,7 +4243,7 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 | Dance | When and how to use it |
 |---|---|
-| Offensive Spin | Press a single foe. Gain double movement speed, +2 on melee attack and damage rolls, one extra attack on a full attack, and maximized base melee weapon dice. A 1d8 longsword deals 8 on its base die, while its separate 1d6 fire die is still rolled. Haste prevents you from entering this spin. |
+| Offensive Spin | Press a single foe. Gain +20 feet of combat movement speed, +2 on melee attack and damage rolls, one extra attack on a full attack, and maximized base melee weapon dice. A 1d8 longsword deals 8 on its base die, while its separate 1d6 fire die is still rolled. You can enter this spin while hasted. Use the larger movement bonus. Haste and the spin together grant one extra full-attack strike in total. |
 | Defensive Spin | Hold a position already within striking distance. You can attack while rooted and gain a dodge bonus to AC equal to your skald level, up to +10. That gives +6 AC at level 6 and +10 from level 10 onward. |
 | Whirlwind Dance | Use **Whirlwind Slash** as a standard action. Attack every foe within melee reach once, starting with the foe you select. Roll separately for each target. |
 | Flowing Dance | After you land a melee hit on your turn, use **Flowing Step** as a free action. Pick a point or foe and move up to half your speed without provoking, once per round. With a speed of 30 feet, an ordinary step reaches 15 feet. An Aria overrun directed at a marked foe can reach 30 feet. |
@@ -4270,5 +4273,70 @@ Find the dance you want to enter down the left and the next movement across the 
 | 4 · Finale | Switch to **Offensive Spin**. Your first melee hit against the marked foe rolls an extra set of base weapon dice. | Enter **Flowing Dance** and target a different marked foe with Flowing Step. With a clear path and enough movement, you can close and strike without first landing a hit. |
 
 **Finding a command.** Whirlwind Slash, Flowing Step, and Breaking Strike appear while their respective dance is active. **Choose Opponent** appears in Defensive Spin’s Finale and requires a foe you marked yourself. If you cannot start a new Prelude on a fresh round, check your remaining daily sequences.
+
+</details>
+
+## Elemental Avatar
+
+<details>
+<summary><b>Elemental Avatar</b></summary>
+
+### At a glance
+
+Available in development build **0.21.0-beta**. An Elemental Avatar is a Charisma-based kineticist whose first focus determines the elemental body they can assume. Start with fire and choose it again at level 7 to launch a blue flame blast from a fire elemental’s body. Start with fire and expand into earth to learn magma blast while keeping the same fire form.
+
+| Character creation | What to expect |
+|---|---|
+| Base progression | d8 Hit Die, three-quarter base attack bonus, good Fortitude and Reflex saves. |
+| Charisma | Governs abilities that use the kineticist’s main stat modifier and the maximum amount of burn you can accept each day. With Charisma 18 and no other modifiers, your burn capacity is 3 + 4 = 7. |
+| Dexterity and Constitution | Ordinary ranged blast attack rolls use Dexterity. Hit points and ordinary Fortitude saves use Constitution. A form’s Constitution bonus can raise your hit points while your Charisma-based burn capacity stays the same. |
+| First focus | The base game offers fire, water, earth, and air. Installing **Kineticist Elements Expanded** also makes wood, void, and aether available as first focuses. |
+
+### What you give up and what you keep
+
+Elemental Form replaces Elemental Overflow and its bonuses. Accumulating burn no longer grants Elemental Overflow’s attack, damage, or physical stat bonuses. Burn, gather power, kinetic blasts, infusion specialization, wild talents, and metakinesis follow the normal kineticist progression. Your kineticist abilities already use Charisma at levels 1–5. You first gain the ability to transform at level 6.
+
+### Forms and expanded elements by level
+
+| Kineticist level | What you gain | Transformations per day | Duration per use |
+|---:|---|---|---|
+| 1 | Use Charisma as your main ability score and select your first elemental focus. | — | — |
+| 6 | Medium Elemental Form, with the physical bonuses and natural attack of Elemental Body II. | 1 | 1 minute per kineticist level |
+| 7 | Choose your second element. Repeat your first focus or add a different element. | 1 | 1 minute per kineticist level |
+| 12 | Greater Elemental Form, with the physical bonuses and two natural attacks of Elemental Body III. | 2 | 1 minute per kineticist level |
+| 15 | Choose your third element under the usual focus selection rules. If you repeated your first element at level 7, you cannot take it a third time. | 2 | 1 minute per kineticist level |
+| 20 | Elder Elemental Form, with the physical bonuses and natural attacks of Elemental Body IV. | At will | Until dismissed |
+
+Transform as a **standard action** and use **Dismiss Elemental Form** as a **free action** to return. Open **Elemental Form** and select your original focus to take the highest tier you have learned. At level 12, for example, you have two uses lasting 12 minutes each. Time left on a form carries across encounters. Ending it early means spending another use to transform again. Dismiss any existing polymorph before assuming your elemental form.
+
+### Models, physical bonuses, and natural attacks
+
+Each set of four numbers gives **Strength / Dexterity / Constitution / natural armor**, in that order. For example, the level 12 earth form’s **+6 / −2 / +2 / +6** gives +6 Strength, −2 Dexterity, +2 Constitution, and +6 natural armor. The last column lists the slam attacks available on a full attack at levels 6, 12, and 20. Each entry gives the number of slams and the base damage dice per slam.
+
+| First focus | Battlefield model | Level 6 · Medium | Level 12 · Greater | Level 20 · Elder | Slams at levels 6 / 12 / 20 |
+|---|---|---|---|---|---|
+| Fire | Medium, large, then elder fire elemental | 0 / +4 / 0 / +3 | 0 / +4 / +2 / +4 | 0 / +6 / +4 / +4 | 1×1d6 / 2×1d8 / 2×2d6 |
+| Water | Medium, large, then elder water elemental | 0 / 0 / +4 / +5 | +2 / −2 / +6 / +6 | +4 / −2 / +8 / +6 | 1×1d8 / 2×1d8 / 2×2d6 |
+| Earth | Medium, large, then elder earth elemental | +4 / 0 / 0 / +5 | +6 / −2 / +2 / +6 | +8 / −2 / +4 / +6 | 1×1d8 / 2×2d6 / 2×2d8 |
+| Air | Medium, large, then elder air elemental | 0 / +4 / 0 / +3 | +2 / +4 / 0 / +4 | +4 / +6 / 0 / +4 | 1×1d6 / 2×1d8 / 2×2d6 |
+| Wood | Medium wood golem, with earth-form physical progression | +4 / 0 / 0 / +5 | +6 / −2 / +2 / +6 | +8 / −2 / +4 / +6 | 1×1d8 / 2×2d6 / 2×2d8 |
+| Void | Medium shadow, with air-form physical progression | 0 / +4 / 0 / +3 | +2 / +4 / 0 / +4 | +4 / +6 / 0 / +4 | 1×1d6 / 2×1d8 / 2×2d6 |
+| Aether | Will-o’-wisp, with air-form physical progression | 0 / +4 / 0 / +3 | +2 / +4 / 0 / +4 | +4 / +6 / 0 / +4 | 1×1d6 / 2×1d8 / 2×2d6 |
+
+**All seven forms occupy a Medium space at every tier.** The four base-game elements change model at each tier, with the large and elder models scaled down to Medium size. The three expansion elements keep their substitute models as their stats and slams improve. The slams occupy additional limbs, so you keep your hand equipment. Gather power and kinetic blade follow their usual requirements for what you can hold.
+
+### Which burn costs change in elemental form?
+
+While transformed, **the base blast burn of a blast made solely of your first element is waived**. Burn you accepted earlier stays on your character. Infusion and metakinesis costs, mixed-element base blast costs, and wild talent burn follow their normal rules. Ordinary reductions such as gather power and infusion specialization still apply.
+
+| Starting with fire | Result in fire elemental form |
+|---|---|
+| Fire blast | Its base cost is already zero. You can use it without extra burn. |
+| Choose fire again at level 7 and use blue flame blast | Base blast burn drops from 2 to 0. You keep the fire elemental model for your current tier. |
+| Apply Empower metakinesis to blue flame blast | The form waives 2 base burn. Empower still costs 1, so you accept 1 burn without other reductions. Adding an infusion adds its remaining cost as well. |
+| Choose earth at level 7 and use magma blast | Magma combines fire and earth. Start from its usual base burn of 2 and apply ordinary reductions. |
+| Dismiss the form and use blue flame blast | You still know the blast. Its base burn returns to 2. |
+
+**A level 7 encounter.** Transform at the entrance to a dungeon and you have seven minutes in fire form. Use blue flame blast against the first foe and Empowered blue flame blast against the next. The first blast costs zero burn and the second costs one before other reductions. Together they use just one daily transformation.
 
 </details>
