@@ -108,6 +108,8 @@ In the PC class picker, click a category to expand it and click again to collaps
 
 Bubble Buffs 5.2.3 recognizes Pack Empowerment, Golem Overdrive and spirit possession. Collapsing and reopening a category and the buff recast comparison still await an in-game check.
 
+Starting with development build **0.22.7-beta**, the action bar and its expanded lists show the Divine Vessel’s selected channel spells, the Mana Shifter’s current major form, and the Singing Sword’s current dance. In NWN2 QuickCast, a gold check appears in the upper left of an active icon. The indicator updates when you switch choices or expend a prepared spell.
+
 ## Language
 
 The mod ships Korean and English text in the same file and picks one automatically. If your game is running a Korean translation, you get Korean. Every other game language gets English.
