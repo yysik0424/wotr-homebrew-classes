@@ -3365,6 +3365,8 @@ Acid Flask, Alchemist’s Fire, and Holy Water appear in an Act 2 camp vendor’
 
 Bomb coatings affect only the enemy hit. Healing and buff consumables and the alchemist’s class bombs are ineligible. A miss preserves a use and a critical hit spends one use. The weapon name shows how many hits remain. Recoating the same weapon replaces its previous dose.
 
+From development build 0.19.19-beta, a weapon with coating uses left stays separate in your inventory. Adding an identical weapon later also preserves the remaining uses. After the last use, returning the weapon to your inventory lets it stack normally again.
+
 #### Opportunity attacks and concentration
 
 The three responses share **one reaction per round** and consume an attack of opportunity. Having more attacks of opportunity in reserve does not grant a second studied reaction that round. Disrupt Casting must hit to threaten a critical. At level 14 that threat confirms automatically against your studied foe, but spell interruption still depends on concentration. Intelligence can improve the reaction attack or maneuver roll. Normal weapon damage keeps its usual ability.
