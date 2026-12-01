@@ -914,7 +914,7 @@ The reservoir is the same resource as the base game arcanist's arcane reservoir.
 
 ### Overview
 
-The Golemancer is an alchemist who builds a golem and sends it to the front. From level 1 you can call a wood golem to fight at your side, then dismiss it while travelling. Enemies near the deployed golem take a penalty on attacks against anyone else. At levels 5, 10 and 15 you pick a new material, which replaces the golem's look, size, immunities and special abilities wholesale. From level 5 you can also use Golem Overdrive, injecting a prepared extract into the golem to give it extra slams and a school-based effect for a short time. From level 10 you can wear the golem as a swift action and tank in person, with the golem's hit points soaking damage before yours. You pay for it with fewer bombs per day, three opposition schools, and the loss of poison resistance, poison immunity and the cognatogens.
+The Golemancer is an alchemist who builds a golem and sends it to the front. From level 1 you can call a wood golem to fight at your side, then dismiss it while travelling. Enemies near the deployed golem take a penalty on attacks against anyone else. At levels 5, 10 and 15 you pick a new material, which replaces the golem's look, size, immunities and special abilities wholesale. From level 5 you can also use Golem Overdrive, injecting a prepared extract into the golem to give it a school-based effect for a short time. From level 10 you can wear the golem as a swift action and tank in person, with the golem's hit points soaking damage before yours. You pay for it with fewer bombs per day, three opposition schools, and the loss of poison resistance, poison immunity and the cognatogens.
 
 ### What you give up
 
@@ -940,10 +940,10 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 | 1 | Golem Material — Wood | The golem's material for levels 1–4. Medium, one slam |
 | 1 | Emergency Repair | Standard action, spends one prepared extract. The golem regains max HP × (extract level × 10)% and is no longer broken |
 | 5 | Golem Material | Replace the material with stone, iron or brass |
-| 5 | Golem Overdrive | Swift action, spends one prepared extract (you pick its level and school). For extract level × 2 rounds the golem makes 2 slams per round (3 from level 11, 4 from level 16) and gains an extra effect based on the spent extract's school |
+| 5 | Golem Overdrive | Spend one prepared extract as a swift action to gain its school effect for twice the extract level in rounds. |
 | 10 | Golem Material | Replace the material with gold, autumn or summer |
 | 10 | Golem Fusion | Swift-action toggle. Wear the golem: gain its shape, size, two slams, natural armor, DR and Strength, and take damage on the golem's hit points first |
-| 11 | (Golem slam count increase — no separate feature) | The golem's normal slams rise from 1 to 2 per round |
+| 10, 15, 20 | Additional slams | Unlock the second, third and fourth slams and their corresponding weapon sets. |
 | 15 | Golem Material | Replace the material with adamantine, greater gold or mithral |
 | 20 | Shared Immunity | While fused, you also gain the current material's additional immunities (not the common construct immunities) |
 
@@ -956,15 +956,14 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 - **Gained**: level 1, automatically. The golem is a companion unit that occupies the animal companion slot and levels up with you (Hit Dice = alchemist level).
 - **Type**: construct. It has the common construct immunities (sleep, paralysis, fear, mind-affecting effects, poison and so on). Alchemical healing does not mend it. It does not have the base game wood golem's blanket spell immunity.
 - **Chassis**: d10 Hit Dice and full base attack bonus, like base game constructs. The golem does not pick feats.
-- **Attacks**: slams. Normally one slam per round at levels 1–10 and two from level 11. This costs nothing and always applies. Golem Overdrive raises the number further. The extra slams use the same slam dice. While fused you make two slams (possibly more during a Golem Overdrive).
+**Development build 0.22.3-beta.** On a full attack, slam one draws from weapon set one, slam two from set two, and so on. Each set combines standard weapon properties from both hands once and uses the higher enhancement bonus. A flaming +3 weapon paired with a frost +2 weapon adds flaming, frost and +3 to that slam. An empty set still makes its ordinary material slam. Changing the selected set or weapon type preserves the order and the slam damage dice. Unique triggered effects require individual verification.
 
-| Alchemist level | Golem — normal | Golem — overdrive | Fused Golemancer — normal | Fused Golemancer — overdrive |
-|---|---|---|---|---|
-| 1–4 | 1 | — | — | — |
-| 5–9 | 1 | 2 | — | — |
-| 10 | 1 | 2 | 2 | 2 |
-| 11–15 | 2 | 3 | 2 | 3 |
-| 16–20 | 2 | 4 | 2 | 4 |
+| Alchemist level | Slams on a full attack | Matching weapon sets |
+|---|---|---|
+| 1–9 | 1 | 1 |
+| 10–14 | 2 | 1, 2 |
+| 15–19 | 3 | 1, 2, 3 |
+| 20 | 4 | 1, 2, 3, 4 |
 
 - **Taunting aura — Golem's Taunt**: enemies within 10 feet of the golem take a −2 penalty on attack rolls against targets other than the golem. Attacks against the golem itself are unpenalized. While fused, the aura moves to you.
 - **Broken**: a golem reduced to 0 hit points is broken. It stays down and cannot be fused with. Only two things bring it back: a successful rest (revived at full hit points) or Emergency Repair. An interrupted rest leaves it broken.
@@ -1035,7 +1034,7 @@ Levels 15–20 — adamantine is Huge, the others Large:
 
 - **Activation**: level 10, swift-action toggle. It can be turned on outside combat.
 - **Effect**: the golem disappears and you polymorph into the shape and size of your golem's current material.
-  - Two slams, using the golem's slam dice for its current material and level. During a Golem Overdrive you use the overdrive number instead (minimum 2 — 3 from level 11, 4 from level 16).
+  - While fused you use the current material’s slam dice and the level-based attack count, with a minimum of two slams. Weapon sets empower the deployed golem.
   - You gain the golem's natural armor and DR from the tables above (the DR is bypassed by the same material as the golem's).
   - You gain a Strength bonus equal to the golem's Strength modifier (rounded up when the golem's Strength is odd). Examples: gold at level 10 (Str 33) gives +12 Strength; mithral at level 20 (Str 44) gives +17.
   - The taunting aura moves to you.
@@ -1069,7 +1068,7 @@ Levels 15–20 — adamantine is Huge, the others Large:
 |---|---|---|---|---|---|---|
 | Duration (rounds) | 2 | 4 | 6 | 8 | 10 | 12 |
 
-- **Effect 1 — slam count**: for the duration the golem makes 2 slams per round at levels 5–10, 3 at levels 11–15 and 4 at levels 16–20 (see the table under Golem).
+- During Overdrive the golem uses the same full-attack count and weapon-set order shown above.
 - **Effect 2 — school effect**: for the duration the golem gains the effect below, based on the school of the spent extract.
 
 | School of the spent extract | Effect for the duration |
@@ -1082,9 +1081,9 @@ Levels 15–20 — adamantine is Huge, the others Large:
 | Necromancy | Slams deal +1d6 negative energy damage on a hit |
 | Enchantment | Enemies hit by a slam are shaken for 1 round (no save, mind-affecting) |
 | Evocation | Slams deal +2d6 electricity damage on a hit |
-| No School | No additional effect (only the slam count rises) |
+| No School | No additional school effect |
 
-- **While fused**: you receive the slam count and the school effect instead of the golem. Your slams follow the overdrive number, with a minimum of 2. If you start or end the fusion during an overdrive, the effects move between you and the golem.
+- **While fused** you receive the school effect. Starting or ending fusion during Overdrive transfers the effect between you and the golem.
 - **Cannot be used** while an overdrive is already running (the remaining duration cannot be overwritten or extended), while the golem is missing or broken, while the fusion is in the middle of changing, or when you have no prepared extract of that level and school.
 - **Ends when** the duration runs out, or at once if the golem is broken or lost. Repairing the golem afterwards does not bring the ended overdrive back.
 
