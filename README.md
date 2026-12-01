@@ -4119,7 +4119,7 @@ Numbers indicate spell levels. Your deity and domain prerequisites determine whi
 
 ### Uses per rest and a combat example
 
-Base uses per rest equal **3 + half cleric level (rounded down) + Charisma modifier**, minimum one. The native **Extra Channel** feat adds two uses to the same pool. Delivered spells use cleric level as caster level and a base save DC of **10 + spell tier + Charisma modifier**.
+From development build 0.22.6-beta, uses per rest equal **3 + cleric level + Charisma modifier**, with a minimum of one. A vessel with 19 Charisma gets 13 uses at level 6 and 27 at level 20. The native **Extra Channel** feat adds two uses to the same pool. Delivered spells use cleric level as caster level and a base save DC of **10 + spell tier + Charisma modifier**.
 
 **Level 17, Charisma 18, Fire and Healing domains.** Start with 15 uses. An ordinary channel leaves 14. Preparing Fireball for the next channel leaves 13 after casting. Following it with Mass Heal leaves 11. The Mass Heal channel includes the common blessings and uses the single extra spell slot.
 
