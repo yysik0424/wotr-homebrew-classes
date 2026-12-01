@@ -4339,6 +4339,21 @@ Each set of four numbers gives **Strength / Dexterity / Constitution / natural a
 
 **All seven forms occupy a Medium space at every tier.** The four base-game elements change model at each tier, with the large and elder models scaled down to Medium size. The three expansion elements keep their substitute models as their stats and slams improve. The slams occupy additional limbs, so you keep your hand equipment. Gather power and kinetic blade follow their usual requirements for what you can hold.
 
+### Immunities in elemental form
+
+**Starting in 0.22.2-beta**, your first transformation at level 6 protects you against sleep, paralysis, poison, bleed, stun, critical hits and precision damage (including sneak attacks). You cannot be flanked. Greater and elder forms retain these protections at levels 12 and 20.
+
+| First element | Protection in addition to the common immunities |
+|---|---|
+| Fire | Immunity to fire damage |
+| Water | Immunity to cold damage |
+| Air | Immunity to trip, prone, and spells and effects with the ground descriptor |
+| Earth, wood, void, aether | Common elemental immunities |
+
+For example, fire form blocks fireball's fire damage while leaving you susceptible to electricity. Poison immunity prevents incoming poison effects. Form immunities end on dismissal or expiration. Protection from equipment or other spells follows its own duration.
+
+**Comparison across 27 classes (0.22.2-beta).** At pure class level 20, assuming six four-round encounters per rest, the avatar ranks 10th overall (previously 11th). Elder form helps it keep acting through stun and paralysis and survive critical hits and sneak attacks. Its ranks for single-target burst (14th), ability use between rests (16th) and sustained damage (8th) are unchanged.
+
 ### Which burn costs change in elemental form?
 
 While transformed, **the base blast burn of a blast made solely of your first element is waived**. Burn you accepted earlier stays on your character. Infusion and metakinesis costs, mixed-element base blast costs, and wild talent burn follow their normal rules. Ordinary reductions such as gather power and infusion specialization still apply.
