@@ -3996,7 +3996,9 @@ These are examples from the wizard list. Prepare the spells you want available b
 
 ### At a glance
 
-In 0.19.2-beta, this Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
+From development build 0.22.5-beta, a level 1 Divine Vessel can use scrolls on the cleric spell list without a Use Magic Device check. Clicking a spell in the expanded channel menu immediately saves that selection.
+
+This Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
 
 | At character creation | What matters |
 |---|---|
@@ -4038,7 +4040,7 @@ Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allow
 | Channel | Total uses | Effects |
 |---|---:|---|
 | Basic | 1 | Native positive or negative energy, one to six unlocked fixed spells, up to one selected support spell, and the deity blessing. Hallowed Strikes joins at cleric level 2. |
-| With a lower domain spell | 1 | Add one level 1–6 spell from either domain to the basic channel. The spell keeps its native personal, single-target, area or summon targeting. |
+| With a lower domain spell | 1 | Add one level 1–6 spell from either domain to the basic channel. Buffs reach every ally within 30 feet. Immediate healing, attacks and summons use their native targeting. |
 | With a greater spell | 2 | Add one learned greater spell or one spell from either domain at levels 7–9. Greater support spells reach nearby allies. |
 
 **At cleric level 11.** If you learned Prayer and Freedom of Movement, selecting Freedom of Movement delivers it and all six fixed spells to allies within 30 feet. To give them Prayer as well, switch the support selection to Prayer and channel a second time. Freedom of Movement keeps its original duration. You can add the Fire domain’s Fireball to either channel for a total cost of one use for that channel.
@@ -4106,12 +4108,12 @@ Numbers indicate spell levels. Your deity and domain prerequisites determine whi
 ### How to channel
 
 1. Open **Choose Support Spell and Forms** to select one learned support spell. Switching from Prayer to Freedom of Movement changes the next channel. Set fixed spell variants separately. Changing Resist Energy to acid keeps your support selection. **Clear Support Spell** leaves the slot empty. Existing vessels start with their lowest-tier learned support spell selected.
-2. Use **Designate Channel Target** to mark an ally, enemy or point. A touch heal needs an ally within reach. A Fireball or summon uses its native area. Target yourself to clear the mark. Friendly spells then default to yourself and hostile spells prefer the nearest visible opponent in combat.
+2. Use **Designate Channel Target** to mark an ally, enemy or point. A touch heal needs an ally within reach. A Fireball or summon uses its native area. Target yourself to clear the mark. Single-target allied healing then defaults to yourself and hostile spells prefer the nearest visible opponent in combat.
 3. Channel immediately or select one spell under **Prepare Channel Spell**. A normal or lower-domain channel costs **one use**. A greater channel costs **two uses**. The choice clears on successful delivery. If the target is invalid, change it or use **Clear Prepared Spell**.
 
 | Spell type | Where it goes |
 |---|---|
-| Common, learned and greater support spells | Allies within 30 feet, including the caster, companions and allied summons. Lower domain spells retain their native personal, single-target or area targeting. |
+| Common, learned and greater support spells | Allies within 30 feet, including the caster, companions and allied summons. Lower domain buffs reach the same recipients. Preparing Barkskin from the Protection domain gives it to everyone in range without a mark. |
 | Attacks, debuffs and ground effects | Resolve once, using the spell’s normal range, line of sight and area. Prayer aids your allies and also debuffs enemies in its original area. |
 | Summons | Produce the spell’s normal number of creatures once at the chosen location. |
 
