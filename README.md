@@ -38,6 +38,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
 | 25 | [Singing Sword](#singing-sword) | Skald | Development build 0.21.0-beta. Cast skald spells with Intelligence and chain six dances into four movements. Use Intelligence for each dance’s combat maneuver. | — |
 | 26 | [Elemental Avatar](#elemental-avatar) | Kineticist | Development build 0.21.0-beta. Channel your first element with Charisma and assume its spirit form. At level 20 your elder form lasts until dismissed. | Kineticist Elements Expanded for Wood, Void and Aether |
+| 27 | [Blue Mage](#blue-mage) | Druid | Development build 0.22.0-beta. Trade wild shape to record enemy techniques and prepare two blue slots at each spell level. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -4338,5 +4339,47 @@ While transformed, **the base blast burn of a blast made solely of your first el
 | Dismiss the form and use blue flame blast | You still know the blast. Its base burn returns to 2. |
 
 **A level 7 encounter.** Transform at the entrance to a dungeon and you have seven minutes in fire form. Use blue flame blast against the first foe and Empowered blue flame blast against the next. The first blast costs zero burn and the second costs one before other reductions. Together they use just one daily transformation.
+
+</details>
+
+## Blue Mage
+
+<details>
+<summary><b>Blue Mage</b></summary>
+
+### At a glance
+
+The **0.22.0-beta development build** adds the Blue Mage, a Wisdom-based druid who learns from enemies in combat. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
+
+### What you trade
+
+| Druid feature | Blue Mage progression |
+|---|---|
+| Wild shape | You give up every animal, elemental and plant form, starting with wolf at level 4, and the extra daily uses from levels 6 through 18. |
+| Base druid spell slots | Subtract up to two base slots at each spell level from 1 to 9. Four base slots become two ordinary slots and two blue slots. One base slot becomes zero ordinary slots and two blue slots. Wisdom bonus slots go to the ordinary book. |
+| Nature bond and spontaneous summoning | Choose an animal companion or domain as usual. You can convert ordinary druid spells to summon nature’s ally. Orisons follow normal druid rules. |
+
+### Learning and preparing techniques
+
+1. **Witness the cast in the main campaign.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
+2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
+3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
+4. **Standalone DLC campaigns 1, 2, 3 and 5** grant all five techniques at each unlocked tier. A level-5 druid knows 15 techniques and prepares two per tier. Visiting a DLC area from the main campaign uses the main campaign’s observation rules.
+
+### Grimoire by spell level
+
+| Spell level | Four ordinary techniques | Boss technique and encounter |
+|---|---|---|
+| 1 | Acid Spit, Magic Missile, Cause Fear, Burning Hands | **Judgment of Protection** · Hosilla, Shield Maze |
+| 2 | Fiery Breath, Abandon Flesh, Mirror Image, Scorching Ray | **Boneshaker** · Faxon, Tower of Estrod |
+| 3 | Frightful Moan, Spores, Haste, Acid Tumor | **Curse of Weakness** · Jeslyn, Gray Garrison |
+| 4 | Chain Spear, Natural Invisibility, Drone, Enervation | **Aspect of War** · Staunton Vhane, Drezen |
+| 5 | Stunning Screech, Liquid Leap, Slime, Icy Prison | **Devarra's Fiery Breath** · Devarra, Dragon Hunt |
+| 6 | Petrifying Ray, Enslave Soul, Unholy Nimbus, Hellfire Ray | **Phantasmal Putrefaction** · Jerribeth, Ivory Sanctum |
+| 7 | Droning Wings, Waves of Exhaustion, Ki Shout, Waves of Ecstasy | **Prismatic Spray** · Pathetic Quasit, Alushinyrra |
+| 8 | Rain of Blood, Burrow, Horrid Wilting, Rift of Ruin | **Melazmera's Breath** · Melazmera, Colyphyr Mines |
+| 9 | Soul-Rending Breath, Dominate Monster, Mass Hold Monster, Wail of the Banshee | **Deskari's Breath** · Deskari, Iz in Act V |
+
+**Level 8 Burrow** comes from a nightcrawler. For one round you stay in place, cannot be targeted and cannot act or move. You emerge automatically. **Level 9 Deskari’s Breath** can be learned in Iz during Act V of the main campaign.
 
 </details>
