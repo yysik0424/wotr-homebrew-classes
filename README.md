@@ -36,6 +36,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
 | 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.12-beta. Prepare and cast like an arcanist, gaining 9th-level spells at bard level 18. Combat Transcription spends a shared daily use. | — |
 | 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
+| 25 | [Singing Sword](#singing-sword) | Skald | Development build 0.20.0-beta. Cast skald spells with Intelligence and chain six dances into four movements. Use Intelligence for each dance’s combat maneuver. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -4168,5 +4169,42 @@ These blessings last **one round** on allies in range. They follow the deity’s
 | Chaotic evil | Weapon hits bypass up to 5 points of physical damage reduction |
 
 **Hallowed Strikes** applies regardless of deity. Each recipient’s first successful weapon or natural attack within one round adds **1d6** divine damage at level 2, **2d6** at 10 and **3d6** at 18. This damage does not multiply on a critical hit. If an archer blessed by a level 10 lawful evil vessel lands two arrows that round, the first adds 2d6 divine and 1d6 negative energy damage. The second adds 1d6 negative energy damage. Another ally still gets 2d6 divine damage on their own first hit.
+
+</details>
+
+## Singing Sword
+
+<details>
+<summary><b>Singing Sword</b></summary>
+
+### Playing a Singing Sword
+
+Available in development build **0.20.0-beta**. **Intelligence** is your primary ability score. You spontaneously cast skald spells up to 6th level. Intelligence determines your spell save DCs and bonus spell slots. Your dances also use Intelligence for combat maneuver checks against the opponent's combat maneuver defense (CMD). Ordinary weapon attacks use the ability scores appropriate to your weapon and feats.
+
+You retain personal damage reduction. Your dances replace Raging Song and the four performances, faster performance activation, rage power selections and Master Skald.
+
+During combat, activate any learned dance as a swift action once per round. Every activation advances Prelude → Recitavtive → Aria → Finale, including repeated activations of the same dance. The active buff shows the dance and movement. Each movement's special effect applies once. After four rounds without a new activation or at combat end, the next dance starts at Prelude. Only Prelude spends a daily use. Levels 1, 5, 9, 13 and 17 grant one through five uses per day. At level 1 you can already complete all four movements with just the two starting dances.
+
+| Level | Dance | Basic effect |
+|---|---|---|
+| 1 | Offensive Spin | Double speed, +2 melee attack and damage, an extra attack on a full attack and maximized base melee weapon dice. Haste suppresses these benefits. |
+| 1 | Defensive Spin | You remain in place and gain a dodge bonus to AC equal to your skald level, up to +10. |
+| 3 | Whirlwind Dance | Whirlwind Slash is a standard action that strikes each foe in reach once, starting with the selected foe. |
+| 6 | Flowing Dance | After a melee hit on your turn, use Flowing Step once per round to move up to half speed without provoking. |
+| 10 | Riposte Dance | Spend an attack of opportunity to riposte when a foe in reach misses you in melee, once per round. |
+| 14 | Linebreaker Dance | Use Breaking Strike as a standard action. A hit deals damage and attempts a bull rush. |
+
+### Movement effects
+
+An opening belongs to the skald who made it. It carries across dance changes and expires with the sequence.
+
+| Dance | Prelude | Recitavtive | Aria | Finale |
+|---|---|---|---|---|
+| Offensive | Mark the first foe hit | Hit a marked foe to add base weapon dice to the next dance's first hit | Sunder armor. The next dance's first hit on that foe pierces DR equal to half your skald level (minimum 1) | Roll another set of base weapon dice on a hit against a marked foe |
+| Defensive | Mark the first foe that attacks you in melee | Reduce the first physical damage from a marked foe by your skald level | Disarm a marked foe that misses you | Use Choose Opponent to parry a designated marked foe's first weapon hit |
+| Whirlwind | Mark up to two foes hit | Spread an opening to other foes hit by the same sweep | Halve the speed of marked foes hit for one round and attempt to trip one | Make a follow-up attack against up to two marked foes hit |
+| Flowing | Mark a foe in reach after the step | Step beside a marked foe to mark an adjacent foe | Double step distance toward a marked foe and attempt to overrun it. Failure stops you in front of it | Approach a marked foe and strike without having to land a hit first |
+| Riposte | First riposte costs no opportunity attack and marks on hit | Roll twice and take the better attack roll against a marked foe | Riposte against a marked foe that misses an ally. A riposte hit attempts to entangle a marked foe | Riposte before a marked foe resolves its melee attack against you |
+| Linebreaker | Mark a foe hit by Breaking Strike | Push a marked foe an extra five feet | A marked foe you push loses opportunity attacks for one round | Attempt to trip a marked foe after pushing it |
 
 </details>
