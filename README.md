@@ -4404,6 +4404,96 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
 3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
 
+### Blue magic by campaign act
+
+**Main campaign location and boss spoilers follow.** Find your current act, then look for the area and enemy. The number beside each technique is its spell level. For example, if you see the Market Square vrock use level-5 Stunning Screech in Act I and win the fight, you can record it then and prepare it from druid level 9.
+
+Each technique has one example encounter here. Other enemies can teach ordinary techniques in other acts. A **Boss** entry requires the named opponent to use it. Difficulty and combat conditions affect which actions enemies take.
+
+#### Prologue
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Underground Caves of Kenabres | Spitting Giant Centipede | Acid Spit (1) |
+| Shield Maze | Neophyte Wizard | Magic Missile (1), Burning Hands (1) |
+| Shield Maze | Neophyte Cleric | Cause Fear (1) |
+| Shield Maze | Hosilla | **Boss** Judgment of Protection (1) |
+
+#### Act I
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Market Square | Brimorak | Fiery Breath (2) |
+| Market Square | Vrock (optional encounter) | Mirror Image (2), Spores (3), Stunning Screech (5) |
+| Market Square | Nabasu on a return visit after the Defender’s Heart battle | Enervation (4) |
+| Tower of Estrod | Faxon | **Boss** Boneshaker (2) |
+| Gray Garrison | Vermlek | Abandon Flesh (2) |
+| Gray Garrison | Jeslyn | **Boss** Curse of Weakness (3) |
+
+#### Act II
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Underground Hideout | Will-o’-Wisp | Natural Invisibility (4) |
+| Caves beneath Leper’s Smile | Derakni | Drone (4) |
+| Drezen Citadel | Cultist Evoker | Scorching Ray (2) |
+| Drezen Citadel | Kalavakus | Haste (3), Enslave Soul (6) |
+| Drezen Citadel, first level | Retriever (Daring or higher) | Petrifying Ray (6) |
+| Drezen Citadel prison | Prophet of Baphomet | Hellfire Ray (6) |
+| Drezen Citadel | Staunton Vhane | **Boss** Aspect of War (4) |
+
+#### Act III
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Greengates | Gibrileth | Acid Tumor (3) |
+| Artisan’s Tower, Dragon Hunt | Devarra | **Boss** Devarra's Fiery Breath (5) |
+| Areelu’s Laboratory | Nalfeshnee | Unholy Nimbus (6) |
+| Ivory Sanctum | Cultist Evoker | Icy Prison (5) |
+| Ivory Sanctum | Jerribeth (if you fight her) | **Boss** Phantasmal Putrefaction (6) |
+| Midnight Fane | Gallu Warmonger | Rain of Blood (8) |
+| Caverns beneath the Midnight Fane | Vavakia | Soul-Rending Breath (9) |
+
+#### Act IV
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Alushinyrra, Middle City | Cambion Defiler | Ki Shout (7) |
+| Alushinyrra, Middle City | Pathetic Quasit (witness the second form, defeat the final form) | **Boss** Prismatic Spray (7) |
+| Colyphyr Mines | Omox Cleanser | Slime (5) |
+| Colyphyr Mines | Minotaur Evocator | Waves of Ecstasy (7) |
+| Colyphyr Mines | Melazmera | **Boss** Melazmera's Breath (8) |
+
+#### Act V
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Bear’s Maw Shrine | Ghostly Fighter | Frightful Moan (3) |
+| The Enigma | Ancient Sorcerer Mummy | Waves of Exhaustion (7) |
+| The Enigma | Areshkagal Sphinx | Rift of Ruin (8) |
+| The Enigma | Areshkagal’s Master of Undead | Mass Hold Monster (9) |
+| Iz | Mythic Nalfeshnee | Horrid Wilting (8), Wail of the Banshee (9) |
+| Iz | Deskari | **Boss** Deskari's Breath (9) |
+
+#### Act VI
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| Threshold exterior | Desolating Nightcrawler | Burrow (8) |
+| Threshold exterior | Coloxus Dominator | Dominate Monster (9) |
+
+#### Random world-map encounters
+
+These enemies can appear while travelling on the world map. Look for the variant that uses the listed technique.
+
+| Area | Enemy | Technique (spell level) |
+|---|---|---|
+| World map | Painajai | Chain Spear (4) |
+| World map | Omox (leaping variant) | Liquid Leap (5) |
+| World map | Coloxus Defiler | Droning Wings (7) |
+
+**Standalone DLC 1, 2, 3 and 5** teach all five techniques of a spell level when you unlock it. Visiting the Midnight Isles during the main campaign uses the usual witness-and-win rules.
+
 ### Where to learn each technique and what it does
 
 Ordinary entries name an example enemy. You must see it actually use the technique. The **boss** entry at the end of each table requires the named encounter. The action column is the cost to cast the learned technique.
