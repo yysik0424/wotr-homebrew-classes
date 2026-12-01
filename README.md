@@ -16,7 +16,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 | 2 | [Phantom Blade](#phantom-blade) | Fighter | A guardian phantom adds force strikes to your melee attacks. In the development build, damage sharing is removed and fist damage grows from 1d4 at fighter level 3 to 2d6 at level 15, adding your Charisma modifier on each hit. | — |
 | 3 | [Blast Magus](#blast-magus) | Magus | Picks an element, fires blasts with Intelligence and detonates them through weapon hits | *KineticistElementsExpanded* (optional: 5 more elements) |
 | 4 | [Spellfist](#spellfist) | Brawler | Unarmed brawler who casts up to 6th-level magus spells from chosen schools | **BrawlerClassWrath** |
-| 5 | [Golemancer](#golemancer) | Alchemist | Builds a golem tank, changes its material, and later wears it | DLC 3 |
+| 5 | [Golemancer](#golemancer) | Alchemist | Commands a golem with selectable materials and up to four weapon-set slams | DLC 3 |
 | 6 | [Warlock](#warlock) | Witch | Unlimited patron blasts that build Overheat and call summons | — |
 | 7 | [Weapon-Spirit Shaman](#weapon-spirit-shaman) | Shaman | A floating spirit weapon fights on its own and borrows the magic of stored weapons | — |
 | 8 | [Bulwark Mage](#bulwark-mage) | Wizard | Full caster in heavy armor behind a tower shield that strikes back | — |
@@ -914,7 +914,9 @@ The reservoir is the same resource as the base game arcanist's arcane reservoir.
 
 ### Overview
 
-The Golemancer is an alchemist who builds a golem and sends it to the front. From level 1 you can call a wood golem to fight at your side, then dismiss it while travelling. Enemies near the deployed golem take a penalty on attacks against anyone else. At levels 5, 10 and 15 you pick a new material, which replaces the golem's look, size, immunities and special abilities wholesale. From level 5 you can also use Golem Overdrive, injecting a prepared extract into the golem to give it a school-based effect for a short time. From level 10 you can wear the golem as a swift action and tank in person, with the golem's hit points soaking damage before yours. You pay for it with fewer bombs per day, three opposition schools, and the loss of poison resistance, poison immunity and the cognatogens.
+**Development build 0.22.4-beta** — Golem Fusion at level 10 and Shared Immunity at level 20 have been removed. Loading an older save brings back a golem hidden by Fusion.
+
+The Golemancer is an alchemist who builds a golem and sends it to the front. From level 1 you can call a wood golem to fight at your side, then dismiss it while travelling. Enemies near the deployed golem take a penalty on attacks against anyone else. At levels 5, 10 and 15 you pick a new material, which replaces the golem's look, size, immunities and special abilities wholesale. From level 5 you can also use Golem Overdrive, injecting a prepared extract into the golem to give it a school-based effect for a short time. At levels 10, 15 and 20 the golem gains one more slam, each using its corresponding weapon set. You pay for it with fewer bombs per day, three opposition schools, and the loss of poison resistance, poison immunity and the cognatogens.
 
 ### What you give up
 
@@ -936,22 +938,23 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 |---|---|---|
 | 1 | Golemancer Opposition School ×3 | Pick three of abjuration, conjuration, divination, enchantment, evocation, illusion and necromancy (each school once). Extracts of those schools take two slots to prepare |
 | 1 | Halved Bombs | Bombs per day = (alchemist level + Intelligence modifier) ÷ 2, rounded down (minimum 0), plus any extra bombs from feats, equipment and mythic sources |
-| 1 | Golem | A wood golem companion. Hit Dice = alchemist level; construct. 10-ft taunting aura (−2 on attack rolls against targets other than the golem). Broken at 0 hit points, fully repaired by a successful rest |
+| 1 | Golem | A wood golem companion. Hit Dice = alchemist level; construct. 10-ft taunting aura (−2 on attack rolls against targets other than the golem). Broken at 0 hit points, rebuilt with Emergency Repair |
 | 1 | Golem Material — Wood | The golem's material for levels 1–4. Medium, one slam |
 | 1 | Emergency Repair | Standard action, spends one prepared extract. The golem regains max HP × (extract level × 10)% and is no longer broken |
 | 5 | Golem Material | Replace the material with stone, iron or brass |
 | 5 | Golem Overdrive | Spend one prepared extract as a swift action to gain its school effect for twice the extract level in rounds. |
 | 10 | Golem Material | Replace the material with gold, autumn or summer |
-| 10 | Golem Fusion | Swift-action toggle. Wear the golem: gain its shape, size, two slams, natural armor, DR and Strength, and take damage on the golem's hit points first |
+| 10 | Second slam | Strike once with weapon set 2’s effects |
 | 10, 15, 20 | Additional slams | Unlock the second, third and fourth slams and their corresponding weapon sets. |
 | 15 | Golem Material | Replace the material with adamantine, greater gold or mithral |
-| 20 | Shared Immunity | While fused, you also gain the current material's additional immunities (not the common construct immunities) |
+| 15 | Third slam | Strike once with weapon set 3’s effects |
+| 20 | Fourth slam | Strike once with weapon set 4’s effects |
 
 ### Abilities in detail
 
 #### Golem
 
-**Call Golem and Dismiss Golem** are available from level 1. Your golem waits until called. Call it to your side as a standard action, including during combat. Outside combat, send it away until you need it again. Both commands preserve the same companion, its current hit points, material, level and animal companion slot. Fusion, overdrive and mounted use must finish before calling or dismissing it.
+**Call Golem and Dismiss Golem** are available from level 1. Your golem waits until called. Call it to your side as a standard action, including during combat. Outside combat, send it away until you need it again. Both commands preserve the same companion, its current hit points, material, level and animal companion slot. Overdrive and mounted use must finish before calling or dismissing it.
 
 - **Gained**: level 1, automatically. The golem is a companion unit that occupies the animal companion slot and levels up with you (Hit Dice = alchemist level).
 - **Type**: construct. It has the common construct immunities (sleep, paralysis, fear, mind-affecting effects, poison and so on). Alchemical healing does not mend it. It does not have the base game wood golem's blanket spell immunity.
@@ -965,8 +968,8 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 | 15–19 | 3 | 1, 2, 3 |
 | 20 | 4 | 1, 2, 3, 4 |
 
-- **Taunting aura — Golem's Taunt**: enemies within 10 feet of the golem take a −2 penalty on attack rolls against targets other than the golem. Attacks against the golem itself are unpenalized. While fused, the aura moves to you.
-- **Broken**: a golem reduced to 0 hit points is broken. It stays down and cannot be fused with. Only two things bring it back: a successful rest (revived at full hit points) or Emergency Repair. An interrupted rest leaves it broken.
+- **Taunting aura — Golem's Taunt**: enemies within 10 feet of the golem take a −2 penalty on attack rolls against targets other than the golem. Attacks against the golem itself are unpenalized.
+- **Broken**: a golem reduced to 0 hit points is broken. It stays down. In **development build 0.22.4-beta**, Emergency Repair rebuilds it. Rest leaves its wounds and broken state intact.
 
 **Golem baseline table (before material ratios)**
 
@@ -1030,22 +1033,6 @@ Levels 15–20 — adamantine is Huge, the others Large:
 | 19 | 26 / 15 / 4d6 / 38 | 22 / 15 / 3d10 / 40 | 36 / 15 / 4d8 / 42 | 145 / 135 |
 | 20 | 28 / 15 / 3d10 / 40 | 24 / 15 / 5d6 / 42 | 39 / 15 / 6d6 / 44 | 150 / 140 |
 
-#### Golem Fusion
-
-- **Activation**: level 10, swift-action toggle. It can be turned on outside combat.
-- **Effect**: the golem disappears and you polymorph into the shape and size of your golem's current material.
-  - While fused you use the current material’s slam dice and the level-based attack count, with a minimum of two slams. Weapon sets empower the deployed golem.
-  - You gain the golem's natural armor and DR from the tables above (the DR is bypassed by the same material as the golem's).
-  - You gain a Strength bonus equal to the golem's Strength modifier (rounded up when the golem's Strength is odd). Examples: gold at level 10 (Str 33) gives +12 Strength; mithral at level 20 (Str 44) gives +17.
-  - The taunting aura moves to you.
-  - The material's special abilities (breath weapons, auras, prismatic surge, fast healing and so on) stay with the golem. The material's additional immunities are shared while fused only from level 20, through Shared Immunity.
-- **Shared hit points**: damage you take while fused is applied to the golem's hit points first. When they run out the fusion ends, the golem is broken, and the remaining damage hits you. If you end the fusion yourself, the golem returns with whatever hit points it has left.
-- **Unavailable while fused**: spells, extracts, bombs and mutagens. A mutagen you drank before fusing keeps working. Emergency Repair and Golem Overdrive can still be used.
-- **Cannot be turned on** while the golem is broken or missing, while the game is saving, or while you are already polymorphed by something else.
-- **Ends when** you turn it off, rest, save (including autosaves), change area, are polymorphed by an outside effect, die, or the golem runs out of hit points.
-- **Does not end when** you are stunned, paralyzed, dying or unconscious, or when combat ends.
-- If you level up or change material while fused, your form and numbers are updated to match.
-
 #### Emergency Repair
 
 - **Activation**: from level 1, standard action. It has six variants, one per extract level (1st–6th).
@@ -1056,11 +1043,11 @@ Levels 15–20 — adamantine is Huge, the others Large:
 |---|---|---|---|---|---|---|
 | Healing (of max HP) | 10% | 20% | 30% | 40% | 50% | 60% |
 
-- **Requirements**: the golem must be adjacent (5 feet). While fused, it repairs the worn golem regardless of distance. It cannot be used when there is nothing to repair (full hit points and not broken) or when you have no prepared extract of that level. **(Development build 0.17.49-beta)** Repair reports whether the golem is absent, changing fusion state, undamaged, out of reach, or missing a prepared extract.
+- **Requirements**: the golem must be adjacent (5 feet). It cannot be used when there is nothing to repair (full hit points and not broken) or when you have no prepared extract of that level. **(Development build 0.17.49-beta)** Repair reports whether the golem is absent, undamaged, out of reach, or missing a prepared extract.
 
 #### Golem Overdrive
 
-- **Activation**: from level 5, swift action. It has 54 variants, one per extract level (1st–6th) and school (the eight schools plus No School). It can be used outside combat and while fused.
+- **Activation**: from level 5, swift action. It has 54 variants, one per extract level (1st–6th) and school (the eight schools plus No School). It can be used outside combat.
 - **Cost**: one prepared, unspent extract of that level and school. A two-slot opposition-school extract counts as one. There is no separate limit on uses per day.
 - **Duration**: spent extract level × 2 rounds. The remaining duration keeps running after combat ends.
 
@@ -1083,8 +1070,7 @@ Levels 15–20 — adamantine is Huge, the others Large:
 | Evocation | Slams deal +2d6 electricity damage on a hit |
 | No School | No additional school effect |
 
-- **While fused** you receive the school effect. Starting or ending fusion during Overdrive transfers the effect between you and the golem.
-- **Cannot be used** while an overdrive is already running (the remaining duration cannot be overwritten or extended), while the golem is missing or broken, while the fusion is in the middle of changing, or when you have no prepared extract of that level and school.
+- **Cannot be used** while an overdrive is already running (the remaining duration cannot be overwritten or extended), while the golem is missing or broken, or when you have no prepared extract of that level and school.
 - **Ends when** the duration runs out, or at once if the golem is broken or lost. Repairing the golem afterwards does not bring the ended overdrive back.
 
 #### Halved Bombs
@@ -1097,14 +1083,6 @@ Levels 15–20 — adamantine is Huge, the others Large:
 
 - Chosen three times at level 1 from abjuration, conjuration, divination, enchantment, evocation, illusion and necromancy (transmutation is not an option). Each school can be picked once.
 - Extracts of a chosen school take two slots to prepare. They are not forbidden.
-
-#### Shared Immunity
-
-- Level 20, automatic. Only while fused, you share the current material's additional immunities:
-  - Adamantine: immunity to critical hits and to precision damage such as sneak attacks
-  - Greater Gold: immunity to confusion and petrification
-  - Mithral: immunity to electricity, evasion (no damage instead of half on a successful Reflex save)
-- The common construct immunities (sleep, paralysis, fear, mind-affecting, poison and so on) and the material's special abilities are not shared. Immunities you already have are left alone and are not removed when the fusion ends. The shared immunities themselves end with the fusion.
 
 ### Choices
 
@@ -1184,27 +1162,19 @@ Opposition schools apply only to your Golemancer extracts. They do not affect a 
 - **Bombs**: (alchemist level + Intelligence modifier) ÷ 2, rounded down, plus extra bombs from other sources, per day. Restored by resting, as in the base game.
 - **Emergency Repair**: no pool of its own. It spends prepared extracts of 1st–6th level, one per use.
 - **Golem Overdrive**: no pool of its own. Each use spends one prepared extract of 1st–6th level and lasts that level × 2 rounds. Only one overdrive can run at a time.
-- **Golem Fusion**: no uses per day and no duration. The practical resource is the golem's hit points.
-- **Golem hit points**: fully restored by a successful rest, which also revives a broken golem. Some materials add fast healing (adamantine 5, mithral 20).
+- **Golem hit points**: Emergency Repair consumes a prepared extract and restores 10/20/30/40/50/60% of maximum HP at extract levels 1 through 6, with no separate daily limit. Ordinary healing spells, potions and rest cannot restore its HP. Conjuration Overdrive (5), adamantine (5) and mithral (20) still grant fast healing.
 
 ### Compatibility and notes
-
-During overdrive, changing or losing a fusion form updates the master’s and golem’s limbs and school effects after the form change finishes.
 
 - **No animal companions**: the golem uses the animal companion slot. Combining it with a class or feature that grants an animal companion (druid, hunter and so on) leaves the golem non-functional and logs a conflict error in the mod log.
 - **Requires DLC 3.** The bundle skips Golemancer if the brass golem data is unavailable. The brass material uses the brass golem unit and model added by DLC 3 (The Treasure of the Midnight Isles). All other materials (wood, stone, iron, gold, autumn, summer, adamantine, greater gold, mithral) use base game golems. The cognatogen lockout also covers the Extra Discovery feat selection that ships with DLC 5 (The Lord of Nothing) content.
 - **Other mods**: if another mod moves or removes Poison Resistance at alchemist levels 2, 5 or 8 or Poison Immunity at level 10, this archetype is not created at all, rather than being created half-working. The golem's level is computed directly from your alchemist level, so mods that change animal companion levels do not affect it.
-- **Multiclassing and prestige classes**: the golem's Hit Dice and numbers, its slam count (normal and overdrive), the bomb base and the fusion numbers all read alchemist level only. Levels in other classes do not advance them.
+- **Multiclassing and prestige classes**: the golem's Hit Dice and numbers, its slam count (normal and overdrive), and base bomb uses all read alchemist level only. Levels in other classes do not advance them.
 - **Known limitations**
   - At level 1 with Intelligence 10–11 you may have 0 bombs per day.
   - The adamantine golem's Improved Critical (Slam): the base game feat's weapon type list does not include the golem's slam type, so its threat range is not increased at present.
   - Opposition schools cannot be undone once chosen (a full respec, which rebuilds the character, is the exception).
-  - The fusion ends whenever a save starts, including autosaves on area transitions and at the start of dialogues. Hit points, material and broken state are kept; you have to fuse again after loading.
-  - Respeccing while fused is not supported.
-  - Damage soaked by the golem is measured before the difficulty's damage multiplier is applied. On difficulties where that multiplier is not 1, the total taken by you and the golem differs from what you would have taken unfused.
-  - When combined with other mods' damage absorption or damage cap effects, the golem may take more than its share.
   - If the golem is removed entirely by something outside the mod, it does not reappear until the next area load or level-up.
-  - If the fusion ends while you are dominated or charmed, the golem may not return right away.
 
 </details>
 
