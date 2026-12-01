@@ -4177,34 +4177,98 @@ These blessings last **one round** on allies in range. They follow the deity’s
 <details>
 <summary><b>Singing Sword</b></summary>
 
-### Playing a Singing Sword
+### At a glance
 
-Available in development build **0.20.0-beta**. **Intelligence** is your primary ability score. You spontaneously cast skald spells up to 6th level. Intelligence determines your spell save DCs and bonus spell slots. Your dances also use Intelligence for combat maneuver checks against the opponent's combat maneuver defense (CMD). Ordinary weapon attacks use the ability scores appropriate to your weapon and feats.
+Available in development build **0.20.0-beta**. The Singing Sword is an Intelligence-based skald built around the Blade’s Offensive and Defensive Spins from *Baldur’s Gate II*. Strike a front-line foe to create an **opening**, then catch that foe and its neighbor in the same Whirlwind Slash next round. The opening spreads. On the third round you can choose whom to trip, and on the fourth whom to strike again.
 
-You retain personal damage reduction. Your dances replace Raging Song and the four performances, faster performance activation, rage power selections and Master Skald.
+| Character creation | What to expect |
+|---|---|
+| Base progression | d8 Hit Die, three-quarter base attack bonus, good Fortitude and Will saves. |
+| Ability scores | Intelligence sets your skald spell save DCs, grants bonus spell slots, and contributes to combat maneuver checks made by your dances. Ordinary melee attack and damage rolls use the ability scores appropriate to your weapon and feats. |
+| At level 1 | You learn both Offensive Spin and Defensive Spin. You can choose a dance again, so the two starting spins can carry you through all four movements. |
+| Features you keep | Skald weapon and armor proficiencies, Bardic Knowledge, and skald talents. Your personal damage reduction improves at levels 9, 14, and 19. |
 
-During combat, activate any learned dance as a swift action once per round. Every activation advances Prelude → Recitavtive → Aria → Finale, including repeated activations of the same dance. The active buff shows the dance and movement. Each movement's special effect applies once. After four rounds without a new activation or at combat end, the next dance starts at Prelude. Only Prelude spends a daily use. Levels 1, 5, 9, 13 and 17 grant one through five uses per day. At level 1 you can already complete all four movements with just the two starting dances.
+### What you give up
 
-| Level | Dance | Basic effect |
+| Skald level | Base feature | What changes |
 |---|---|---|
-| 1 | Offensive Spin | Double speed, +2 melee attack and damage, an extra attack on a full attack and maximized base melee weapon dice. Haste suppresses these benefits. |
-| 1 | Defensive Spin | You remain in place and gain a dodge bonus to AC equal to your skald level, up to +10. |
-| 3 | Whirlwind Dance | Whirlwind Slash is a standard action that strikes each foe in reach once, starting with the selected foe. |
-| 6 | Flowing Dance | After a melee hit on your turn, use Flowing Step once per round to move up to half speed without provoking. |
-| 10 | Riposte Dance | Spend an attack of opportunity to riposte when a foe in reach misses you in melee, once per round. |
-| 14 | Linebreaker Dance | Use Breaking Strike as a standard action. A hit deals damage and attempts a bull rush. |
+| 1 | Charisma-based spellbook and cantrips | You gain an Intelligence-based spellbook and cantrips with the same skald spell list and progression. |
+| 1, 6, 10, 14 | Raging Song and its four performances | Six personal dances take the place of Inspired Rage (1), Song of Strength (6), Dirge of Doom (10), and Song of the Fallen (14). |
+| 3, 6, 9, 12, 15, 18 | Rage power selections | You give up these selections. Your dances unlock automatically at the levels below. |
+| 7, 13, 20 | Faster performance activation and Master Skald | Dances take a swift action from level 1. At level 20 you still use all six dances across the same four movements. |
 
-### Movement effects
+### Dances and daily uses by level
 
-An opening belongs to the skald who made it. It carries across dance changes and expires with the sequence.
+A daily use buys **one new sequence**. A level 5 Singing Sword can open with Prelude twice per day. You can spend the second use after a Finale in the same fight or save it for the next encounter.
+
+| Skald level | New dance | Dances known | Sequences per day |
+|---:|---|---:|---:|
+| 1 | Offensive Spin, Defensive Spin | 2 | 1 |
+| 3 | Whirlwind Dance | 3 | 1 |
+| 5 | — | 3 | 2 |
+| 6 | Flowing Dance | 4 | 2 |
+| 9 | — | 4 | 3 |
+| 10 | Riposte Dance | 5 | 3 |
+| 13 | — | 5 | 4 |
+| 14 | Linebreaker Dance | 6 | 4 |
+| 17–20 | — | 6 | 5 |
+
+### Intelligence and spell progression
+
+You spontaneously cast the skald spells you learn at level-up. The figures below are before bonus slots from Intelligence. Read each row from 1st-level spells upward. For example, **4 / 3 / 1** at skald level 7 means four 1st-level casts, three 2nd-level casts, and one 3rd-level cast. Spell slots and daily dance sequences are separate resources.
+
+| Skald level | Highest spell level | Spells known | Base slots per day |
+|---:|---:|---|---|
+| 1 | 1st | 2 | 1 |
+| 4 | 2nd | 4 / 2 | 3 / 1 |
+| 7 | 3rd | 5 / 4 / 2 | 4 / 3 / 1 |
+| 10 | 4th | 5 / 5 / 4 / 2 | 5 / 4 / 3 / 1 |
+| 13 | 5th | 6 / 5 / 5 / 4 / 2 | 5 / 5 / 4 / 3 / 1 |
+| 16 | 6th | 6 / 6 / 5 / 5 / 4 / 2 | 5 / 5 / 5 / 4 / 3 / 1 |
+| 20 | 6th | 6 / 6 / 6 / 6 / 5 / 5 | 5 / 5 / 5 / 5 / 5 / 5 |
+
+Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Intelligence from 12 to 20 takes a 1st-level spell from DC 12 to DC 16. It also adds four points to dance checks for sunder armor, disarm, trip, overrun, dirty trick (entangle), and bull rush. When a dance calls for a weapon hit first, resolve the ordinary attack roll, then roll the Intelligence-based maneuver against the target’s combat maneuver defense (CMD).
+
+### How to start and sustain a sequence
+
+1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
+2. **Create an opening with that dance.** Offensive Spin asks you to land a melee hit. For Defensive Spin, an enemy only needs to attack you in melee. The skald who created an opening can use it after switching dances.
+3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitavtive → Aria → Finale, even if you choose the same dance again. Switching replaces the previous dance’s basic effect. Each movement’s extra effect triggers once when its condition is met.
+4. **Hold your current dance if you need its basic effect.** You have four rounds from activation to continue the sequence. If it expires or combat ends, the openings clear. Entering a dance after Finale starts a fresh Prelude and costs another daily use.
+
+### What each dance does
+
+| Dance | When and how to use it |
+|---|---|
+| Offensive Spin | Press a single foe. Gain double movement speed, +2 on melee attack and damage rolls, one extra attack on a full attack, and maximized base melee weapon dice. A 1d8 longsword deals 8 on its base die, while its separate 1d6 fire die is still rolled. Haste prevents you from entering this spin. |
+| Defensive Spin | Hold a position already within striking distance. You can attack while rooted and gain a dodge bonus to AC equal to your skald level, up to +10. That gives +6 AC at level 6 and +10 from level 10 onward. |
+| Whirlwind Dance | Use **Whirlwind Slash** as a standard action. Attack every foe within melee reach once, starting with the foe you select. Roll separately for each target. |
+| Flowing Dance | After you land a melee hit on your turn, use **Flowing Step** as a free action. Pick a point or foe and move up to half your speed without provoking, once per round. With a speed of 30 feet, an ordinary step reaches 15 feet. An Aria overrun directed at a marked foe can reach 30 feet. |
+| Riposte Dance | When a foe within reach misses you in melee, expend one available attack of opportunity to strike back immediately, once per round. If you open with this dance in Prelude, the first riposte preserves your opportunity attack. |
+| Linebreaker Dance | Use **Breaking Strike** as a standard action. A melee hit deals weapon damage, then attempts a bull rush. Even if the push fails, the hit still deals its damage. |
+
+### All 24 dance and movement effects
+
+Find the dance you want to enter down the left and the next movement across the top. If two foes have openings going into Finale, Whirlwind can strike both again. Defensive Spin lets you designate one of them and parry its next weapon hit.
 
 | Dance | Prelude | Recitavtive | Aria | Finale |
 |---|---|---|---|---|
-| Offensive | Mark the first foe hit | Hit a marked foe to add base weapon dice to the next dance's first hit | Sunder armor. The next dance's first hit on that foe pierces DR equal to half your skald level (minimum 1) | Roll another set of base weapon dice on a hit against a marked foe |
+| Offensive | Mark the first foe hit | Hit a marked foe to add base weapon dice to the next dance's first hit | On a melee hit against a marked foe, attempt to sunder its armor. The next dance's first hit on that foe pierces DR equal to half your skald level (minimum 1) | Roll another set of base weapon dice on a hit against a marked foe |
 | Defensive | Mark the first foe that attacks you in melee | Reduce the first physical damage from a marked foe by your skald level | Disarm a marked foe that misses you | Use Choose Opponent to parry a designated marked foe's first weapon hit |
-| Whirlwind | Mark up to two foes hit | Spread an opening to other foes hit by the same sweep | Halve the speed of marked foes hit for one round and attempt to trip one | Make a follow-up attack against up to two marked foes hit |
+| Whirlwind | Mark up to two foes hit | Spread an opening to other foes hit by the same sweep | Halve the speed of marked foes hit for one round and attempt to trip one, prioritizing the selected foe | Make a follow-up attack against up to two marked foes hit |
 | Flowing | Mark a foe in reach after the step | Step beside a marked foe to mark an adjacent foe | Double step distance toward a marked foe and attempt to overrun it. Failure stops you in front of it | Approach a marked foe and strike without having to land a hit first |
-| Riposte | First riposte costs no opportunity attack and marks on hit | Roll twice and take the better attack roll against a marked foe | Riposte against a marked foe that misses an ally. A riposte hit attempts to entangle a marked foe | Riposte before a marked foe resolves its melee attack against you |
+| Riposte | First riposte costs no opportunity attack and marks on hit | Roll twice and take the better attack roll against a marked foe | Riposte against a marked foe in reach that misses an ally in melee. A riposte hit attempts to entangle a marked foe | Riposte before a marked foe resolves its melee attack against you |
 | Linebreaker | Mark a foe hit by Breaking Strike | Push a marked foe an extra five feet | A marked foe you push loses opportunity attacks for one round | Attempt to trip a marked foe after pushing it |
+
+### Two fights, round by round
+
+| Round | Level 1 · Duel against an armed foe | Level 14 · Break up a three-foe front line |
+|---|---|---|
+| 1 · Prelude | Enter **Offensive Spin** and land a melee hit to mark the foe. This spends your only daily use. You still have access to all three remaining movements in this sequence. | Enter **Whirlwind Dance** and hit the two front foes with Whirlwind Slash to mark both. |
+| 2 · Recitavtive | Switch to **Defensive Spin** for +1 AC. Reduce the first physical damage that foe deals to you by 1. | Enter **Whirlwind Dance** again. Hit a marked foe and the third foe with the same slash to spread the opening to the third. |
+| 3 · Aria | Enter **Defensive Spin** again. If that foe misses you in melee while within your reach, attempt to disarm it. | Switch to **Linebreaker Dance** and use Breaking Strike on the third foe. If you hit and the bull rush succeeds, it loses its attacks of opportunity for one round. |
+| 4 · Finale | Switch to **Offensive Spin**. Your first melee hit against the marked foe rolls an extra set of base weapon dice. | Enter **Flowing Dance** and target a different marked foe with Flowing Step. With a clear path and enough movement, you can close and strike without first landing a hit. |
+
+**Finding a command.** Whirlwind Slash, Flowing Step, and Breaking Strike appear while their respective dance is active. **Choose Opponent** appears in Defensive Spin’s Finale and requires a foe you marked yourself. If you cannot start a new Prelude on a fresh round, check your remaining daily sequences.
 
 </details>
