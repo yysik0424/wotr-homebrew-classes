@@ -3969,9 +3969,9 @@ These are examples from the wizard list. Prepare the spells you want available b
 
 ### At a glance
 
-From development build 0.22.5-beta, a level 1 Divine Vessel can use scrolls on the cleric spell list without a Use Magic Device check. Clicking a spell in the expanded channel menu immediately saves that selection.
+In development build 0.22.17-beta, choose **Channel through a Spell** and click the destination. Fireball bursts at the selected point. Heal goes to the ally you click. Either spell releases your healing channel in the same action and grants common blessings to allies within 30 feet of you.
 
-This Charisma-based cleric can channel a Fireball into a group of enemies or send Heal to one injured ally with the Fire and Healing domains. Nearby allies receive the common blessings in either case.
+This Charisma-based cleric can use cleric scrolls without a Use Magic Device check from level 1. Fireball and Heal require the Fire and Healing domains, respectively.
 
 | At character creation | What matters |
 |---|---|
@@ -4018,7 +4018,7 @@ Tier 8 wards follow **your deity’s alignment axes**. A lawful good deity allow
 
 **At cleric level 11.** If you learned Prayer and Freedom of Movement, selecting Freedom of Movement delivers it and all six fixed spells to allies within 30 feet. To give them Prayer as well, switch the support selection to Prayer and channel a second time. Freedom of Movement keeps its original duration. You can add the Fire domain’s Fireball to either channel for a total cost of one use for that channel.
 
-Lower domain and greater spells share one extra slot. A support choice lasts until changed. A successful channel clears the extra slot. A spell present in both the basic bundle and the extra slot resolves once. Effects already on recipients keep their individual durations.
+Each channel can carry one extra spell. Your support spell and selected ward variants persist until changed. A spell present in both the basic bundle and the extra slot resolves once. Effects already on recipients keep their individual durations.
 
 ### Choosing a general support spell
 
@@ -4081,8 +4081,10 @@ Numbers indicate spell levels. Your deity and domain prerequisites determine whi
 ### How to channel
 
 1. Open **Choose Support Spell and Forms** to select one learned support spell. Switching from Prayer to Freedom of Movement changes the next channel. Set fixed spell variants separately. Changing Resist Energy to acid keeps your support selection. **Clear Support Spell** leaves the slot empty. Existing vessels start with their lowest-tier learned support spell selected.
-2. Use **Designate Channel Target** to mark an ally, enemy or point. A touch heal needs an ally within reach. A Fireball or summon uses its native area. Target yourself to clear the mark. Single-target allied healing then defaults to yourself and hostile spells prefer the nearest visible opponent in combat.
-3. Channel immediately or select one spell under **Prepare Channel Spell**. A normal or lower-domain channel costs **one use**. A greater channel costs **two uses**. The choice clears on successful delivery. If the target is invalid, change it or use **Clear Prepared Spell**.
+2. Open **Channel through a Spell**. Drag a favorite to the action bar or choose it from the menu. Choose **Channel Fireball (1)** and click the blast location, or **Channel Heal (1)** and click an ally. Your positive or negative healing channel releases with the spell. While aiming, a **Blessing** label marks nearby allies who will receive the common blessings. Cancel aiming to keep your action and channel uses.
+3. Use the regular healing or damage channel for a basic release. Lower domain spells cost **one use** and tier 7–9 spells cost **two uses**. Greater support spells such as Mass Heal reach allies around the caster.
+
+Existing hotbar slots and prepared spells still work. **Prepare Channel Spell in Advance** and **Designate Prepared Channel Target** apply to the next regular channel. A direct spell leaves that preparation available.
 
 | Spell type | Where it goes |
 |---|---|
