@@ -4199,7 +4199,9 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 ### How to start and sustain a sequence
 
-**PC action bar in development build 0.21.0-beta.** Selecting a Singing Sword shows all six dances in a row above the main action bar. Locked slots display their unlock level. A gold border marks the active dance, and the caption shows the current and next movements. In combat, click an available dance to enter it as a swift action.
+**PC dance bar (development build 0.22.18-beta).** Select a Singing Sword to see all six dances above the main action bar. Open the spell, ability, or item list, or expand a pinned spell’s variants, and the dance bar hides. Close the list and the bar returns when there is room clear of the action bar controls.
+
+In combat, click a learned dance to enter it as a swift action. Locked slots show their unlock level. The active slot marks your current dance, and the caption shows the current and next movements. **Uses 1/2** means you can start one more sequence out of two today. Only the opening movement, Prelude, spends a use.
 
 1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
 2. **Create an opening with that dance.** Offensive Spin asks you to land a melee hit. For Defensive Spin, an enemy only needs to attack you in melee. The skald who created an opening can use it after switching dances.
