@@ -4377,15 +4377,17 @@ In the **0.22.11-beta development build**, the Blue Mage is a Wisdom-based druid
 | 3 | 2 | 4 | 11 |
 | 5 | 3 | 6 | 16 |
 | 7 | 4 | 8 | 22 |
-| 9 | 5 | 10 | 29 |
-| 11 | 6 | 12 | 37 |
-| 13 | 7 | 14 | 42 |
+| 9 | 5 | 10 | 28 |
+| 11 | 6 | 12 | 36 |
+| 13 | 7 | 14 | 41 |
 | 15 | 8 | 16 | 49 |
 | 17 | 9 | 18 | 55 |
 
 Even levels add no new tier. At levels 17–20 you have two slots at each of nine spell levels, 18 in total. In the main campaign your known total depends on the encounters you have observed and won.
 
 ### Learning and preparing techniques
+
+**Existing grimoires in 0.22.14-beta.** An earned copy of Devarra’s breath moves from level 5 to level 8. Its old preparations are cleared. From druid level 15, prepare it in a level-8 slot and rest.
 
 Starting in development build **0.22.10-beta**, the main campaign shows the blue diamond only when a Blue Mage in the active party can observe the enemy. The protagonist or a companion can qualify. A companion waiting at camp does not count. **◆** means a party Blue Mage can still witness a new technique from that enemy. **◇** means all its learnable techniques have been witnessed and you can defeat it. Victory records the techniques. Enemies whose techniques are already known have no marker.
 
@@ -4440,7 +4442,7 @@ Learning opens before the tavern defense. The encounters below cover **13 distin
 | Area | Enemy | Technique (spell level) |
 |---|---|---|
 | Greengates | Gibrileth | Acid Tumor (3) |
-| Artisan’s Tower, Dragon Hunt | Devarra | **Boss** Devarra's Fiery Breath (5) |
+| Artisan’s Tower, Dragon Hunt | Devarra | **Boss** Devarra's Fiery Breath (8) |
 | Areelu’s Laboratory | Nalfeshnee | Unholy Nimbus (6) |
 | Ivory Sanctum | Cultist Evoker | Icy Prison (5) |
 | Ivory Sanctum | Jerribeth (if you fight her) | **Boss** Phantasmal Putrefaction (6) |
@@ -4489,9 +4491,9 @@ These enemies can appear while travelling on the world map. Look for the variant
 
 ### Where to learn each technique and what it does
 
-The **0.22.11-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
+The **0.22.14-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
 
-Ordinary entries name an example enemy. You must see it actually use the technique. The last entry in each table requires the named opponent. Casting time is the action the Blue Mage spends to use the learned technique. Durations per level use caster level. Instantaneous damage or healing is applied once. A dash in the ally column means the technique grants no buff or healing to allies.
+Ordinary entries name an example enemy. You must see it actually use the technique. Entries marked **Boss** require the named opponent. Casting time is the action the Blue Mage spends to use the learned technique. Durations per level use caster level. Instantaneous damage or healing is applied once. A dash in the ally column means the technique grants no buff or healing to allies.
 
 #### Spell level 1 · druid level 1
 
@@ -4521,7 +4523,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 | **Frightful Moan** | Ghost | Standard | Fear for 2d4 rounds | — | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
 | **Spores** | Vrock | Swift | Immediate damage, spores up to 10 rounds | — | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
 | **Haste** | Kalavakus | Standard | 1 round/level | Allies within 30 ft of yourself or the ally you select | Speed up allies and grant one extra main-hand attack when they make a full attack. |
-| **Acid Tumor** | Gibrileth | Swift | Instantaneous | — | Deal 2d6 acid on a direct hit and splash for 1d4 acid within 5 feet. Fits beside a standard action. |
+| **Acid Tumor** | Gibrileth | Swift | Instantaneous | — | A hit deals 2d6 acid. The splash on a miss deals 1d6 acid on a failed Reflex save. The targeting radius is 8 feet. |
 | **Curse of Weakness** | **Boss** · Jeslyn, Gray Garrison | Standard | Permanent until the curse is removed | — | A touch curse applies –6 to both Strength and Dexterity. Witness this specific curse variant from Jeslyn. |
 
 #### Spell level 4 · druid level 7
@@ -4544,8 +4546,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 | **Stunning Screech** | Vrock | Standard | 1 round | — | Non-demon enemies within 30 feet that fail Fortitude are stunned for one round. |
 | **Liquid Leap** | Omox | Swift | Instantaneous | — | Reposition with a swift Dimension Door. You can leave danger and still use your standard action. |
 | **Slime** | Omox | Standard | Immediate damage, nauseated or sickened for 1d6 rounds | — | Deal 1d6 bludgeoning and 3d6 acid on a hit. For 1d6 rounds the victim is nauseated on a failed Fortitude save, sickened on a success. |
-| **Icy Prison** | Cultist evoker | Standard | Up to 1 minute/level, ends if the ice is broken | — | Encases one creature in ice. A failed Reflex save paralyzes it, a success entangles it. The ice deals recurring cold damage. |
-| **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Instantaneous | — | Breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
+| **Icy Prison** | Cultist evoker | Standard | Up to 1 minute/level, ends if the ice is broken | — | The native single-target spell is level 5. Mass Icy Prison is a separate level-9 spell. A failed Reflex save paralyzes it, a success entangles it. The ice deals recurring cold damage. |
 
 #### Spell level 6 · druid level 11
 
@@ -4556,7 +4557,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 | **Mandragora Swarm** | Mandragora swarm | Standard | Immediate damage, nausea for 1 round. Two consecutive Fortitude saves cure the poison | — | Enemies within 5 feet take 5d6 slashing and 1d6 Strength damage. They save separately against nausea and mandragora poison (Fortitude). |
 | **Petrifying Ray** | Retriever | Swift | Permanent until petrification is removed | — | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
 | **Enslave Soul** | Kalavakus | Swift | Mark has no time limit. On a successful save, staggered for 1 round and immune for 24 hours | Self only (healing on a killing blow) | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
-| **Unholy Nimbus** | Nalfeshnee | Free | Triggers after 1 round, dazes for 1d10 rounds | Nimbus on self only | Form a nimbus around yourself. One round later, non-demon enemies within 60 feet must save against being dazed for 1d10 rounds (Will). |
+| **Unholy Nimbus** | Nalfeshnee | Free | Triggers after 1 round, dazes for 1d10 rounds | Nimbus on self only | Form a nimbus around yourself. One round later, non-demon creatures within 60 feet, including allies, must save against being dazed for 1d10 rounds (Will). |
 | **Hellfire Ray** | Prophet of Baphomet, minotaur priest | Standard | Instantaneous | — | Each ranged touch ray scales to 15d6. Half the damage is fire and half unholy, so fire resistance only helps against part of it. |
 | **Phantasmal Putrefaction** | **Boss** · Jerribeth, Ivory Sanctum | Standard | Up to 1 round/level, ends on a successful Will save or at combat end | — | The illusion deals 1d4 Wisdom damage. Further failed saves can put the victim to sleep. Bypassing Jerribeth’s fight also bypasses the casting opportunity. |
 
@@ -4580,13 +4581,14 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 | **Burrow** | Nightcrawler | Standard | 1 round | Self only | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
 | **Horrid Wilting** | Thanadaemon | Standard | Instantaneous | — | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
 | **Rift of Ruin** | Areshkagal sphinx | Standard | 1 round + 1 round/level | — | Open an extradimensional pit. Large or smaller creatures that fail Reflex can fall in. Place it across a narrow approach. |
-| **Melazmera's Breath** | **Boss** · Melazmera, Colyphyr Mines | Standard | Instantaneous | — | Deal 24d8 negative energy in a 50-foot cone, Reflex half. Witness her ordinary negative-energy breath. |
+| **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Instantaneous | — | Witness the breath and defeat Devarra in Act III to record it immediately. From druid level 15, breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
+| **Melazmera's Breath** | **Boss** · Melazmera, Colyphyr Mines | Standard | Instantaneous | — | Deal 24d8 negative energy in a 50-foot cone, Reflex half. Witness Melazmera herself use this 24d8 attack and win the fight. Her separate shadow breath does not teach it. |
 
 #### Spell level 9 · druid level 17
 
 | Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
 |---|---|---|---|---|---|
-| **Thundering Rage** | Khorramzadeh | Swift | Triggers after 1 round, then lasts 2d2 rounds | Self only | After a one-round delay, your electricity bypasses resistance and immunity for 2d2 rounds. Electricity spells and spell-like abilities gain Selective Spell. |
+| **Thundering Rage** | Khorramzadeh | Swift | Triggers after 1 round, then lasts 2d2 rounds | Self only | After a one-round delay, your electricity bypasses resistance and immunity for 2d2 rounds. Electricity spells and spell-like abilities gain Quicken Spell and Selective Spell. |
 | **Soul-Rending Breath** | Vavakia | Standard | Immediate damage, stagger for 1 round, Wisdom drain until restored | Self only (conditional healing) | A cone of soulfire deals 20d6 damage. Living creatures that fail the saves can also suffer Wisdom drain. |
 | **Dominate Monster** | Lilitu | Full-round | 1 round/level | — | Dominate one target on a failed Will save. The target can be a creature other than a humanoid. |
 | **Mass Hold Monster** | Gallu | Standard | Up to 1 round/level, repeat save each round | — | Hold living enemies within 30 feet of the target. Creatures that fail Will are paralyzed. |
@@ -4598,7 +4600,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 | Situation | Preparation and outcome |
 |---|---|
 | Facing the shadow demon in Market Square | Your Blue Mage can watch from behind an ally. Witness the claw attack, defeat the demon, then prepare Frost Claw before resting for a melee touch attack against a foe vulnerable to cold. |
-| Entering a dungeon with two level-5 slots | Prepare **Stunning Screech and Liquid Leap** if you expect to be surrounded. After one screech you still have one escape. If you need two large fire attacks, prepare **Devarra’s Fiery Breath in both slots**. |
+| Entering a dungeon with two level-5 slots | Prepare **Stunning Screech and Liquid Leap** if you expect to be surrounded. After one screech you still have one escape. |
 | Fighting a nightcrawler at druid level 15 | Witness Burrow and win, then prepare it in a level-8 slot. When enemies focus on you, spend a round underground. You also give up your own attacks and casting during that round. |
 | Recording a technique above your current tier | Victory writes it into the grimoire immediately. A level-7 entry becomes available to prepare at druid level 13. For a multiclass character, use druid level in the progression table. |
 
