@@ -4375,17 +4375,19 @@ In the **0.22.11-beta development build**, the Blue Mage is a Wisdom-based druid
 |---:|---:|---:|---:|
 | 1 | 1 | 2 | 5 |
 | 3 | 2 | 4 | 11 |
-| 5 | 3 | 6 | 16 |
+| 5 | 3 | 6 | 15 |
 | 7 | 4 | 8 | 22 |
 | 9 | 5 | 10 | 28 |
-| 11 | 6 | 12 | 36 |
-| 13 | 7 | 14 | 41 |
+| 11 | 6 | 12 | 37 |
+| 13 | 7 | 14 | 43 |
 | 15 | 8 | 16 | 49 |
 | 17 | 9 | 18 | 55 |
 
 Even levels add no new tier. At levels 17–20 you have two slots at each of nine spell levels, 18 in total. In the main campaign your known total depends on the encounters you have observed and won.
 
 ### Learning and preparing techniques
+
+**When you load an existing grimoire in 0.22.15-beta**, any of these techniques you have learned move to their new spell levels. Frightful Moan moves to level 4, Petrifying Ray and Rain of Blood to level 7, and Droning Wings and Burrow to level 6. Their old preparations are cleared. Prepare them in the new slots and rest to use them again. Saved metamagic combinations carry over if their new total spell level is 9 or lower.
 
 **Existing grimoires in 0.22.14-beta.** An earned copy of Devarra’s breath moves from level 5 to level 8. Its old preparations are cleared. From druid level 15, prepare it in a level-8 slot and rest.
 
@@ -4401,7 +4403,7 @@ In the **0.22.13-beta development build**, the Blue Mage must be in the active p
 
 **Main campaign location and boss spoilers follow.** Find your current act, then look for the area and enemy. The number beside each technique is its spell level. For example, if you see the Market Square vrock use level-5 Stunning Screech in Act I and win the fight, you can record it then and prepare it from druid level 9.
 
-Each technique has one example encounter here. Other enemies can teach ordinary techniques in other acts. A **Boss** or **Specific encounter** entry requires the named opponent to use it. Difficulty and combat conditions affect which actions enemies take.
+These tables list example encounters by location. The tables for each spell level below give a source creature for all 55 techniques. Other enemies can teach ordinary techniques in other acts. A **Boss** or **Specific encounter** entry requires the named opponent to use it. Difficulty and combat conditions affect which actions enemies take.
 
 #### Prologue and first Gray Garrison visit
 
@@ -4433,7 +4435,7 @@ Learning opens before the tavern defense. The encounters below cover **13 distin
 | Caves beneath Leper’s Smile | Derakni | Drone (4) |
 | Drezen Citadel | Cultist Evoker | Scorching Ray (2) |
 | Drezen Citadel | Kalavakus | Haste (3), Enslave Soul (6) |
-| Drezen Citadel, first level | Retriever (Daring or higher) | Petrifying Ray (6) |
+| Drezen Citadel, first level | Retriever (Daring or higher) | Petrifying Ray (7) |
 | Drezen Citadel prison | Prophet of Baphomet | Hellfire Ray (6) |
 | Drezen Citadel | Staunton Vhane | **Boss** Aspect of War (4) |
 
@@ -4446,7 +4448,7 @@ Learning opens before the tavern defense. The encounters below cover **13 distin
 | Areelu’s Laboratory | Nalfeshnee | Unholy Nimbus (6) |
 | Ivory Sanctum | Cultist Evoker | Icy Prison (5) |
 | Ivory Sanctum | Jerribeth (if you fight her) | **Boss** Phantasmal Putrefaction (6) |
-| Midnight Fane | Gallu Warmonger | Rain of Blood (8) |
+| Midnight Fane | Gallu Warmonger | Rain of Blood (7) |
 | Caverns beneath the Midnight Fane | Vavakia | Soul-Rending Breath (9) |
 
 #### Act IV
@@ -4463,7 +4465,7 @@ Learning opens before the tavern defense. The encounters below cover **13 distin
 
 | Area | Enemy | Technique (spell level) |
 |---|---|---|
-| Bear’s Maw Shrine | Ghostly Fighter | Frightful Moan (3) |
+| Bear’s Maw Shrine | Ghostly Fighter | Frightful Moan (4) |
 | The Enigma | Ancient Sorcerer Mummy | Waves of Exhaustion (7) |
 | The Enigma | Areshkagal Sphinx | Rift of Ruin (8) |
 | The Enigma | Areshkagal’s Master of Undead | Mass Hold Monster (9) |
@@ -4474,7 +4476,7 @@ Learning opens before the tavern defense. The encounters below cover **13 distin
 
 | Area | Enemy | Technique (spell level) |
 |---|---|---|
-| Threshold exterior | Desolating Nightcrawler | Burrow (8) |
+| Threshold exterior | Desolating Nightcrawler | Burrow (6) |
 | Threshold exterior | Coloxus Dominator | Dominate Monster (9) |
 
 #### Random world-map encounters
@@ -4485,13 +4487,13 @@ These enemies can appear while travelling on the world map. Look for the variant
 |---|---|---|
 | World map | Painajai | Chain Spear (4) |
 | World map | Omox (leaping variant) | Liquid Leap (5) |
-| World map | Coloxus Defiler | Droning Wings (7) |
+| World map | Coloxus Defiler | Droning Wings (6) |
 
 **Standalone DLC 1, 2, 3 and 5** teach all techniques of a spell level when you unlock it. Visiting the Midnight Isles during the main campaign uses the usual witness-and-win rules.
 
 ### Where to learn each technique and what it does
 
-The **0.22.14-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
+The **0.22.15-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
 
 Ordinary entries name an example enemy. You must see it actually use the technique. Entries marked **Boss** require the named opponent. Casting time is the action the Blue Mage spends to use the learned technique. Durations per level use caster level. Instantaneous damage or healing is applied once. A dash in the ally column means the technique grants no buff or healing to allies.
 
@@ -4520,7 +4522,6 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 | Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
 |---|---|---|---|---|---|
-| **Frightful Moan** | Ghost | Standard | Fear for 2d4 rounds | — | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
 | **Spores** | Vrock | Swift | Immediate damage, spores up to 10 rounds | — | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
 | **Haste** | Kalavakus | Standard | 1 round/level | Allies within 30 ft of yourself or the ally you select | Speed up allies and grant one extra main-hand attack when they make a full attack. |
 | **Acid Tumor** | Gibrileth | Swift | Instantaneous | — | A hit deals 2d6 acid. The splash on a miss deals 1d6 acid on a failed Reflex save. The targeting radius is 8 feet. |
@@ -4530,6 +4531,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 | Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
 |---|---|---|---|---|---|
+| **Frightful Moan** | Ghost | Standard | Fear for 2d4 rounds | — | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
 | **Clinging Corrosion** | Rift drake | Standard | Immediate damage, slow for 1d4 rounds | — | Enemies within 15 feet of the chosen point take 5d10 acid and are slowed for 1d4 rounds. A Reflex save halves damage and prevents the slow. |
 | **Chain Spear** | Painajai | Standard | Immediate damage, prone until the target stands | — | Hurl a chained spear. On a hit, attempt a trip maneuver against the target. |
 | **Natural Invisibility** | Will-o’-wisp | Move | Up to 1 minute, ends on attack | Self only | Turn invisible for one minute or until you attack. Its move action leaves your standard action available. |
@@ -4552,10 +4554,11 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 | Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
 |---|---|---|---|---|---|
+| **Burrow** | Nightcrawler | Standard | 1 round | Self only | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
+| **Droning Wings** | Coloxus | Standard | Slow and sonic immunity for 6 rounds | Sonic immunity on self only | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
 | **Temporal Strike** | Bythos | Standard | 1d4 rounds | — | An enemy within touch range that fails a Fortitude save is frozen in time for 1d4 rounds. It cannot act or be targeted. |
 | **Subsonic Hum** | Carnivorous crystal, when its aura triggers a Fortitude save | Standard | Stun for 1 round, immunity for 24 hours on a successful save | — | Pulse once. Enemies within 60 feet must save against Fortitude or be stunned for one round. Success grants immunity to this caster’s hum for 24 hours. |
 | **Mandragora Swarm** | Mandragora swarm | Standard | Immediate damage, nausea for 1 round. Two consecutive Fortitude saves cure the poison | — | Enemies within 5 feet take 5d6 slashing and 1d6 Strength damage. They save separately against nausea and mandragora poison (Fortitude). |
-| **Petrifying Ray** | Retriever | Swift | Permanent until petrification is removed | — | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
 | **Enslave Soul** | Kalavakus | Swift | Mark has no time limit. On a successful save, staggered for 1 round and immune for 24 hours | Self only (healing on a killing blow) | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
 | **Unholy Nimbus** | Nalfeshnee | Free | Triggers after 1 round, dazes for 1d10 rounds | Nimbus on self only | Form a nimbus around yourself. One round later, non-demon creatures within 60 feet, including allies, must save against being dazed for 1d10 rounds (Will). |
 | **Hellfire Ray** | Prophet of Baphomet, minotaur priest | Standard | Instantaneous | — | Each ranged touch ray scales to 15d6. Half the damage is fire and half unholy, so fire resistance only helps against part of it. |
@@ -4565,7 +4568,8 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 | Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
 |---|---|---|---|---|---|
-| **Droning Wings** | Coloxus | Standard | Slow and sonic immunity for 6 rounds | Sonic immunity on self only | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
+| **Rain of Blood** | Gallu | Standard | Immediate damage, bleeding and stagger until healed | — | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
+| **Petrifying Ray** | Retriever | Swift | Permanent until petrification is removed | — | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
 | **Waves of Exhaustion** | Ghostly guard spellcaster | Standard | Until exhaustion is removed or the target rests | — | Exhaust living creatures in a cone. The condition does not stack on an already exhausted target. |
 | **Ki Shout** | Cambion defiler | Standard | Immediate damage, stun for 1 round | — | Deal 1d6 sonic per caster level, up to 20d6, and stun for one round. Fortitude halves damage and prevents the stun. |
 | **Waves of Ecstasy** | Cambion cleric | Standard | 1 round/level, stunned the first round. On a successful save, staggered for only 1 round | — | On a failed Will save targets are stunned for one round, then staggered. A successful save still staggers them for the first round. |
@@ -4577,8 +4581,6 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 |---|---|---|---|---|---|
 | **Body Takeover** | Gluttonous bhoga swarm taking over a corpse | Standard | Up to 1 round/level or until the summoned body is destroyed | Caster only (possession) | Enter a temporary copy of a fallen enemy. The allied summon fights in your place until destroyed or until one round per caster level has elapsed. |
 | **Empower Corruption** | Savamelekh | Standard | 1 round/level | Self and allies within 60 ft of the caster | For one round per caster level, allies within 60 feet gain +4 profane to all ability scores, +4 natural armor, DR 10/– and immunity to exhaustion. |
-| **Rain of Blood** | Gallu | Standard | Immediate damage, bleeding and stagger until healed | — | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
-| **Burrow** | Nightcrawler | Standard | 1 round | Self only | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
 | **Horrid Wilting** | Thanadaemon | Standard | Instantaneous | — | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
 | **Rift of Ruin** | Areshkagal sphinx | Standard | 1 round + 1 round/level | — | Open an extradimensional pit. Large or smaller creatures that fail Reflex can fall in. Place it across a narrow approach. |
 | **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Instantaneous | — | Witness the breath and defeat Devarra in Act III to record it immediately. From druid level 15, breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
@@ -4601,7 +4603,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 |---|---|
 | Facing the shadow demon in Market Square | Your Blue Mage can watch from behind an ally. Witness the claw attack, defeat the demon, then prepare Frost Claw before resting for a melee touch attack against a foe vulnerable to cold. |
 | Entering a dungeon with two level-5 slots | Prepare **Stunning Screech and Liquid Leap** if you expect to be surrounded. After one screech you still have one escape. |
-| Fighting a nightcrawler at druid level 15 | Witness Burrow and win, then prepare it in a level-8 slot. When enemies focus on you, spend a round underground. You also give up your own attacks and casting during that round. |
+| After learning Burrow from a nightcrawler | From druid level 11, prepare Burrow in a level-6 slot and rest. When enemies focus on you, spend a round underground. You also give up your own attacks and casting during that round. |
 | Recording a technique above your current tier | Victory writes it into the grimoire immediately. A level-7 entry becomes available to prepare at druid level 13. For a multiclass character, use druid level in the progression table. |
 
 **Existing grimoires.** Previously learned Magic Missile becomes Swarm Gnaw, Cause Fear becomes Dretch Stench, Burning Hands becomes Armor Rend, and Judgment of Protection becomes Frost Claw. Prepared slots keep their ready or spent state.
