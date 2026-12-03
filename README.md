@@ -10,35 +10,37 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 
 ## The classes
 
+The table describes class rules in the 0.22.11-beta development build. The public installer linked above is 0.22.3-beta.
+
 | No | Archetype | Base class | What it does | Needs |
 |---|---|---|---|---|
 | 1 | [Pack Warden](#pack-warden) | Hunter | Auxiliaries join at levels 7 and 13. In development build 0.19.11-beta, two of five pack aspects can be active from hunter level 15. | — |
-| 2 | [Phantom Blade](#phantom-blade) | Fighter | A guardian phantom adds force strikes to your melee attacks. In the development build, damage sharing is removed and fist damage grows from 1d4 at fighter level 3 to 2d6 at level 15, adding your Charisma modifier on each hit. | — |
-| 3 | [Blast Magus](#blast-magus) | Magus | Picks an element, fires blasts with Intelligence and detonates them through weapon hits | *KineticistElementsExpanded* (optional: 5 more elements) |
-| 4 | [Spellfist](#spellfist) | Brawler | Unarmed brawler who casts up to 6th-level magus spells from chosen schools | **BrawlerClassWrath** |
-| 5 | [Golemancer](#golemancer) | Alchemist | Commands a golem with selectable materials and up to four weapon-set slams | DLC 3 |
+| 2 | [Phantom Blade](#phantom-blade) | Fighter | From level 3 the guardian phantom follows melee hits with force punches. At level 10, activate Independent Phantom Strike as a swift action to let the phantom attempt a touch attack even when you miss. | — |
+| 3 | [Blast Magus](#blast-magus) | Magus | Fire unlimited Intelligence-based ranged blasts. From level 4, spend three arcane pool points to load a blast onto your next melee weapon hit. | *KineticistElementsExpanded* (optional: 5 more elements) |
+| 4 | [Spellfist](#spellfist) | Brawler | Cast magus spells from three chosen schools. From level 2, deliver touch spells through an unarmed flurry. Spend reservoir points to quicken your own spells. | **BrawlerClassWrath** |
+| 5 | [Golemancer](#golemancer) | Alchemist | Call a golem to hold the front line. Its weapon sets feed two, three and four slams at levels 10, 15 and 20. Spend a prepared extract to repair a broken golem. | DLC 3 |
 | 6 | [Warlock](#warlock) | Witch | Unlimited patron blasts that build Overheat and call summons | — |
-| 7 | [Weapon-Spirit Shaman](#weapon-spirit-shaman) | Shaman | A floating spirit weapon fights on its own and borrows the magic of stored weapons | — |
-| 8 | [Bulwark Mage](#bulwark-mage) | Wizard | Full caster in heavy armor behind a tower shield that strikes back | — |
-| 9 | [Chaos Warrior](#chaos-warrior) | Warpriest | Rages, mutates at random (claws, fangs and more), drives enemies mad with stacking pain, and casts one spell as a swift action while raging each combat | — |
+| 7 | [Weapon-Spirit Shaman](#weapon-spirit-shaman) | Shaman | Your spirit weapon acts independently. From level 5, Spirit Possession lets you draw on its power. The action bar shows whether Possession is active. | — |
+| 8 | [Bulwark Mage](#bulwark-mage) | Wizard | Cast wizard spells through 9th level in heavy armor with a tower shield. Rebuke an incoming melee attack. From level 10, Storm deals a fixed 10d6 force damage per enemy and can push up to 9 feet. | — |
+| 9 | [Chaos Warrior](#chaos-warrior) | Warpriest | Roll mutations on entering rage. At levels 1, 6, 11 and 16 the number of rolls rises from 2–5 to 3–6, 4–8 and 5–10. Different harmful mutations can occur together. | — |
 | 10 | [Chimera Monk](#chimera-monk) | Monk | Reshapes the body with a new mutation every two levels | **DarkCodex** |
 | 11 | [Oathbound Revenant](#oathbound-revenant) | Paladin | An undead paladin whose smites knit the body back together | — |
-| 12 | [Shadow Sorcerer](#shadow-sorcerer) | Sorcerer | Toggle a shadow to echo the first eligible spell each round. The echo costs one extra slot of the same level. With one slot left, only the original fires | — |
-| 13 | [Grey Seer](#grey-seer) | Arcanist | Alternate spells and weapon hits against one foe, or spend 1 reservoir point to combine them. The development build also lets an off-hand quarterstaff release a stored spell on a melee hit. | — |
-| 14 | [Blood Berserker](#blood-berserker) | Bloodrager | Use a blood chain to reel in prey or pull yourself to a larger foe. Bloodrage coats your melee weapons, and their extra blood damage doubles on criticals from level 13. | — |
-| 15 | [Sorrow Inquisitor](#sorrow-inquisitor) | Inquisitor | Lift afflictions from allies into a lead rosary and sentence a foe to bear them. Returning one to its source raises its save DC, and from level 16 each bead that takes effect deals divine damage. | — |
-| 16 | [Spiritsteel](#spiritsteel) | Barbarian | Inscribe a new trait on one ancestral weapon every even level. Its spirit joins your rage, helps you flank and lends Wisdom to maneuvers such as trip. | — |
-| 17 | [Dream Thief](#dream-thief) | Rogue | Put enemies to sleep with Desna’s starknife, cross the battlefield through dreams and wake them with a critical hit. Spend starlight on sleep, a sudden strike or divine weapon damage. | — |
-| 18 | [Deathdealer](#deathdealer) | Slayer | Read a studied foe’s actions to riposte, trip a moving enemy or interrupt a spell. Intelligence improves reactions, and nine personal arcane abilities help you prepare for the fight. | — |
+| 12 | [Shadow Sorcerer](#shadow-sorcerer) | Sorcerer | Follow the Shadow Plane bloodline. The first eligible spell of the round and its echo each spend a slot of the same level. With one slot left, only the original fires. | — |
+| 13 | [Grey Seer](#grey-seer) | Arcanist | Trade arcanist exploits for sword and staff training. Spend reservoir points to link a spell and a strike or to store a spell in your staff for delivery on a hit. | — |
+| 14 | [Blood Berserker](#blood-berserker) | Bloodrager | Add blood damage to melee hits during bloodrage. From level 10, load a touch spell into your chain and check which spell is loaded on the action bar. | — |
+| 15 | [Sorrow Inquisitor](#sorrow-inquisitor) | Inquisitor | Spend a standard action to remove conditions such as paralysis or domination from an ally within 30 feet. The rosary holds two, three, four and five afflictions at levels 5, 10, 15 and 20. | — |
+| 16 | [Spiritsteel](#spiritsteel) | Barbarian | Choose a bonded weapon feature at each even level. Spending the first five picks on different elements adds 2d6 per element on each hit from level 10, for a total of 10d6 before resistances. | — |
+| 17 | [Dream Thief](#dream-thief) | Rogue | Strike sleeping targets with a starknife. From level 8, Lulling Aura lowers enemies’ saves against sleep within 30 feet. Switching it off stops the aura. | — |
+| 18 | [Deathdealer](#deathdealer) | Slayer | Gain reactions to a studied target’s attacks, movement and casting at levels 2, 6 and 10. Toggle each separately. They share one reaction per round. | — |
 | 19 | [Falconer](#falconer) | Ranger | Send a hawk to open a shot for your bow while an animal companion drives prey into its path. From level 8, the hawk can dive automatically after your weapon attack. | — |
-| 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Study the power of a prophecy whose message you never learned. Cast divine spells with Intelligence and reserve two divine casts per unlocked tier for arcane research. Inscribe four spells and prepare two per tier. | — |
+| 20 | [Prophecy Breaker](#prophecy-breaker) | Oracle | Cast divine spells with Intelligence. Permanently choose four wizard spells at each arcane research tier. Those four share two spontaneous casts per rest. | — |
 | 21 | [Hell Rider](#hell-rider) | Cavalier | Charge on a nightmare to concentrate devil strikes, or plant a standard to hit several foes. Wield Charisma-based Hellfire Ray, Greater Command, Firebrand and Overwhelming Presence. | — |
-| 22 | [Mana Shifter](#mana-shifter) | Shifter | Development build 0.18.0-beta. Learn five magical beast aspects and four metamorphic techniques for natural attacks. | Shifter DLC |
+| 22 | [Mana Shifter](#mana-shifter) | Shifter | Use partial magical beast aspects and mana to enhance natural attacks. Full transformation opens at level 10 and grants the chosen beast’s attacks and special abilities. | Shifter DLC |
 | 23 | [Spellscribe](#spellscribe) | Bard | Development build 0.19.12-beta. Prepare and cast like an arcanist, gaining 9th-level spells at bard level 18. Combat Transcription spends a shared daily use. | — |
-| 24 | [Divine Vessel](#divine-vessel) | Cleric | Development build 0.19.2-beta. Channel up to six fixed spells and one support spell to allies. Add one lower domain or greater spell. | — |
-| 25 | [Singing Sword](#singing-sword) | Skald | Development build 0.21.0-beta. Cast skald spells with Intelligence and chain six dances into four movements. Use Intelligence for each dance’s combat maneuver. | — |
-| 26 | [Elemental Avatar](#elemental-avatar) | Kineticist | Development build 0.21.0-beta. Channel your first element with Charisma and assume its spirit form. At level 20 your elder form lasts until dismissed. | Kineticist Elements Expanded for Wood, Void and Aether |
-| 27 | [Blue Mage](#blue-mage) | Druid | Development build 0.22.0-beta. Trade wild shape to record enemy techniques and prepare two blue slots at each spell level. | — |
+| 24 | [Divine Vessel](#divine-vessel) | Cleric | Deliver support buffs to allies within 30 feet in place of a normal spellbook. Base uses per rest equal 3 + cleric level + Charisma modifier (minimum one). An upper-domain spell costs two uses. | — |
+| 25 | [Singing Sword](#singing-sword) | Skald | Cast skald spells with Intelligence and link six sword dances through four phrases. The second phrase is Recitative. From level 10, the preceding dance lingers for two rounds. | — |
+| 26 | [Elemental Avatar](#elemental-avatar) | Kineticist | Use Charisma for elemental powers and take the form of your first element. The action bar shows the active form. At level 20 you can maintain elder form. | Kineticist Elements Expanded for Wood, Void and Aether |
+| 27 | [Blue Mage](#blue-mage) | Druid | Trade wild shape to learn up to 55 enemy techniques. An active party Blue Mage can spot potential teachers and prepare two blue slots per spell level. | — |
 
 Full details for every archetype (what is removed, what is gained at each level, every choice) are in [Class details](#class-details) below.
 
@@ -4296,7 +4298,7 @@ Each set of four numbers gives **Strength / Dexterity / Constitution / natural a
 
 For example, fire form blocks fireball's fire damage while leaving you susceptible to electricity. Poison immunity prevents incoming poison effects. Form immunities end on dismissal or expiration. Protection from equipment or other spells follows its own duration.
 
-**Comparison across 27 classes (0.22.2-beta).** At pure class level 20, assuming six four-round encounters per rest, the avatar ranks 10th overall (previously 11th). Elder form helps it keep acting through stun and paralysis and survive critical hits and sneak attacks. Its ranks for single-target burst (14th), ability use between rests (16th) and sustained damage (8th) are unchanged.
+**Comparison across 27 classes (0.22.11-beta development build).** At pure class level 20, assuming six four-round encounters per rest, the avatar ranks 10th overall. Elder form helps it keep acting through stun and paralysis and withstand sneak attacks. It ranks 14th for single-target burst, 16th for uses between rests and 8th for sustained damage without spending resources.
 
 ### Which burn costs change in elemental form?
 
@@ -4360,7 +4362,7 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 
 ### Learning and preparing techniques
 
-Starting in development build **0.22.10-beta**, a blue diamond appears beside the health bar of a visible enemy in combat. **◆** means a party Blue Mage can still witness a new technique from that enemy. **◇** means all its learnable techniques have been witnessed and you can defeat it. Victory records the techniques. Enemies whose techniques are already known have no marker.
+Starting in development build **0.22.10-beta**, the main campaign shows the blue diamond only when a Blue Mage in the active party can observe the enemy. The protagonist or a companion can qualify. A companion waiting at camp does not count. **◆** means a party Blue Mage can still witness a new technique from that enemy. **◇** means all its learnable techniques have been witnessed and you can defeat it. Victory records the techniques. Enemies whose techniques are already known have no marker.
 
 1. **Witness the cast after your first arrival at Defender’s Heart.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
