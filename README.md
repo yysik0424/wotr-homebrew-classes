@@ -4360,6 +4360,8 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 
 ### Learning and preparing techniques
 
+Starting in development build **0.22.10-beta**, a blue diamond appears beside the health bar of a visible enemy in combat. **◆** means a party Blue Mage can still witness a new technique from that enemy. **◇** means all its learnable techniques have been witnessed and you can defeat it. Victory records the techniques. Enemies whose techniques are already known have no marker.
+
 1. **Witness the cast after your first arrival at Defender’s Heart.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
 3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
