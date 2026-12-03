@@ -1186,6 +1186,7 @@ Kept: patron selection (including patron spells), familiar, simple weapon profic
 | 1 | Heat | +1 each time a blast hits (maximum 9). When combat ends half of it remains (rounded down); a full rest resets it to 0. Heat that remains can also be spent outside combat |
 | 1 | Heat Summoning I–IX | Swift action. Spend N Heat to summon one tier N creature of your group (N cannot exceed your highest spell level). Lasts 1 round per witch level. At 9 Heat the highest tier is summoned automatically, for free |
 | 1 | Charisma cantrips | The Stigmatized Witch's Charisma-based cantrips |
+| 1, 3, 5, 9, 11, 13, 17, 19 | Blast Forms and Infusions | From development build 0.22.12-beta, learn one form or substance infusion at each of these levels. Spend current Heat when you fire. |
 | 2 | Group Ward I | Resistance 5 to your group's element (Star: +1 deflection bonus to AC) |
 | 4 | Warlock Augment Summoning | Grants the Augment Summoning feat — your summons gain +4 Strength and Constitution |
 | 6 | Blast Reach | Your blast reaches medium range |
@@ -1214,7 +1215,7 @@ The patron you choose at level 1 decides your group (see the table under "Choice
 - Range: close; medium from level 6.
 - Damage: (1 + (witch level − 1) / 2)d6 of your group's element + half your Charisma modifier (rounded down).
 - Spell resistance applies.
-- No resource cost.
+- With the substance infusion off, you can fire the basic ray at 0 Heat.
 
 | Witch level | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1224,14 +1225,25 @@ The patron you choose at level 1 decides your group (see the table under "Choice
 
 In development build 0.22.12-beta, choose one form or substance infusion at witch levels 1, 3, 5, 9, 11, 13, 17, and 19. Cast a learned form from the action bar. Toggle one learned substance to combine it with your ordinary ray, Double Blast, or a form. All patrons share the selection and retain their own blast damage type.
 
-| First available pick | Techniques and Heat cost per cast |
-|---|---|
-| 1 | Extended Range Blast 1, Fan Blast 1, Dazzling Infusion 1 |
-| 5 | Entangling Infusion 2, Magnetic Infusion 2 |
-| 9 | Torrent Blast 2, Synaptic Infusion 2, Flash Infusion 3 |
-| 11 | Unraveling Infusion 3 |
+| First available pick | Technique | Heat per cast | Effect |
+|---|---|---:|---|
+| 1 | Extended Range Blast | 1 | Fire a single ranged touch ray at long range. It generates Heat on a hit. |
+| 1 | Fan Blast | 1 | Deal damage in a 15-foot cone. A successful Reflex save halves the damage. |
+| 1 | Dazzling Infusion | 1 | Dazzle a target that fails its Will save. |
+| 5 | Entangling Infusion | 2 | Entangle a target that fails its Reflex save. A target already entangled by this infusion cannot move if it fails again. |
+| 5 | Magnetic Infusion | 2 | Magnetize the target, reducing its AC against metal weapons by 4. |
+| 9 | Torrent Blast | 2 | Deal damage in a 30-foot line. A successful Reflex save halves the damage. |
+| 9 | Synaptic Infusion | 2 | Stagger a target for 1 round on a failed Will save. |
+| 9 | Flash Infusion | 3 | Blind a target that fails its Will save. |
+| 11 | Unraveling Infusion | 3 | Attempt to dispel one magical effect on the target. |
 
-At launch, pay the full combined base cost from **current Heat once per cast**, including on a miss or a spell resistance failure. Fan and Torrent allow a Reflex save for half damage. Rays with an attack roll generate Heat on hit. Double Blast still gains Heat for each hit and applies the substance at most once to the same target per cast. With the substance off, the basic ray and Double Blast cost zero Heat. Warlocks receive no Gather Power, cost reduction, or ability score increases from stored Heat. Existing warlocks can recover missed picks at their next level-up or through retraining.
+Switching on a substance infusion costs no Heat. When you fire, pay the combined cost of the form and substance from **current Heat once per cast**. If you have too little Heat, choose a cheaper combination or turn the infusion off to use the basic ray or Double Blast. A miss or a spell resistance failure still costs the full amount.
+
+Each ray that hits generates Heat. For example, firing Double Blast with Dazzling Infusion at 3 Heat takes you to 2 before either ray hits. Two ordinary hits leave you at 4 Heat, one hit leaves you at 3, and two misses leave you at 2. Each target can receive the substance effect at most once per cast. Fan and Torrent generate no Heat, regardless of how many targets they hit.
+
+Entangling, Magnetic, and Synaptic Infusion require the blast to deal damage to the target. Dazzling, Flash, and Unraveling Infusion can still attempt their effects when a damage roll resolves for 0 damage.
+
+Building or spending Heat costs no hit points and does not reduce maximum hit points. Warlocks receive no Gather Power, cost reduction, or ability score increases from stored Heat. Existing warlocks can recover missed picks at their next level-up or through retraining.
 
 #### Double Blast
 
@@ -1328,7 +1340,7 @@ Cells that use a DLC unit: only Abyss III (Abrikandilu). The other 53 cells use 
 
 | Resource | Maximum | Gained by | Reduced / reset |
 |---|---|---|---|
-| Heat | 9 | +1 per blast hit (+2 on a confirmed critical hit from level 12) | Halved (rounded down) when combat ends, 0 after a completed rest, 0 on an automatic summon |
+| Heat | 9 | +1 per ray hit (+2 on a confirmed critical hit from level 12) | Manual summons cost Heat equal to their tier. In development build 0.22.12-beta, firing a form or substance costs their combined Heat once. Combat end halves Heat (rounded down). A completed rest or automatic summon resets it to 0. |
 
 - Heat left over after combat persists outside combat and can be spent on Heat Summoning.
 
@@ -1363,7 +1375,7 @@ Select the Warlock option to advance your Charisma-based Stigmatized Witch book,
 - Blast dice, caster level, summon duration and the Star group's spell resistance count witch levels only. Levels in other classes add nothing.
 
 **Known limitations**
-- The Storm group's blast deals no damage to demons, which are immune to electricity (Heat still builds).
+- A Storm ray that hits a demon with electricity immunity still generates Heat even though it deals no damage.
 - Tier IX of the Hell, Storm and Death groups is a creature of the same rank as tier VIII; in exchange it gains Patron's Favor (+4 Strength and Constitution a second time; +4 Strength and Charisma for the Death group's Graveknight).
 - Fey tiers III and IV summon the same creature (Medium Water Elemental).
 - Version 0.9.1-beta and earlier did not record pending automatic summons. Heat already lost in an older save cannot be recovered.
