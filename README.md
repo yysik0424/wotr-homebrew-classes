@@ -4389,6 +4389,8 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 
 Starting in development build **0.22.10-beta**, the main campaign shows the blue diamond only when a Blue Mage in the active party can observe the enemy. The protagonist or a companion can qualify. A companion waiting at camp does not count. **◆** means a party Blue Mage can still witness a new technique from that enemy. **◇** means all its learnable techniques have been witnessed and you can defeat it. Victory records the techniques. Enemies whose techniques are already known have no marker.
 
+In the **0.22.13-beta development build**, the Blue Mage must be in the active party both when witnessing the technique and when victory is recorded in the main campaign. Bringing a Blue Mage along later does not grant techniques from earlier battles.
+
 1. **Witness the cast after your first arrival at Defender’s Heart.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
 3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
@@ -4489,107 +4491,107 @@ These enemies can appear while travelling on the world map. Look for the variant
 
 The **0.22.11-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
 
-Ordinary entries name an example enemy. You must see it actually use the technique. The last entry in each table requires the named opponent. The action column is the cost to cast the learned technique.
+Ordinary entries name an example enemy. You must see it actually use the technique. The last entry in each table requires the named opponent. Casting time is the action the Blue Mage spends to use the learned technique. Durations per level use caster level. Instantaneous damage or healing is applied once. A dash in the ally column means the technique grants no buff or healing to allies.
 
 #### Spell level 1 · druid level 1
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Acid Spit** | Spitting giant centipede in a Kenabres fissure encounter | Standard | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
-| **Swarm Gnaw** | Rat swarm’s swarm attack | Standard | Deal 1d6 piercing damage to each enemy within 5 feet of you, without an attack roll. |
-| **Dretch Stench** | A dretch releasing its stinking cloud | Standard | Enemies within 10 feet of you must save against Fortitude or become sickened for one round (–2 to attacks, weapon damage, saves and skill checks). |
-| **Abrikandilu Armor Rend** | An abrikandilu attempting Sunder Armor | Standard | Attempt to sunder an adjacent foe’s armor using caster level and Wisdom. Success removes its armor bonus for one round, plus one round per 5 by which the check exceeds its CMD. |
-| **Shadow Demon's Frost Claw** | **Specific encounter** · Shadow demon in Market Square | Standard | A melee touch hit deals 1d4 slashing and 1d4 cold damage. To learn it, witness a claw attack, even a miss. Its bite does not count. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Acid Spit** | Spitting giant centipede in a Kenabres fissure encounter | Standard | Instantaneous | — | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
+| **Swarm Gnaw** | Rat swarm’s swarm attack | Standard | Instantaneous | — | Deal 1d6 piercing damage to each enemy within 5 feet of you, without an attack roll. |
+| **Dretch Stench** | A dretch releasing its stinking cloud | Standard | 1 round | — | Enemies within 10 feet of you must save against Fortitude or become sickened for one round (–2 to attacks, weapon damage, saves and skill checks). |
+| **Abrikandilu Armor Rend** | An abrikandilu attempting Sunder Armor | Standard | 1 round, +1 per 5 above the target’s CMD | — | Attempt to sunder an adjacent foe’s armor using caster level and Wisdom. Success removes its armor bonus for one round, plus one round per 5 by which the check exceeds its CMD. |
+| **Shadow Demon's Frost Claw** | **Specific encounter** · Shadow demon in Market Square | Standard | Instantaneous | — | A melee touch hit deals 1d4 slashing and 1d4 cold damage. To learn it, witness a claw attack, even a miss. Its bite does not count. |
 
 #### Spell level 2 · druid level 3
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Adhesive Entanglement** | Chest mimic, when its hit triggers the adhesive save | Standard | Entangle an enemy within touch range for up to one minute. A Reflex save avoids the effect and the target saves again each round to escape. |
-| **Fiery Breath** | Brimorak | Standard | Deal 5d6 fire in a 20-foot line. Aim down a narrow approach. |
-| **Abandon Flesh** | Vermlek | Swift | Heal yourself for 2d6+3. Your prepared slot pays for the healing without a vermlek’s flesh armor. |
-| **Mirror Image** | Vrock | Standard | Create 1d4 images plus one per three caster levels, up to eight. An attack roll can strike an image. |
-| **Scorching Ray** | Cultist evoker | Standard | Each ray requires a ranged touch attack and deals 4d6 fire. Gain additional rays at caster levels 7 and 11. |
-| **Boneshaker** | **Boss** · Faxon, Tower of Estrod | Standard | Rattle a living creature’s skeleton for 3d6 damage plus 1d6 per two caster levels. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Adhesive Entanglement** | Chest mimic, when its hit triggers the adhesive save | Standard | Up to 1 minute, repeat save each round | — | Entangle an enemy within touch range for up to one minute. A Reflex save avoids the effect and the target saves again each round to escape. |
+| **Fiery Breath** | Brimorak | Standard | Instantaneous | — | Deal 5d6 fire in a 20-foot line. Aim down a narrow approach. |
+| **Abandon Flesh** | Vermlek | Swift | Instantaneous | Self only (healing) | Heal yourself for 2d6+3. Your prepared slot pays for the healing without a vermlek’s flesh armor. |
+| **Mirror Image** | Vrock | Standard | 1 minute/level or until all images are lost | Self only | Create 1d4 images plus one per three caster levels, up to eight. An attack roll can strike an image. |
+| **Scorching Ray** | Cultist evoker | Standard | Instantaneous | — | Each ray requires a ranged touch attack and deals 4d6 fire. Gain additional rays at caster levels 7 and 11. |
+| **Boneshaker** | **Boss** · Faxon, Tower of Estrod | Standard | Instantaneous | — | Rattle a living creature’s skeleton for 3d6 damage plus 1d6 per two caster levels. |
 
 #### Spell level 3 · druid level 5
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Frightful Moan** | Ghost | Standard | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
-| **Spores** | Vrock | Swift | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
-| **Haste** | Kalavakus | Standard | Speed up allies and grant one extra main-hand attack when they make a full attack. |
-| **Acid Tumor** | Gibrileth | Swift | Deal 2d6 acid on a direct hit and splash for 1d4 acid within 5 feet. Fits beside a standard action. |
-| **Curse of Weakness** | **Boss** · Jeslyn, Gray Garrison | Standard | A touch curse applies –6 to both Strength and Dexterity. Witness this specific curse variant from Jeslyn. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Frightful Moan** | Ghost | Standard | Fear for 2d4 rounds | — | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
+| **Spores** | Vrock | Swift | Immediate damage, spores up to 10 rounds | — | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
+| **Haste** | Kalavakus | Standard | 1 round/level | Allies within 30 ft of yourself or the ally you select | Speed up allies and grant one extra main-hand attack when they make a full attack. |
+| **Acid Tumor** | Gibrileth | Swift | Instantaneous | — | Deal 2d6 acid on a direct hit and splash for 1d4 acid within 5 feet. Fits beside a standard action. |
+| **Curse of Weakness** | **Boss** · Jeslyn, Gray Garrison | Standard | Permanent until the curse is removed | — | A touch curse applies –6 to both Strength and Dexterity. Witness this specific curse variant from Jeslyn. |
 
 #### Spell level 4 · druid level 7
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Clinging Corrosion** | Rift drake | Standard | Enemies within 15 feet of the chosen point take 5d10 acid and are slowed for 1d4 rounds. A Reflex save halves damage and prevents the slow. |
-| **Chain Spear** | Painajai | Standard | Hurl a chained spear. On a hit, attempt a trip maneuver against the target. |
-| **Natural Invisibility** | Will-o’-wisp | Move | Turn invisible for one minute or until you attack. Its move action leaves your standard action available. |
-| **Drone** | Derakni | Move | Non-demon enemies within 30 feet must save against confusion for 1d4 rounds (Will). |
-| **Enervation** | Nabasu | Standard | A ranged touch hit gives a living target 1d4 temporary negative levels. |
-| **Aspect of War** | **Boss** · Staunton Vhane, Drezen | Swift | For one round gain +5 base attack bonus, DR 10/– and relief from armor and encumbrance speed penalties. Use before a full attack. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Clinging Corrosion** | Rift drake | Standard | Immediate damage, slow for 1d4 rounds | — | Enemies within 15 feet of the chosen point take 5d10 acid and are slowed for 1d4 rounds. A Reflex save halves damage and prevents the slow. |
+| **Chain Spear** | Painajai | Standard | Immediate damage, prone until the target stands | — | Hurl a chained spear. On a hit, attempt a trip maneuver against the target. |
+| **Natural Invisibility** | Will-o’-wisp | Move | Up to 1 minute, ends on attack | Self only | Turn invisible for one minute or until you attack. Its move action leaves your standard action available. |
+| **Drone** | Derakni | Move | Confusion for 1d4 rounds, immunity for 24 hours on a successful save | — | Non-demon enemies within 30 feet must save against confusion for 1d4 rounds (Will). |
+| **Enervation** | Nabasu | Standard | Negative levels for 1 hour/level (max 15 hours), undead temporary HP for 1 hour | Undead caster (temporary HP) | A ranged touch hit gives a living target 1d4 temporary negative levels. |
+| **Aspect of War** | **Boss** · Staunton Vhane, Drezen | Swift | 1 round | Self only | For one round gain +5 base attack bonus, DR 10/– and relief from armor and encumbrance speed penalties. Use before a full attack. |
 
 #### Spell level 5 · druid level 9
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Stunning Glance** | Nymph | Standard | One enemy at close range must save against Fortitude or be stunned for 2d4 rounds. |
-| **Crystal Ray** | Wild Hunt scout | Swift | A ranged touch hit deals 3d6 force damage. A failed Fortitude save blinds the target until combat ends. |
-| **Stunning Screech** | Vrock | Standard | Non-demon enemies within 30 feet that fail Fortitude are stunned for one round. |
-| **Liquid Leap** | Omox | Swift | Reposition with a swift Dimension Door. You can leave danger and still use your standard action. |
-| **Slime** | Omox | Standard | Deal 1d6 bludgeoning and 3d6 acid on a hit. For 1d6 rounds the victim is nauseated on a failed Fortitude save, sickened on a success. |
-| **Icy Prison** | Cultist evoker | Standard | Encases one creature in ice. A failed Reflex save paralyzes it, a success entangles it. The ice deals recurring cold damage. |
-| **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Stunning Glance** | Nymph | Standard | 2d4 rounds | — | One enemy at close range must save against Fortitude or be stunned for 2d4 rounds. |
+| **Crystal Ray** | Wild Hunt scout | Swift | Immediate damage, blindness until combat ends | — | A ranged touch hit deals 3d6 force damage. A failed Fortitude save blinds the target until combat ends. |
+| **Stunning Screech** | Vrock | Standard | 1 round | — | Non-demon enemies within 30 feet that fail Fortitude are stunned for one round. |
+| **Liquid Leap** | Omox | Swift | Instantaneous | — | Reposition with a swift Dimension Door. You can leave danger and still use your standard action. |
+| **Slime** | Omox | Standard | Immediate damage, nauseated or sickened for 1d6 rounds | — | Deal 1d6 bludgeoning and 3d6 acid on a hit. For 1d6 rounds the victim is nauseated on a failed Fortitude save, sickened on a success. |
+| **Icy Prison** | Cultist evoker | Standard | Up to 1 minute/level, ends if the ice is broken | — | Encases one creature in ice. A failed Reflex save paralyzes it, a success entangles it. The ice deals recurring cold damage. |
+| **Devarra's Fiery Breath** | **Boss** · Devarra, Dragon Hunt | Standard | Instantaneous | — | Breathe 20d10 fire in a 50-foot cone. Reflex halves the damage. |
 
 #### Spell level 6 · druid level 11
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Temporal Strike** | Bythos | Standard | An enemy within touch range that fails a Fortitude save is frozen in time for 1d4 rounds. It cannot act or be targeted. |
-| **Subsonic Hum** | Carnivorous crystal, when its aura triggers a Fortitude save | Standard | Pulse once. Enemies within 60 feet must save against Fortitude or be stunned for one round. Success grants immunity to this caster’s hum for 24 hours. |
-| **Mandragora Swarm** | Mandragora swarm | Standard | Enemies within 5 feet take 5d6 slashing and 1d6 Strength damage. They save separately against nausea and mandragora poison (Fortitude). |
-| **Petrifying Ray** | Retriever | Swift | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
-| **Enslave Soul** | Kalavakus | Swift | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
-| **Unholy Nimbus** | Nalfeshnee | Free | Form a nimbus around yourself. One round later, non-demon enemies within 60 feet must save against being dazed for 1d10 rounds (Will). |
-| **Hellfire Ray** | Prophet of Baphomet, minotaur priest | Standard | Each ranged touch ray scales to 15d6. Half the damage is fire and half unholy, so fire resistance only helps against part of it. |
-| **Phantasmal Putrefaction** | **Boss** · Jerribeth, Ivory Sanctum | Standard | The illusion deals 1d4 Wisdom damage. Further failed saves can put the victim to sleep. Bypassing Jerribeth’s fight also bypasses the casting opportunity. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Temporal Strike** | Bythos | Standard | 1d4 rounds | — | An enemy within touch range that fails a Fortitude save is frozen in time for 1d4 rounds. It cannot act or be targeted. |
+| **Subsonic Hum** | Carnivorous crystal, when its aura triggers a Fortitude save | Standard | Stun for 1 round, immunity for 24 hours on a successful save | — | Pulse once. Enemies within 60 feet must save against Fortitude or be stunned for one round. Success grants immunity to this caster’s hum for 24 hours. |
+| **Mandragora Swarm** | Mandragora swarm | Standard | Immediate damage, nausea for 1 round. Two consecutive Fortitude saves cure the poison | — | Enemies within 5 feet take 5d6 slashing and 1d6 Strength damage. They save separately against nausea and mandragora poison (Fortitude). |
+| **Petrifying Ray** | Retriever | Swift | Permanent until petrification is removed | — | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
+| **Enslave Soul** | Kalavakus | Swift | Mark has no time limit. On a successful save, staggered for 1 round and immune for 24 hours | Self only (healing on a killing blow) | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
+| **Unholy Nimbus** | Nalfeshnee | Free | Triggers after 1 round, dazes for 1d10 rounds | Nimbus on self only | Form a nimbus around yourself. One round later, non-demon enemies within 60 feet must save against being dazed for 1d10 rounds (Will). |
+| **Hellfire Ray** | Prophet of Baphomet, minotaur priest | Standard | Instantaneous | — | Each ranged touch ray scales to 15d6. Half the damage is fire and half unholy, so fire resistance only helps against part of it. |
+| **Phantasmal Putrefaction** | **Boss** · Jerribeth, Ivory Sanctum | Standard | Up to 1 round/level, ends on a successful Will save or at combat end | — | The illusion deals 1d4 Wisdom damage. Further failed saves can put the victim to sleep. Bypassing Jerribeth’s fight also bypasses the casting opportunity. |
 
 #### Spell level 7 · druid level 13
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Droning Wings** | Coloxus | Standard | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
-| **Waves of Exhaustion** | Ghostly guard spellcaster | Standard | Exhaust living creatures in a cone. The condition does not stack on an already exhausted target. |
-| **Ki Shout** | Cambion defiler | Standard | Deal 1d6 sonic per caster level, up to 20d6, and stun for one round. Fortitude halves damage and prevents the stun. |
-| **Waves of Ecstasy** | Cambion cleric | Standard | On a failed Will save targets are stunned for one round, then staggered. A successful save still staggers them for the first round. |
-| **Prismatic Spray** | **Boss** · Pathetic Quasit, Alushinyrra | Standard | A cone assigns random ray effects to each creature. Witness the second form cast it and defeat the final form to complete the entry. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Droning Wings** | Coloxus | Standard | Slow and sonic immunity for 6 rounds | Sonic immunity on self only | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
+| **Waves of Exhaustion** | Ghostly guard spellcaster | Standard | Until exhaustion is removed or the target rests | — | Exhaust living creatures in a cone. The condition does not stack on an already exhausted target. |
+| **Ki Shout** | Cambion defiler | Standard | Immediate damage, stun for 1 round | — | Deal 1d6 sonic per caster level, up to 20d6, and stun for one round. Fortitude halves damage and prevents the stun. |
+| **Waves of Ecstasy** | Cambion cleric | Standard | 1 round/level, stunned the first round. On a successful save, staggered for only 1 round | — | On a failed Will save targets are stunned for one round, then staggered. A successful save still staggers them for the first round. |
+| **Prismatic Spray** | **Boss** · Pathetic Quasit, Alushinyrra | Standard | Immediate damage. Blindness for 2d4 rounds, poison up to 6 rounds, polymorph or insanity until removed | — | A cone assigns random ray effects to each creature. Witness the second form cast it and defeat the final form to complete the entry. |
 
 #### Spell level 8 · druid level 15
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Body Takeover** | Gluttonous bhoga swarm taking over a corpse | Standard | Enter a temporary copy of a fallen enemy. The allied summon fights in your place until destroyed or until one round per caster level has elapsed. |
-| **Empower Corruption** | Savamelekh | Standard | For one round per caster level, allies within 60 feet gain +4 profane to all ability scores, +4 natural armor, DR 10/– and immunity to exhaustion. |
-| **Rain of Blood** | Gallu | Standard | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
-| **Burrow** | Nightcrawler | Standard | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
-| **Horrid Wilting** | Thanadaemon | Standard | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
-| **Rift of Ruin** | Areshkagal sphinx | Standard | Open an extradimensional pit. Large or smaller creatures that fail Reflex can fall in. Place it across a narrow approach. |
-| **Melazmera's Breath** | **Boss** · Melazmera, Colyphyr Mines | Standard | Deal 24d8 negative energy in a 50-foot cone, Reflex half. Witness her ordinary negative-energy breath. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Body Takeover** | Gluttonous bhoga swarm taking over a corpse | Standard | Up to 1 round/level or until the summoned body is destroyed | Caster only (possession) | Enter a temporary copy of a fallen enemy. The allied summon fights in your place until destroyed or until one round per caster level has elapsed. |
+| **Empower Corruption** | Savamelekh | Standard | 1 round/level | Self and allies within 60 ft of the caster | For one round per caster level, allies within 60 feet gain +4 profane to all ability scores, +4 natural armor, DR 10/– and immunity to exhaustion. |
+| **Rain of Blood** | Gallu | Standard | Immediate damage, bleeding and stagger until healed | — | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
+| **Burrow** | Nightcrawler | Standard | 1 round | Self only | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
+| **Horrid Wilting** | Thanadaemon | Standard | Instantaneous | — | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
+| **Rift of Ruin** | Areshkagal sphinx | Standard | 1 round + 1 round/level | — | Open an extradimensional pit. Large or smaller creatures that fail Reflex can fall in. Place it across a narrow approach. |
+| **Melazmera's Breath** | **Boss** · Melazmera, Colyphyr Mines | Standard | Instantaneous | — | Deal 24d8 negative energy in a 50-foot cone, Reflex half. Witness her ordinary negative-energy breath. |
 
 #### Spell level 9 · druid level 17
 
-| Technique | Example source | Action | What it does |
-|---|---|---|---|
-| **Thundering Rage** | Khorramzadeh | Swift | After a one-round delay, your electricity bypasses resistance and immunity for 2d2 rounds. Electricity spells and spell-like abilities gain Selective Spell. |
-| **Soul-Rending Breath** | Vavakia | Standard | A cone of soulfire deals 20d6 damage. Living creatures that fail the saves can also suffer Wisdom drain. |
-| **Dominate Monster** | Lilitu | Standard | Dominate one target on a failed Will save. The target can be a creature other than a humanoid. |
-| **Mass Hold Monster** | Gallu | Standard | Hold living enemies within 30 feet of the target. Creatures that fail Will are paralyzed. |
-| **Wail of the Banshee** | Mythic nalfeshnee shaman | Standard | A killing scream deals 10 damage per caster level to affected creatures. Prepare it for a cluster of nearby enemies. |
-| **Deskari's Breath** | **Boss** · Deskari, Iz in Act V | Standard | Deal 10d10 acid in a 120-foot line. Fortitude halves damage. Failure also exposes the victim to venom and plague. This encounter precedes the final chapter. |
+| Technique | Example source | Casting time | Duration | Allies who benefit | What it does |
+|---|---|---|---|---|---|
+| **Thundering Rage** | Khorramzadeh | Swift | Triggers after 1 round, then lasts 2d2 rounds | Self only | After a one-round delay, your electricity bypasses resistance and immunity for 2d2 rounds. Electricity spells and spell-like abilities gain Selective Spell. |
+| **Soul-Rending Breath** | Vavakia | Standard | Immediate damage, stagger for 1 round, Wisdom drain until restored | Self only (conditional healing) | A cone of soulfire deals 20d6 damage. Living creatures that fail the saves can also suffer Wisdom drain. |
+| **Dominate Monster** | Lilitu | Full-round | 1 round/level | — | Dominate one target on a failed Will save. The target can be a creature other than a humanoid. |
+| **Mass Hold Monster** | Gallu | Standard | Up to 1 round/level, repeat save each round | — | Hold living enemies within 30 feet of the target. Creatures that fail Will are paralyzed. |
+| **Wail of the Banshee** | Mythic nalfeshnee shaman | Standard | Instantaneous | — | A killing scream deals 10 damage per caster level to affected creatures. Prepare it for a cluster of nearby enemies. |
+| **Deskari's Breath** | **Boss** · Deskari, Iz in Act V | Standard | Immediate damage, poison for 2d3 rounds, infestation up to 1 day | — | Deal 10d10 acid in a 120-foot line. Fortitude halves damage. Failure also exposes the victim to venom and plague. This encounter precedes the final chapter. |
 
 ### Rest and combat examples
 
