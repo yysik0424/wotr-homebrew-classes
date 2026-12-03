@@ -45,7 +45,9 @@ namespace BlastMagus
             if (strike == null || strike.RequiredResource != native.RequiredResource)
                 throw new InvalidOperationException("Blast Strike and Arcane Accuracy must use the same arcane pool");
             if (strike.ResourceCostDecreasingFacts == null) strike.ResourceCostDecreasingFacts = new List<BlueprintUnitFactReference>();
-            if (!strike.ResourceCostDecreasingFacts.Any(f => f.Guid == id))
+            // The engine subtracts one point per matching list entry. Repeated sync must not add extra discounts.
+            int existingDiscount = strike.ResourceCostDecreasingFacts.Count(f => f.Guid == id);
+            for (int point = existingDiscount; point < strike.Amount; point++)
                 strike.ResourceCostDecreasingFacts.Add(Ref<BlueprintUnitFactReference>(LimitlessArcanePool));
         }
     }

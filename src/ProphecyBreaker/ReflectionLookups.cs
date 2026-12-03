@@ -16,6 +16,7 @@ namespace ProphecyBreaker
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook","m_SpellList"),
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook","m_SpellsPerDay"),
             F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook","m_SpellSlots"),
+            F("Kingmaker.Blueprints.Classes.Spells.BlueprintSpellbook","m_SpellsKnown"),
             F("Kingmaker.Designers.Mechanics.Facts.AddSpellbook","m_Spellbook"),
             F("Kingmaker.Designers.Mechanics.Facts.AddSpellbook","m_CasterLevel"),
             F("Kingmaker.UnitLogic.Mechanics.Components.ContextRankConfig","m_BaseValueType"),

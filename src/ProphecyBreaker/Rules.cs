@@ -6,7 +6,7 @@ namespace ProphecyBreaker
 {
     internal static class Rules
     {
-        // Four inscriptions and two preparations/shared casts per tier, per the confirmed design.
+        // Four permanent wizard spells share two daily casts at each unlocked tier.
         internal const int Capacity = 4, Slots = 2, HighestTier = 9;
         // Native ArcanistSpellSlots unlocks the first tier at 1 and the remaining tiers at 4, 6, ..., 18.
         internal static int MaxTier(int oracleLevel) => oracleLevel < 1 ? 0 : Math.Min(HighestTier, Math.Max(1, oracleLevel / 2));

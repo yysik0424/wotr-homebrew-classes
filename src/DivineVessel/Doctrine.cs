@@ -244,7 +244,11 @@ namespace DivineVessel
             if (!string.IsNullOrEmpty(memory?.UpperRoot))
             {
                 var extra = PreparedEntry(caster, memory, maximum, DomainsOf(caster));
-                if (extra != null) payload.Add((extra.Leaves.First(l => l.AssetGuid.ToString() == memory.UpperLeaf), extra.Tier, memory.LowerDomain));
+                if (extra != null)
+                {
+                    var leaf = extra.Leaves.First(l => l.AssetGuid.ToString() == memory.UpperLeaf);
+                    payload.Add((leaf, extra.Tier, memory.LowerDomain && !Delivery.SharesDomainBuff(leaf)));
+                }
             }
             // Preserve the party-wide cast if the chosen domain spell duplicates a common blessing.
             return payload.GroupBy(item => Canonical(item.spell).AssetGuid)

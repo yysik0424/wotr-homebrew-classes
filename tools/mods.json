@@ -260,7 +260,6 @@
                                   "HarmonyLib.Harmony::PatchAll",
                                   "UnityModManagerNet.UnityModManager/ModEntry::OnUpdate",
                                   "Golemancer.GolemMaster::Tick",
-                                  "Golemancer.Fusion::Tick",
                                   "Golemancer.Blueprints::BuildAll"
                               ]
     },

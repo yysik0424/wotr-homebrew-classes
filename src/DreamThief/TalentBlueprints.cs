@@ -165,6 +165,7 @@ namespace DreamThief
                 Blueprints.Name(toggle,"Aura",original.Icon);
                 SetField(toggle,"m_Buff", Ref<BlueprintBuffReference>(aura.AssetGuid.ToString()));
                 toggle.ActivationType = AbilityActivationType.Immediately;
+                toggle.DeactivateImmediately = true;
                 toggle.DeactivateIfOwnerDisabled = true;
                 SetField(toggle,"m_ActivateWithUnitCommand",UnitCommand.CommandType.Free);
             });

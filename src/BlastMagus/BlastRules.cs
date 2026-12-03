@@ -12,8 +12,8 @@ namespace BlastMagus
     {
         // 설계 §4.4: 블라스트 강타(Blast Strike) 4레벨 해금
         public const int BlastStrikeLevel = 4;
-        // 설계 §4.4: 블라스트 강타 1회당 소모 자원 1
-        public const int BlastStrikeCost = 1;
+        // 2026-12-02 소유자 조정: 폭발을 장전할 때 소모하는 기본 비전 자원.
+        public const int BlastStrikeCost = 3;
         // 설계 §4.4: 블라스트 강타 치명타 배수 x2
         public const int BlastStrikeCritMultiplier = 2;
         // 설계 §4.5: 복합 블라스트 20레벨

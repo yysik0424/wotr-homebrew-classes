@@ -13,11 +13,11 @@ namespace Golemancer
         {
             ["Archetype.Name"] = ("골렘술사", "Golemancer"),
             ["Archetype.Description"] = (
-                "골렘술사는 골렘을 만들어 앞에 세우는 연금술사다. 1레벨에 나무 골렘이 곁에서 적을 붙잡아 두고, 5·10·15레벨에 골렘의 재질을 골라 바꾼다. 10레벨부터는 골렘을 입어 직접 맞고 직접 때린다. 1레벨에 변환을 뺀 일곱 학파 가운데 반대 학파 셋을 고르며, 반대 학파 추출물은 준비할 때 슬롯 2칸을 쓴다. 하루 폭탄 수의 기본항(연금술사 레벨 + 지능 수정치)이 절반으로 줄고(내림), 특기·장비·신화로 늘어나는 폭탄은 그대로다. 대신 독 내성과 독 면역을 잃고, 인지약 발견(상위·최상위 포함)을 고를 수 없다. 폭탄 주사위·변이약·추출물·발견은 그대로다.",
-                "The Golemancer is an alchemist who builds a golem and sends it to the front. At level 1 a wood golem fights at your side and holds enemies in place; at levels 5, 10 and 15 you choose a new material for it. From level 10 you can wear the golem and take and deal the blows yourself. At level 1 you choose three opposition schools among the seven schools other than transmutation; extracts of an opposition school take two slots to prepare. The base of your daily bombs (alchemist level + Intelligence modifier) is halved (rounded down); extra bombs from feats, equipment and mythic sources are unchanged. In exchange you lose poison resistance and poison immunity, and cannot choose the cognatogen discoveries (including greater and grand). Bomb damage, mutagens, extracts and discoveries are unchanged."),
+                "골렘술사는 골렘을 만들어 앞에 세우는 연금술사다. 1레벨에 나무 골렘이 곁에서 적을 붙잡아 두고, 5·10·15레벨에 골렘의 재질을 골라 바꾼다. 10·15·20레벨에 골렘의 슬램이 한 번씩 늘어난다. 1레벨에 변환을 뺀 일곱 학파 가운데 반대 학파 셋을 고르며, 반대 학파 추출물은 준비할 때 슬롯 2칸을 쓴다. 하루 폭탄 수의 기본항(연금술사 레벨 + 지능 수정치)이 절반으로 줄고(내림), 특기·장비·신화로 늘어나는 폭탄은 그대로다. 대신 독 내성과 독 면역을 잃고, 인지약 발견(상위·최상위 포함)을 고를 수 없다. 폭탄 주사위·변이약·추출물·발견은 그대로다.",
+                "The Golemancer is an alchemist who builds a golem and sends it to the front. At level 1 a wood golem fights at your side and holds enemies in place; at levels 5, 10 and 15 you choose a new material for it. The golem gains an extra slam at levels 10, 15 and 20. At level 1 you choose three opposition schools among the seven schools other than transmutation; extracts of an opposition school take two slots to prepare. The base of your daily bombs (alchemist level + Intelligence modifier) is halved (rounded down); extra bombs from feats, equipment and mythic sources are unchanged. In exchange you lose poison resistance and poison immunity, and cannot choose the cognatogen discoveries (including greater and grand). Bomb damage, mutagens, extracts and discoveries are unchanged."),
             ["Archetype.DescriptionShort"] = (
-                "골렘을 부리고 입는 연금술사. 반대 학파 셋, 폭탄 기본항 절반. 독 내성·면역과 인지약을 잃는다.",
-                "An alchemist who commands and wears a golem. Three opposition schools, halved base bombs. Loses poison resistance and immunity and the cognatogens."),
+                "골렘을 부리는 연금술사. 반대 학파 셋, 폭탄 기본항 절반. 독 내성·면역과 인지약을 잃는다.",
+                "An alchemist who commands a golem. Three opposition schools, halved base bombs. Loses poison resistance and immunity and the cognatogens."),
             // 반대 학파(설계 §4.3, 정찰 §1): 선택 1개를 1레벨에 3번 둔다. 같은 학파는 엔진 규칙으로 두 번 못 고른다(CanSelect 랭크 검사 @0083~009B).
             ["OppositionSelection.Name"] = ("골렘술사 반대 학파", "Golemancer Opposition School"),
             // 선택 화면 설명("OppositionSelection.Description")과 학파 7개 설명("School.<학파>.Description")은 ChoiceText 가 규칙표에서 만든다(2026-11-17).
@@ -38,13 +38,13 @@ namespace Golemancer
             ["GolemFeature.Name"] = ("골렘", "Golem"),
             ["GolemCall.Name"] = ("골렘 호출", "Call Golem"),
             ["GolemCall.Description"] = ("표준 행동으로 대기 중인 골렘을 자신의 곁으로 부른다. 골렘은 이전 체력과 재질을 유지한다. 전투 중에도 사용할 수 있다.", "As a standard action, call your waiting golem to your side. It keeps its hit points and material. You can use this ability during combat."),
-            ["GolemCall.Unavailable"] = ("호출하려면 살아 있고 부서지지 않은 골렘이 대기 중이어야 한다. 합체, 폭주, 탑승 또는 스토리상 동료가 숨겨진 동안에는 사용할 수 없다.", "Your living, unbroken golem must be waiting. You cannot call it during fusion, overdrive, while mounted, or while the story hides companions."),
+            ["GolemCall.Unavailable"] = ("호출하려면 살아 있고 부서지지 않은 골렘이 대기 중이어야 한다. 폭주, 탑승 또는 스토리상 동료가 숨겨진 동안에는 사용할 수 없다.", "Your living, unbroken golem must be waiting. You cannot call it during overdrive, while mounted, or while the story hides companions."),
             ["GolemDismiss.Name"] = ("골렘 귀환", "Dismiss Golem"),
             ["GolemDismiss.Description"] = ("전투 밖에서 표준 행동으로 골렘을 돌려보낸다. 골렘은 현재 체력과 재질을 유지하고 다시 호출할 때까지 기다린다.", "Outside combat, use a standard action to send your golem away. It keeps its current hit points and material and waits until called again."),
-            ["GolemDismiss.Unavailable"] = ("전투 밖에서 살아 있고 부서지지 않은 골렘이 나와 있어야 한다. 합체, 폭주 또는 탑승 중에는 귀환시킬 수 없다.", "Your living, unbroken golem must be present and out of combat. You cannot dismiss it during fusion, overdrive, or while mounted."),
+            ["GolemDismiss.Unavailable"] = ("전투 밖에서 살아 있고 부서지지 않은 골렘이 나와 있어야 한다. 폭주 또는 탑승 중에는 귀환시킬 수 없다.", "Your living, unbroken golem must be present and out of combat. You cannot dismiss it during overdrive, or while mounted."),
             ["GolemFeature.Description"] = (
-                "골렘술사는 나무 골렘과 결속한다. 골렘은 대기하다가 골렘 호출을 쓰면 곁에 나타난다. 전투 밖에서는 골렘 귀환으로 돌려보낼 수 있다. 골렘의 히트 다이스는 연금술사 레벨과 같다.\n구조물이라 수면·마비·공포·정신·독 등에 면역이며 치유 추출물로는 낫지 않는다.\n골렘 주위 10피트 안의 적은 골렘이 아닌 대상을 공격할 때 명중 −2를 받는다.\n골렘이 쓰러지면 부서지고, 성공한 휴식에서 되살아나 모두 수리된다.\n동물 동료와 함께 쓸 수 없다.",
-                "The Golemancer bonds with a wood golem. It waits until called to their side with Call Golem. Outside combat, Dismiss Golem sends it away again. The golem's Hit Dice equal the alchemist level.\nAs a construct it is immune to sleep, paralysis, fear, mind-affecting effects, poison and more, and alchemical healing does not mend it.\nEnemies within 10 feet of the golem take a -2 penalty on attack rolls against targets other than the golem.\nA golem reduced to 0 hit points is broken; a successful rest revives and fully repairs it.\nCannot be combined with an animal companion."),
+                "골렘술사는 나무 골렘과 결속한다. 골렘은 대기하다가 골렘 호출을 쓰면 곁에 나타난다. 전투 밖에서는 골렘 귀환으로 돌려보낼 수 있다. 골렘의 히트 다이스는 연금술사 레벨과 같다.\n구조물이라 수면·마비·공포·정신·독 등에 면역이며 일반 마법·물약으로는 HP를 회복하지 않는다. 응급 수리와 재질·소환학파 폭주의 빠른 치유로 회복할 수 있다.\n골렘 주위 10피트 안의 적은 골렘이 아닌 대상을 공격할 때 명중 −2를 받는다.\n골렘이 쓰러지면 부서지고, 응급 수리로만 다시 일어난다. 휴식은 골렘의 HP를 회복시키지 않는다.\n동물 동료와 함께 쓸 수 없다.",
+                "The Golemancer bonds with a wood golem. It waits until called to their side with Call Golem. Outside combat, Dismiss Golem sends it away again. The golem's Hit Dice equal the alchemist level.\nAs a construct it is immune to sleep, paralysis, fear, mind-affecting effects, poison and more, and healing spells and potions cannot restore its HP. Emergency Repair and its material or Conjuration Overdrive fast healing can restore HP.\nEnemies within 10 feet of the golem take a -2 penalty on attack rolls against targets other than the golem.\nA golem reduced to 0 hit points is broken; only Emergency Repair rebuilds it. Rest does not restore its HP.\nCannot be combined with an animal companion."),
             ["MaterialWood.Name"] = ("골렘 재질 — 나무", "Golem Material — Wood"),
             // 나무 설명("MaterialWood.Description")·한 줄 요약("MaterialWood.Summary")은 ChoiceText 가 만든다(2026-11-17).
             // 재질(설계 §4.5·§12): 5·10·15레벨 선택, 이전 재질 교체. 버프 이름 = 재질 이름(같은 키).
@@ -66,22 +66,10 @@ namespace Golemancer
             ["PrecisionImmunity.Description"] = ("급소 공격 등 정밀 피해에 면역이다.", "Immune to precision damage such as sneak attacks."),
             ["StoneSlowAura.Name"] = ("감속 오라", "Slowing Aura"),
             ["StoneSlowAura.Description"] = ("주위 10피트에 들어온 적은 의지 내성에 실패하면 7라운드 동안 감속된다.", "Enemies entering within 10 feet are slowed for 7 rounds on a failed Will save."),
-             
-            ["FusionFeature.Name"] = ("골렘 합체", "Golem Fusion"),
-            ["FusionFeature.Description"] = (
-                "10레벨부터 골렘술사는 신속 행동으로 골렘을 입는다.\n골렘은 사라지고 골렘술사가 골렘의 모습·크기·슬램 2회·자연 방어·DR·힘을 얻으며, 도발 오라도 골렘술사에게 옮겨 온다.\n받는 피해는 골렘의 HP 가 먼저 받고, 골렘 HP 가 다하면 합체가 풀리며 남은 피해를 골렘술사가 받는다.\n합체 중에는 주문·추출물·폭탄·변이약을 쓸 수 없다.\n끄기·휴식·저장·지역 이동·다른 변신·골렘술사의 죽음에 합체가 풀린다. 기절·마비·의식 없음으로는 풀리지 않는다.",
-                "From level 10 the Golemancer can wear the golem as a swift action.\nThe golem disappears; the Golemancer takes its shape, size, two slams, natural armor, DR and Strength, and the taunting aura moves to the Golemancer.\nDamage taken goes to the golem's hit points first; when they run out the fusion ends and the rest hits the Golemancer.\nWhile fused you cannot use spells, extracts, bombs or mutagens.\nTurning it off, resting, saving, changing area, another polymorph or the Golemancer's death ends the fusion. Being stunned, paralyzed or unconscious does not."),
-            ["FusionToggle.Name"] = ("골렘 합체", "Golem Fusion"),
-            ["FusionToggle.Description"] = (
-                "신속 행동으로 골렘을 입는다(끄면 다음 순간 풀린다). 골렘이 부서져 있거나 저장 중이거나 이미 다른 변신 중이면 켤 수 없다.",
-                "Wear the golem as a swift action (turning it off ends the fusion a moment later). Cannot be turned on while the golem is broken, while saving, or while already polymorphed by something else."),
-            ["FusionBuff.Name"] = ("골렘 합체 중", "Fused with the Golem"),
-            ["FusionBuff.Description"] = ("골렘을 입고 있다. 받는 피해를 골렘 HP 가 먼저 받는다.", "Wearing the golem. Damage taken goes to the golem's hit points first."),
-            // T7(owner approval 2026-11-14): 응급 수리 · 20레벨 면역 공유.
             ["Repair.Name"] = ("응급 수리", "Emergency Repair"),
             ["Repair.Description"] = (
-                "표준 행동으로 준비해 둔 추출물 하나를 써서 인접한 골렘(합체 중이면 입고 있는 골렘)을 고친다. 골렘이 최대 HP × (추출물 레벨 × 10)% 만큼(내림) 회복하고 부서짐이 풀린다. 부서진 골렘은 그만큼의 HP 로 되살아난다. 그 레벨에 준비한 추출물이 없거나 고칠 것이 없으면 쓸 수 없다.",
-                "As a standard action, spend one prepared extract to repair the adjacent golem (or the worn golem while fused). The golem regains max HP x (extract level x 10)% (rounded down) and is no longer broken; a broken golem returns with that many hit points. Cannot be used without a prepared extract of that level or when there is nothing to repair."),
+                "표준 행동으로 준비해 둔 추출물 하나를 써서 인접한 골렘을 고친다. 골렘이 최대 HP × (추출물 레벨 × 10)% 만큼(내림) 회복하고 부서짐이 풀린다. 부서진 골렘은 그만큼의 HP 로 되살아난다. 그 레벨에 준비한 추출물이 없거나 고칠 것이 없으면 쓸 수 없다.",
+                "As a standard action, spend one prepared extract to repair the adjacent golem. The golem regains max HP x (extract level x 10)% (rounded down) and is no longer broken; a broken golem returns with that many hit points. Cannot be used without a prepared extract of that level or when there is nothing to repair."),
             ["Repair.L1.Name"] = ("응급 수리 (1레벨 추출물)", "Emergency Repair (1st-level extract)"),
             ["Repair.L2.Name"] = ("응급 수리 (2레벨 추출물)", "Emergency Repair (2nd-level extract)"),
             ["Repair.L3.Name"] = ("응급 수리 (3레벨 추출물)", "Emergency Repair (3rd-level extract)"),
@@ -90,15 +78,10 @@ namespace Golemancer
             ["Repair.L6.Name"] = ("응급 수리 (6레벨 추출물)", "Emergency Repair (6th-level extract)"),
             ["Repair.Unknown"] = ("현재 골렘의 수리 상태를 확인할 수 없습니다.", "The golem's repair state is unavailable."),
             ["Repair.NoGolem"] = ("결속된 골렘이 필요합니다.", "Your bound golem must be present."),
-            ["Repair.FusionBusy"] = ("골렘의 합체 전환이 끝나야 합니다.", "Wait until the fusion transition has finished."),
             ["Repair.NothingToRepair"] = ("골렘이 온전하며 수리할 피해가 없습니다.", "The golem is intact and has no damage to repair."),
             ["Repair.NoSlot"] = ("선택한 단계에 준비해 둔 추출물이 남아 있지 않습니다.", "No prepared extract of the selected level remains."),
             ["Repair.NotAdjacent"] = ("골렘의 5피트 이내로 이동하세요.", "Move within 5 feet of the golem."),
-            ["Repair.Unavailable"] = ("골렘이 인접해 있고(합체 중이면 거리 무관), 고칠 것이 있으며, 그 레벨에 준비한 추출물이 있어야 한다.", "Needs an adjacent golem (any distance while fused) with something to repair and a prepared extract of that level."),
-            ["SharedImmunityFeature.Name"] = ("면역 공유", "Shared Immunity"),
-            // 면역 공유 특성 설명("SharedImmunityFeature.Description")은 ChoiceText 가 카탈로그에서 만든다(2026-11-17).
-            ["SharedImmunity.Name"] = ("면역 공유", "Shared Immunity"),
-            ["SharedImmunity.Description"] = ("입고 있는 골렘 재질의 추가 면역을 함께 받는다.", "Sharing the worn golem material's additional immunities."),
+            ["Repair.Unavailable"] = ("골렘이 인접해 있고, 고칠 것이 있으며, 그 레벨에 준비한 추출물이 있어야 한다.", "Needs an adjacent golem with something to repair and a prepared extract of that level."),
             ["TauntBuff.Name"] = ("골렘의 도발", "Golem's Taunt"),
             ["TauntBuff.Description"] = (
                 "골렘에게 붙잡혀 있다. 골렘이 아닌 대상을 공격할 때 명중 −2.",
@@ -108,13 +91,12 @@ namespace Golemancer
             ["Overdrive.Name"] = ("골렘 폭주", "Golem Overdrive"),
             ["OverdriveBuff.Name"] = ("골렘 폭주", "Golem Overdrive"),
             ["OverdriveBuff.Description"] = (
-                "골렘에게 추출물을 주입했다. 지속시간 동안 골렘(합체 중이면 골렘술사)이 소모한 추출물의 학파 효과를 받는다. 골렘이 부서지면 즉시 끝난다.",
-                "An extract has been injected into the golem. For the duration the golem (the Golemancer while fused) gains the effect of the spent extract's school. Ends at once if the golem is broken."),
+                "골렘에게 추출물을 주입했다. 지속시간 동안 골렘이 소모한 추출물의 학파 효과를 받는다. 골렘이 부서지면 즉시 끝난다.",
+                "An extract has been injected into the golem. For the duration the golem gains the effect of the spent extract's school. Ends at once if the golem is broken."),
             ["Overdrive.Block.Unknown"] = ("골렘이나 추출물의 상태를 읽을 수 없다(모드 로그에 오류가 남았다).", "The golem or the extracts could not be read (an error was written to the mod log)."),
             ["Overdrive.Block.AlreadyActive"] = ("이미 폭주 중이다.", "An overdrive is already running."),
             ["Overdrive.Block.NoGolem"] = ("골렘이 없다.", "There is no golem."),
             ["Overdrive.Block.GolemBroken"] = ("골렘이 부서져 있다.", "The golem is broken."),
-            ["Overdrive.Block.FusionBusy"] = ("합체가 바뀌는 중이다.", "The fusion is changing."),
             ["Overdrive.Block.NoSlot"] = ("이 레벨·이 학파의 준비한 추출물이 없다.", "No prepared extract of this level and school."),
             ["SlamLimbs.Name"] = ("추가 슬램", "Additional Slams"),
             ["SlamLimbs.Description"] = ("한 라운드에 슬램을 더 친다.", "Makes additional slam attacks each round."),
@@ -130,9 +112,6 @@ namespace Golemancer
             var table = ChoiceText.GolemBaseTable();
             var golem = t["GolemFeature.Description"];
             t["GolemFeature.Description"] = (golem.ko + "\n" + table.Key + "\n슬램마다 같은 번호의 무기 세트에서 양손의 일반 속성과 가장 높은 강화 보너스를 받는다. 빈 세트는 기본 슬램을 친다.\n골렘은 한 라운드에 슬램을 친다: 연금술사 " + n.Key + ".", golem.en + "\n" + table.Value + "\nEach slam uses the matching weapon set, combining ordinary properties from both hands and the highest enhancement bonus. An empty set makes an ordinary slam.\nThe golem makes slam attacks each round: " + n.Value + " by alchemist level.");
-            var str = ChoiceText.FusionStrengthRule();
-            var fusion = t["FusionFeature.Description"];
-            t["FusionFeature.Description"] = (fusion.ko + "\n" + str.Key + "\n골렘 폭주 중에는 합체한 골렘술사의 슬램 횟수가 폭주 값을 따른다(최소 " + GolemRules.Dials.FusionHandSlams + "회).", fusion.en + "\n" + str.Value + "\nDuring a golem overdrive the fused Golemancer's slams follow the overdrive number (minimum " + GolemRules.Dials.FusionHandSlams + ").");
             return t;
         }
     }
@@ -314,7 +293,7 @@ namespace Golemancer
             throw new KeyNotFoundException("Golemancer: choice text has no label for immunity " + guid);
         }
 
-        static P[] ImmunityLabels(Material m, bool detail) { return CapstoneRules.SharedImmunities(m).Select(g => ImmunityLabel(g, detail)).ToArray(); }
+        static P[] ImmunityLabels(Material m, bool detail) { return m.ImmunityGuids.Concat(MaterialCatalog.OwnFeatureGuidsOf(m)).Select(g => ImmunityLabel(g, detail)).ToArray(); }
 
         // 특수 능력(카탈로그 SpecialAbilities): 짧은 이름 + 상세 줄. 본편 이름 = 한글 패치 표기(숨결 무기 · 무지개 급류 · 가시 발사 · 죄여오는 덩굴 · 가시 돋친 절망의 오라 · 여름 더위의 오라 · 투명화 탐지 · 베어 가르기 · 전투 반사).
         sealed class Ability
@@ -448,27 +427,9 @@ namespace Golemancer
                 : F("추가 면역: {0}.", "Additional immunities: {0}.", Join(", ", ", ", imm)));
             foreach (var a in m.SpecialAbilities) lines.Add(AbilityOf(a, v).Detail);
             if (m.SpeedBonus != 0) lines.Add(F("이동 속도 {0}피트(다른 재질은 {1}피트).", "Speed {0} feet (other materials {1} feet).", v.BaseSpeedFeet + m.SpeedBonus, v.BaseSpeedFeet));
-            lines.Add(FusionLine(m, legal));
             return Lines(lines);
         }
 
-        // 합체 중 본체가 받는 것: 합체 수치 특성 = 자연 방어 · 피해 감소 · 힘(FusionStrBonus), 형태 버프 = 같은 슬램(Materials.BuildFusionStats · Fusion.BuildForm). 추가 면역은 20레벨 형태에서만(Capstone).
-        static P FusionLine(Material m, int[] legal)
-        {
-            int fusion = GolemRules.Dials.FusionLevel;
-            int before = legal.Count(l => l < fusion);
-            if (before == legal.Length) return F("골렘 합체는 {0}레벨에 얻는다. 이 재질은 그 전에 바뀌므로 합체에 쓰이지 않는다.", "Golem Fusion is gained at level {0}; this material is replaced before that and is never worn.", fusion);
-            if (before != 0) throw new InvalidOperationException("Golemancer: choice text: material " + m.Id + " spans the fusion level " + fusion + " (levels " + string.Join(",", legal) + ")");
-            int lo = legal[0], hi = legal[legal.Length - 1];
-            int a = StatRecipe.Target(m, lo).FusionStrBonus, b = StatRecipe.Target(m, hi).FusionStrBonus;
-            var shares = MaterialCatalog.Keys.Where(k => MaterialCatalog.MaterialOfKey(k).Id == m.Id).Select(CapstoneRules.FormGetsShared).ToArray();
-            if (shares.Any(x => x))
-                return F("합체 중 골렘술사: 위 자연 방어·피해 감소·슬램을 그대로 얻고 힘 +{0}({1}레벨)에서 +{2}({3}레벨). 특수 능력은 골렘만 갖고, 추가 면역은 {4}레벨부터 합체 중 골렘술사도 받는다.",
-                    "Fused Golemancer: gains the natural armor, DR and slam above and Strength +{0} (level {1}) to +{2} (level {3}). Special abilities stay with the golem; from level {4} the additional immunities are shared too.",
-                    a, lo, b, hi, GolemRules.Dials.CapstoneLevel);
-            return F("합체 중 골렘술사: 위 자연 방어·피해 감소·슬램을 그대로 얻고 힘 +{0}({1}레벨)에서 +{2}({3}레벨). 추가 면역과 특수 능력은 골렘만 갖는다.",
-                "Fused Golemancer: gains the natural armor, DR and slam above and Strength +{0} (level {1}) to +{2} (level {3}). Additional immunities and special abilities stay with the golem.", a, lo, b, hi);
-        }
 
         // 한 줄 요약(재질 버프 13개의 툴팁 · 재질 특성의 짧은 설명 칸): 수치 없이 크기 · 추가 면역 이름 · 특수 능력 이름.
         static P MaterialSummary(Material m, Vanilla v)
@@ -509,17 +470,6 @@ namespace Golemancer
             var counts = OverdriveRules.NormalCountSummary;
             lines.Add(F("슬램(한글 패치 표기 「후려치기」) 횟수는 재질과 무관하다: 연금술사 {0}.", "Slams per round do not depend on the material: {0} by alchemist level.", new P(counts.Key, counts.Value)));
             lines.Add(new P("피해 감소 뒤의 「/아다만틴」은 아다만틴 무기에 뚫리고 「/-」는 어떤 무기에도 뚫리지 않는다.", "DR \"/adamantine\" is bypassed by adamantine weapons, \"/—\" by nothing."));
-            int fusion = GolemRules.Dials.FusionLevel;
-            if (hi < fusion)
-                lines.Add(F("골렘 합체는 {0}레벨에 얻는다. 이번 재질은 그 전에 바뀌므로 합체에 쓰이지 않는다.", "Golem Fusion is gained at level {0}; this material is replaced before that and is never worn.", fusion));
-            else if (lo < fusion)
-                throw new InvalidOperationException("Golemancer: choice text: the material range " + lo + ".." + hi + " spans the fusion level " + fusion);
-            else if (hi >= GolemRules.Dials.CapstoneLevel)
-                lines.Add(F("합체 중에는 골렘술사가 이 재질의 자연 방어·피해 감소·슬램을 그대로 얻고 힘 보너스를 받는다. 특수 능력은 골렘만 갖고, 추가 면역은 {0}레벨부터 합체 중 골렘술사도 받는다.",
-                    "While fused the Golemancer gains this material's natural armor, DR, slam and a Strength bonus. Special abilities stay with the golem; from level {0} the additional immunities are shared too.", GolemRules.Dials.CapstoneLevel));
-            else
-                lines.Add(new P("합체 중에는 골렘술사가 이 재질의 자연 방어·피해 감소·슬램을 그대로 얻고 힘 보너스를 받는다. 추가 면역과 특수 능력은 골렘만 갖는다.",
-                    "While fused the Golemancer gains this material's natural armor, DR, slam and a Strength bonus. Additional immunities and special abilities stay with the golem."));
             return Lines(lines);
         }
 
@@ -568,18 +518,6 @@ namespace Golemancer
             });
         }
 
-        // ---------------- 20레벨 면역 공유 ----------------
-        static P SharedImmunityDescription()
-        {
-            var mats = CapstoneRules.CapstoneKeys().Select(k => MaterialCatalog.MaterialOfKey(k)).Distinct().ToArray();
-            if (mats.Length == 0) throw new InvalidOperationException("Golemancer: choice text: no capstone material");
-            var lines = new List<P>();
-            lines.Add(F("{0}레벨부터 합체 중인 골렘술사는 입고 있는 골렘 재질의 추가 면역을 함께 받는다. 구조물 공통 면역과 특수 능력은 받지 않는다.",
-                "From level {0} the fused Golemancer also gains the additional immunities of the worn golem's material. The common construct immunities and the special abilities are not shared.", GolemRules.Dials.CapstoneLevel));
-            foreach (var m in mats) lines.Add(F("{0}: {1}", "{0}: {1}", MaterialName(m), Join(", ", ", ", ImmunityLabels(m, true))));
-            lines.Add(new P("이미 같은 면역이 있으면 그대로 두고, 합체가 풀리면 받은 면역은 사라진다.", "An immunity you already have is left alone; the shared immunities end with the fusion."));
-            return Lines(lines);
-        }
 
         // ---------------- 골렘·합체 설명에 붙는 줄(StringsTable.Merge) ----------------
         // 기준 수치표: 각 슬램 단계가 시작하는 레벨(Dials.SlamTierLevels)의 레벨표 값.
@@ -591,12 +529,6 @@ namespace Golemancer
             return new KeyValuePair<string, string>(p.Ko, p.En);
         }
 
-        // 합체 힘 보너스 = GolemRules.StrMod(재질 힘, AwayFromZero) — 힘이 홀수면 올림(StatRecipe.Target FusionStrBonus).
-        internal static KeyValuePair<string, string> FusionStrengthRule()
-        {
-            var p = new P("합체 중 힘 보너스는 골렘의 힘 수정치와 같다(골렘의 힘이 홀수면 올림). 재질마다의 값은 재질 설명에 있다.", "The Strength bonus while fused equals the golem's Strength modifier (rounded up when the golem's Strength is odd); each material's description lists it.");
-            return new KeyValuePair<string, string>(p.Ko, p.En);
-        }
 
         // ---------------- 키 ----------------
         // 키 머리는 「X.Y」 모양이 아니게 쪼개 둔다(시험 `strings: every key literal` 은 그 모양의 리터럴을 완성된 키로 본다).
@@ -632,7 +564,6 @@ namespace Golemancer
             }
             add("OppositionSelection.Description", OppositionSelectionDescription(v));
             foreach (var s in OppositionChoices()) add(SchoolDescriptionKey(s), SchoolDescription(s, v));
-            add("SharedImmunityFeature.Description", SharedImmunityDescription());
             if (l.Select(x => x.Key).Distinct().Count() != l.Count) throw new InvalidOperationException("ChoiceText.GeneratedStrings: duplicate key");
             return l;
         }

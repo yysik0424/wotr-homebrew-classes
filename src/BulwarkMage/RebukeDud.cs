@@ -102,6 +102,18 @@ namespace BulwarkMage
 
         public override void RunAction()
         {
+            try
+            {
+                var caster = Context?.MaybeCaster;
+                var attacker = Target?.Unit;
+                if (caster == null || attacker == null) throw new InvalidOperationException("Missing rebuke participants");
+                if (!RebukeTouch.Hits(Context, caster, attacker)) return;
+            }
+            catch (Exception error)
+            {
+                BulwarkErrors.ReportException(ErrorLedger.SiteRebukeOutcome, error);
+                return;
+            }
             RebukeOutcomeTracker.Window w = null;
             try
             {

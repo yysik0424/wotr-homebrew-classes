@@ -51,7 +51,6 @@ namespace Golemancer
             new IconSource("Slow", "f492622e473d34747806bdb39356eb89", "Slow", "Spells/Level3/Slow.jbp", "돌 감속 오라 버프 — 감속 주문(오라가 SlowBuff 를 건다)"),
             new IconSource("FieryBody", "08ccad78cac525040919d51963f9ac39", "FieryBody", "Spells/Level9/FieryBody.jbp", "불로 수리 — 화염 신체(정찰 §8 선례 FieryBodyBuff)"),
             new IconSource("UncannyDodge", "3c08d842e802c3e4eb19d15496145709", "UncannyDodge", "Classes/Rogue/UncannyDodge.jbp", "급소 면역 — 기습·급소를 막는 직감 회피"),
-            new IconSource("DeathWard", "0413915f355a38146bc6ad40cdf27b3f", "DeathWard", "Spells/Level4/DeathWard.jbp", "면역 공유 특성·버프 3 — 보호 주문"),
         };
 
         // 재질 id → 아이콘 원본 키(재질 특성·재질 버프가 같은 그림). 재질 집합 = MaterialCatalog.Materials(어긋나면 Problems 가 잡는다).
@@ -106,11 +105,7 @@ namespace Golemancer
             add(Guids.StoneSlowAuraBuff, "Slow");
             add(Guids.FireRepairFeature, "FieryBody");
             add(Guids.PrecisionImmunityFeature, "UncannyDodge");
-            add(Guids.FusionToggle, "CavalierChallenge");
-            add(Guids.FusionControlBuff, "CavalierChallenge");
-            add(Guids.FusionFeature, "CavalierChallenge");
             foreach (var g in new[] { Guids.RepairFeature, Guids.RepairAbility, Guids.RepairAbilityL1, Guids.RepairAbilityL2, Guids.RepairAbilityL3, Guids.RepairAbilityL4, Guids.RepairAbilityL5, Guids.RepairAbilityL6 }) add(g, "CureLightWounds");
-            foreach (var g in new[] { Guids.SharedImmunityFeature, Guids.SharedImmunityAdamantine, Guids.SharedImmunityGreaterGold, Guids.SharedImmunityMithral }) add(g, "DeathWard");
             foreach (var g in new[] { Guids.OverdriveFeature, Guids.OverdriveAbility, Guids.OverdriveBuff }.Concat(OverdriveRules.AllVariantGuids).Concat(OverdriveRules.AllEffectGuids)) add(g, "MutagenStrength"); // 폭주 특성·능력·버프 + 변형 54 + 학파 효과 버프 8
             return t;
         }
@@ -127,6 +122,7 @@ namespace Golemancer
             var n = new Dictionary<string, string>();
             Action<string, string> add = (g, r) => { if (n.ContainsKey(g)) throw new InvalidOperationException("Golemancer: IconTable no-icon listed twice: " + g); n.Add(g, r); };
             add(Guids.Archetype, ReasonArchetype);
+            foreach (var g in new[] { Guids.FusionToggle, Guids.FusionControlBuff, Guids.FusionFeature, Guids.SharedImmunityFeature, Guids.SharedImmunityAdamantine, Guids.SharedImmunityGreaterGold, Guids.SharedImmunityMithral }) add(g, ReasonHidden);
             add(Guids.GolemUnit, ReasonUnit);
             foreach (var g in new[] { Guids.BombHalfProperty, Guids.GolemLevelProperty, Guids.TauntArea, Guids.StoneSlowArea, Guids.SummerEntangleArea }) add(g, ReasonNoIconField);
             foreach (var g in new[] { Guids.TauntAreaBuff, Guids.TauntMarkerBuff }) add(g, ReasonHidden);

@@ -51,6 +51,8 @@ namespace PhantomBlade
             F("Kingmaker.Blueprints.BlueprintAbilityResource", "m_MaxAmount"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "BaseValue"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "IncreasedByLevel"),
+            F("Kingmaker.Blueprints.BlueprintAbilityResource", "m_Min"),
+            F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "ResourceBonusStat"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "IncreasedByStat"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "m_Class"),
             F("Kingmaker.Blueprints.BlueprintAbilityResource/Amount", "m_Archetypes"),

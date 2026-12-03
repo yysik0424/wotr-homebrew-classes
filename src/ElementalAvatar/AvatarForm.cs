@@ -48,6 +48,9 @@ namespace ElementalAvatar
 
     public sealed class AvatarFormCommand : AbilityApplyEffect, IAbilityCasterRestriction, IAbilityVisibilityProvider
     {
+        public bool IsActionBarSelectionActive(AbilityData ability) => Element >= 0 &&
+            AvatarForms.Current(ability.Caster.Unit)?.Blueprint.GetComponent<AvatarBurnReduction>()?.Element == Element;
+
         public int Element;
         public bool IsAbilityVisible(AbilityData ability) => Element < 0
             ? AvatarForms.Current(ability.Caster.Unit) != null : AvatarForms.HasFocus(ability.Caster.Unit,Element);

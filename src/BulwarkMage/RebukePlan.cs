@@ -501,7 +501,7 @@ namespace BulwarkMage
                         string c = "c" + t.ToString(CultureInfo.InvariantCulture);
                         l.Add(c + ".TriggerBeforeAttack=False");
                         l.Add(c + ".WaitForAttackResolve=True");
-                        l.Add(c + ".OnlyHit=True");
+                        l.Add(c + ".OnlyHit=False");
                         l.Add(c + ".CriticalHit=False");
                         l.Add(c + ".OnlyOnFirstAttack=False");
                         l.Add(c + ".OnAttackOfOpportunity=False");

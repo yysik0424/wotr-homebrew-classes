@@ -5,6 +5,7 @@ using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Commands;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
+using Kingmaker.Blueprints.Classes.Selection;
 using Kingmaker.Blueprints.Facts;
 using Kingmaker.Blueprints.Items.Weapons;
 using Kingmaker.Enums;
@@ -42,12 +43,8 @@ namespace GreySeer
             Reservoir = Get<BlueprintAbilityResource>(Guids.Reservoir);
             if (Arcanist.Spellbook.AssetGuid.ToString() != Guids.Spellbook || Arcanist.BaseAttackBonus == null || Fighter.BaseAttackBonus == null)
                 throw new InvalidOperationException("Grey Seer: missing attack progression or unexpected arcanist spellbook.");
-            var exploit = Get<BlueprintFeature>(Guids.Exploit);
-            var removals = Rules.ExchangeLevels.Select(level => {
-                if (!Arcanist.Progression.LevelEntries.Any(e => e.Level == level && e.Features.Contains(exploit)))
-                    throw new InvalidOperationException("Grey Seer: missing arcanist exploit at level " + level);
-                return Entry(level, exploit);
-            }).ToArray();
+            var removals = RemovedFeatures(Arcanist.Progression, Get<BlueprintFeatureSelection>(Guids.Exploit),
+                Get<BlueprintFeature>(Guids.GreaterExploits), Get<BlueprintFeature>(Guids.MagicalSupremacy));
             var twoWeapon = Get<BlueprintFeature>(Guids.TwoWeapon);
             var weaponChoice = WeaponChoices.Build(twoWeapon.Icon);
             var strikeIcon = Get<BlueprintAbility>(Guids.VitalStrikeAbility).Icon;
@@ -78,7 +75,7 @@ namespace GreySeer
                 Ref<BlueprintUnitFactReference>(Guids.AutoStrike), Ref<BlueprintUnitFactReference>(Guids.AutoGuarded),
                 Ref<BlueprintUnitFactReference>(Guids.BladeFirst), Ref<BlueprintUnitFactReference>(Guids.StaffMenu),
                 Ref<BlueprintUnitFactReference>(Guids.HeavyGripPenalty) });
-            AddComponents(Training, grant, new WeaponAccuracy(), new SpellLink(), new LinkedAccuracy());
+            AddComponents(Training, grant, new WeaponAccuracy(), new SpellLink(), new LinkedAccuracy(), new RetireExploits());
             Archetype = Create<BlueprintArchetype>("GreySeerArchetype", Guids.Archetype, a => {
                 SetField(a, "m_ParentClass", Arcanist);
                 a.LocalizedName = Strings.L("archetype.name");
@@ -91,6 +88,7 @@ namespace GreySeer
                 a.AddFeatures = new[] { Entry(1, weaponChoice, Training, twoWeapon), Entry(7, Get<BlueprintFeature>(Guids.Improved)), Entry(13, Get<BlueprintFeature>(Guids.Greater)) };
             });
             AddComponents(Archetype, new EntryStrength());
+            ReservoirEnhancementRestriction.Attach(Get<BlueprintAbility>(Guids.ReservoirMenu));
             RequireOwnLocalizedStrings();
             RequireOwnBuffFx(true);
             var old = (BlueprintArchetypeReference[])FindField(typeof(BlueprintCharacterClass), "m_Archetypes").GetValue(Arcanist);
@@ -99,6 +97,18 @@ namespace GreySeer
             SetField(Arcanist, "m_Archetypes", old.Concat(new[]{Ref<BlueprintArchetypeReference>(Guids.Archetype)}).ToArray());
             Registered = Arcanist.Archetypes.Count(a => a == Archetype) == 1;
             if (!Registered) throw new InvalidOperationException("Grey Seer: failed to register with arcanist.");
+        }
+
+        internal static LevelEntry[] RemovedFeatures(BlueprintProgression progression, BlueprintFeatureSelection exploits,
+            BlueprintFeature greaterExploits, BlueprintFeature supremacy)
+        {
+            var removals = Rules.ExchangeLevels.Select(level => level == 11
+                ? Entry(level, exploits, greaterExploits) : Entry(level, exploits))
+                .Concat(new[] { Entry(20, supremacy) }).ToArray();
+            foreach (var entry in removals)
+                if (!progression.LevelEntries.Any(row => row.Level == entry.Level && entry.Features.All(row.Features.Contains)))
+                    throw new InvalidOperationException("Grey Seer: unexpected arcanist progression at level " + entry.Level);
+            return removals;
         }
 
         static LevelEntry Entry(int level, params BlueprintFeatureBase[] features)

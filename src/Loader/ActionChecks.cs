@@ -183,12 +183,21 @@ namespace HomebrewClasses.Loader
                 bool touch = a == AttackType.Touch || a == AttackType.RangedTouch;
                 if (estimate == null) parts.Add(AttackName(a, ko) + (touch ? (ko ? " · 접촉 AC " : " · touch AC ") : " · AC ") + (touch ? target.Stats.AC.Touch : target.Stats.AC.ModifiedValue));
             }
+            parts.AddRange(DefenseValues(ability,target,c,ko,false));
+            var extra = ComponentText(bp, ko);
+            if (!string.IsNullOrEmpty(extra)) parts.Add(extra);
+            return string.Join(" · ", parts);
+        }
+        internal static List<string> DefenseValues(AbilityData ability, UnitEntityData target, ActionChecks c, bool ko, bool compact)
+        {
+            var parts = new List<string>();
+            var bp = ability.Blueprint;
             if (c.SpellResistance && !(bp.IgnoreSpellResistanceForAlly && ability.Caster.Unit.IsAlly(target)))
             {
                 var sr = target.Get<UnitPartSpellResistance>();
                 var value = sr == null ? 0 : sr.GetValue(bp, ability.Caster.Unit);
                 if (sr != null && sr.IsImmune(bp, ability.Caster.Unit)) parts.Add(ko ? "주문 면역" : "spell immunity");
-                parts.Add((ko ? "주문 저항 " : "SR ") + value);
+                if (!compact || value > 0) parts.Add((ko ? "주문 저항 " : "SR ") + value);
             }
             foreach (var save in c.Saves)
             {
@@ -204,14 +213,12 @@ namespace HomebrewClasses.Loader
                     .Select(x => x.GetCurrentValue()).Where(x => x > 0).Distinct().OrderByDescending(x => x).ToArray();
                 if (immune) parts.Add(element + (ko ? " 면역" : " immunity"));
                 else if (values != null && values.Length != 0) parts.Add(element + (ko ? " 저항 " : " resistance ") + string.Join("/", values));
-                else parts.Add(element + (ko ? " 피해" : " damage"));
+                else if (!compact) parts.Add(element + (ko ? " 피해" : " damage"));
                 if ((immune || (values != null && values.Length != 0)) && ability.Caster.Unit.Facts.List.Any(f => f.Active &&
                     f.Blueprint.GetComponents<Kingmaker.Designers.Mechanics.Facts.AscendantElement>().Any(e => e.Element == energy)))
                     parts.Add(ko ? "초월 원소로 관통" : "bypassed by Ascendant Element");
             }
-            var extra = ComponentText(bp, ko);
-            if (!string.IsNullOrEmpty(extra)) parts.Add(extra);
-            return string.Join(" · ", parts);
+            return parts;
         }
     }
 }

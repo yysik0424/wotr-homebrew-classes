@@ -6,7 +6,10 @@ using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Facts;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.PubSubSystem;
+using HarmonyLib;
 using Kingmaker.UI;
+using Kingmaker.UI.MVVM._VM.ActionBar;
+using Kingmaker.UI.UnitSettings;
 using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Abilities.Components;
@@ -79,6 +82,13 @@ namespace DivineVessel
 
     public sealed class DoctrineMenuVisibility : BlueprintComponent, IAbilityVisibilityProvider
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            var owner = ability.Caster.Unit;
+            return Preparation ? Doctrine.Prepared(owner) != null :
+                Doctrine.ActiveSupport(owner, Doctrine.Memory(owner), Doctrine.Tier(owner)) != null;
+        }
+
         internal Doctrine.Entry[] Candidates;
         internal bool Preparation;
         public bool IsAbilityVisible(AbilityData ability)
@@ -93,6 +103,14 @@ namespace DivineVessel
 
     public sealed class DoctrineChoice : AbilityApplyEffect, IAbilityVisibilityProvider, IAbilityRestriction
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            if (Clear) return false;
+            var owner = ability.Caster.Unit;
+            var memory = Doctrine.Memory(owner);
+            return memory != null && Current(owner, memory) && Available(owner);
+        }
+
         internal Doctrine.Entry[] Sources;
         internal BlueprintAbility Leaf;
         internal bool Greater, Domain, Support, Clear;
@@ -125,11 +143,12 @@ namespace DivineVessel
         }
         public string GetAbilityRestrictionUIText() => Strings.L("Doctrine.Selected").ToString();
 
-        public override void Apply(AbilityExecutionContext context, TargetWrapper target)
+        public override void Apply(AbilityExecutionContext context, TargetWrapper target) => Select(context.MaybeCaster);
+
+        internal void Select(UnitEntityData owner)
         {
-            var owner = context.MaybeCaster;
             var state = Doctrine.Memory(owner);
-            if (state == null || !Available(owner)) return;
+            if (state == null || !Available(owner) || Current(owner, state)) return;
             if (Clear)
             {
                 if (Greater) Doctrine.ClearPreparation(owner);
@@ -149,5 +168,39 @@ namespace DivineVessel
             }
             EventBus.RaiseEvent<IUnitActionBarUpdateHandler>(h => h.HandleActionBarUpdated());
         }
+    }
+
+    // These free configuration choices take effect on click, including while the game is paused.
+    [HarmonyPatch(typeof(ActionBarSlotVM), nameof(ActionBarSlotVM.OnMainClick))]
+    internal static class DoctrineClick
+    {
+        static bool Prefix(ActionBarSlotVM __instance)
+        {
+            if (!TrySelect(__instance.MechanicActionBarSlot)) return true;
+            EventBus.RaiseEvent<IActionBarConvertedCloseHandler>(h => h.ActionBarConvertedConfirmRequest());
+            return false;
+        }
+
+        internal static bool TrySelect(MechanicActionBarSlot slot)
+        {
+            var data = (slot as MechanicActionBarSlotSpontaneusConvertedSpell)?.Spell ??
+                (slot as MechanicActionBarSlotAbility)?.Ability;
+            var choice = data?.Blueprint.GetComponent<DoctrineChoice>();
+            if (choice == null || data.Caster?.Unit == null) return false;
+            choice.Select(data.Caster.Unit);
+            return true;
+        }
+    }
+
+    // QuickCast calls the mechanic slot directly, including while paused.
+    [HarmonyPatch]
+    internal static class DoctrineSlotClick
+    {
+        static IEnumerable<MethodBase> TargetMethods()
+        {
+            yield return AccessTools.DeclaredMethod(typeof(MechanicActionBarSlotAbility), nameof(MechanicActionBarSlot.OnClick));
+            yield return AccessTools.DeclaredMethod(typeof(MechanicActionBarSlotSpontaneusConvertedSpell), nameof(MechanicActionBarSlot.OnClick));
+        }
+        static bool Prefix(MechanicActionBarSlot __instance) => !DoctrineClick.TrySelect(__instance);
     }
 }

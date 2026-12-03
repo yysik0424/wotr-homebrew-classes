@@ -55,6 +55,7 @@ namespace ShadowSorcerer
             var t = new Dictionary<string, string>();
             Action<string, string> add = (g, k) => { if (t.ContainsKey(g)) throw new InvalidOperationException("ShadowSorcerer: IconTable target listed twice: " + g); t.Add(g, k); };
             add(Guids.EchoFeature, "Echo");
+            add(Guids.ShadowPlaneBloodline, "Echo");
             add(Guids.Doubles1, "Doubles"); add(Guids.Doubles2, "Doubles"); add(Guids.Doubles3, "Doubles");
             add(Guids.SlotsFeature, "Slots");
             add(Guids.EchoBuff, "Echo");

@@ -12,8 +12,10 @@ namespace ShadowSorcerer
         {
             ["archetype.name"] = ("그림자 소서러", "Shadow Sorcerer"),
             ["archetype.desc"] = (
-                "1레벨부터 그림자를 켜면 분신 하나가 라운드마다 처음 시전한 해로운 소서러 주문을 같은 대상이나 지점에 한 번 되풀이한다. 메아리는 메타매직 없는 기본 주문으로, 보통 피해의 절반을 주며 불신에 성공한 대상에게는 4분의 1을 준다. 메아리를 발사하면 원본이 사용한 단계의 슬롯을 1칸 더 쓴다. 한 칸만 남으면 원본만 시전한다. 혈통 특기 세 개 대신 그림자·환영 주문 아홉 개를 배운다. 시전 능력치는 매력이다.",
-                "From 1st level, while toggled on, one shadow repeats your first eligible harmful sorcerer spell each round against the same target or point. The echo casts the base spell without metamagic and normally deals half damage, or a quarter on a successful disbelief save. Firing an echo costs one additional slot of the level used for the original. With only one slot left, only the original spell is cast. You lose three bloodline feats. You learn nine additional shadow and illusion spells. Charisma governs your spellcasting."),
+                "혈통은 그림자 차원으로 고정된다. 1레벨부터 그림자를 켜면 분신 하나가 라운드마다 처음 시전한 해로운 소서러 주문을 같은 대상이나 지점에 한 번 되풀이한다. 메아리는 메타매직 없는 기본 주문으로, 보통 피해의 절반을 주며 불신에 성공한 대상에게는 4분의 1을 준다. 메아리를 발사하면 원본이 사용한 단계의 슬롯을 1칸 더 쓴다. 한 칸만 남으면 원본만 시전한다. 혈통 특기 세 개 대신 그림자·환영 주문 아홉 개를 배운다. 시전 능력치는 매력이다.",
+                "Your bloodline is the Shadow Plane. From 1st level, while toggled on, one shadow repeats your first eligible harmful sorcerer spell each round against the same target or point. The echo casts the base spell without metamagic and normally deals half damage, or a quarter on a successful disbelief save. Firing an echo costs one additional slot of the level used for the original. With only one slot left, only the original spell is cast. You lose three bloodline feats. You learn nine additional shadow and illusion spells. Charisma governs your spellcasting."),
+            ["bloodline.name"] = ("그림자 차원 혈통", "Shadow Plane Bloodline"),
+            ["bloodline.desc"] = ("그림자 소서러는 1레벨에 이 혈통을 자동으로 얻습니다. 그림자 메아리와 분신을 얻고 성장하면서 그림자·환영 주문 아홉 종을 배웁니다.", "A Shadow Sorcerer gains this bloodline automatically at level 1. It grants Shadow Echo, shadow doubles and nine shadow or illusion spells as you advance."),
             ["echo.name"] = ("그림자 메아리", "Shadow Echo"),
             ["echo.desc"] = (
                 "매 라운드 처음으로 조건을 충족한 해로운 소서러 주문(소마법 제외)의 효과가 끝나면, 0.5초 뒤 그림자 하나가 같은 대상이나 지점에 한 번 더 시전한다. 메아리는 별도 행동 없이 원본이 사용한 단계의 슬롯을 1칸 더 쓴다. 그 단계 슬롯이 한 칸만 남았다면 원본만 시전한다. 원본의 메타매직은 원본에만 적용된다. 메아리의 주문 내성과 불신에는 기본 주문 단계, 시전 능력치, 학파 집중 등 일반 보정을 쓴다. 일반 피해 주문의 메아리는 불신 실패 시 기본 피해의 절반, 성공 시 4분의 1을 준다. 불신에 성공하면 그림자 판정을 받는 비피해 효과도 무효화된다.",

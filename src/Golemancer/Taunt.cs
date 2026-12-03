@@ -166,9 +166,7 @@ namespace Golemancer
 
         static TauntSource SourceOn(UnitEntityData master, UnitEntityData golem)
         {
-            bool m = IsAttached(master);
-            bool g = golem != null && IsAttached(golem);
-            return m && g ? TauntSource.Both : m ? TauntSource.Master : g ? TauntSource.Golem : TauntSource.None;
+            return golem != null && IsAttached(golem) ? TauntSource.Golem : TauntSource.None;
         }
 
         // 기대 = 인자(Apply 면 코어가 적용 뒤 상태 Ready 로 계산한 값, 비적용 호출은 호출자의 TauntPlan.Expected). Both → TauntPlan.Fix 로 교정 + WARN.
@@ -177,11 +175,10 @@ namespace Golemancer
         {
             if (master == null) throw new ArgumentNullException("master");
             if (golem == null) throw new ArgumentNullException("golem", "Golemancer: Taunt.Reconcile needs the golem (GolemMaster.GolemOf)");
-            var current = SourceOn(master, golem);
-            if (current == TauntSource.Both) WotrClassMod.Common.ModContext.Log("WARN Golemancer: taunt on both " + master.CharacterName + " and the golem — fixing to " + expected);
-            var fix = TauntPlan.Fix(current, expected);
-            foreach (var d in fix.Detach) Detach(d == TauntSource.Golem ? golem : master);
-            if (fix.Attach.HasValue) Attach(fix.Attach.Value == TauntSource.Golem ? golem : master);
+            if (expected != TauntSource.None && expected != TauntSource.Golem) throw new ArgumentOutOfRangeException(nameof(expected));
+            bool active = IsAttached(golem);
+            if (expected == TauntSource.Golem && !active) Attach(golem);
+            if (expected == TauntSource.None && active) Detach(golem);
             var after = SourceOn(master, golem);
             if (after != expected) throw new InvalidOperationException("Golemancer: taunt source after reconcile is " + after + ", expected " + expected);
         }

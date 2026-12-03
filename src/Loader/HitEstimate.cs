@@ -21,6 +21,11 @@ namespace HomebrewClasses.Loader
 
         internal static string Ability(AbilityData ability, UnitEntityData target, AttackType type, bool ko)
         {
+            return SpellChance(ability,target,type,ko,false);
+        }
+
+        internal static string SpellChance(AbilityData ability, UnitEntityData target, AttackType type, bool ko, bool compact)
+        {
             var caster = ability.Caster.Unit;
             if (!ActionChecks.Revealed(caster, Kingmaker.Inspect.UnitInfoPart.Offence)) return null;
             var delivery = ability.Blueprint.GetComponent<AbilityEffectStickyTouch>()?.TouchDeliveryAbility ?? ability.Blueprint;
@@ -46,6 +51,7 @@ namespace HomebrewClasses.Loader
                 }
             int bonus = caster.Stats.BaseAttackBonus.ModifiedValue + caster.Stats.AdditionalAttackBonus.ModifiedValue + attribute.Bonus + focusBonus + odds.TargetBonus;
             string chance = odds.BandAt(bonus);
+            if (compact) return (touch ? (ko ? "예상 접촉 명중  " : "Est. touch hit  ") : (ko ? "예상 명중  " : "Est. hit  ")) + chance;
             string text = (touch ? (ko ? "예상 본체 접촉 명중 " : "estimated touch hit on target ") : (ko ? "예상 본체 명중 " : "estimated hit on target "))
                 + chance + " (" + bonus.ToString("+0;-0;+0") + (touch ? (ko ? " / 접촉 AC " : " / touch AC ") : " / AC ") + odds.Armor + ")";
             if (odds.RangeAdjustment != odds.AlternateRangeAdjustment)

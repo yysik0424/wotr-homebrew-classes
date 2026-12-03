@@ -23,6 +23,10 @@ namespace PhantomBlade
         public const string StandPoolResource = "9be2f97a91bf4a899a8a7d14385d3d8b";
         public const string FullAttackResource = "279e05937d0a467e959fa3c74befb43d";
         public const string StandPoolProperty = "f9fe720baa254168a8002e8721b1f94e";
+        public const string TouchBuff = "e706d32989ea4f5da3ef7d78aa7414f4";
+        public const string TouchAbility = "4553f9b96e9340a2ac7c8400e4065606";
+        public const string TouchPool = "e3d0d4e4946147ad956660a2540dc214";
+        public const string TouchFeature = "29db045e94a744f1880ec8033494cd6a";
         public const string ChaMin1Property = "5833ff9336774f12b9a9beefedf5b197";
         public const string StandFist1d4 = "615b0e53f6f34f538d9b9c56bc2cbc3b";
         public const string StandFist1d6 = "a7519f94ca0b44e6a30b8d499552c3e0";

@@ -27,7 +27,7 @@ using static WotrClassMod.Common.BlueprintUtil;
 
 namespace BlastMagus
 {
-    // 폭발(Blast Strike, 설계 §4.2·§4.9·§11-7, 정찰 §7·§8). 4레벨: 신속 행동 + 아케인 풀 1 → 1라운드 버프 → 다음 근접 제작 무기 명중에 블라스트 피해 규칙 1회(원거리·자연·맨손·무기 그룹 없는 형식 제외).
+    // 폭발(Blast Strike, 설계 §4.2·§4.9·§11-7, 정찰 §7·§8). 4레벨: 신속 행동 + 아케인 풀 3 → 1라운드 버프 → 다음 근접 제작 무기 명중에 블라스트 피해 규칙 1회(원거리·자연·맨손·무기 그룹 없는 형식 제외).
      
     //   - 능력 모양 = 본편 ArcaneAccuracyAbility(정찰 §8). 비용은 AbilityResourceLogic 이 낸다(모드 코드에 Spend 없음).
     //   - SourceAbility = 숨은 능력. 유닛에 주지 않는다. 피해 규칙의 SourceAbility(전투 로그 이름)와 SR 판정의 근거 능력일 뿐이다.
@@ -111,11 +111,7 @@ namespace BlastMagus
             applyBuff.Owner = Ability;
             if (!ReferenceEquals(applyBuff.Owner, Ability)) throw new InvalidOperationException("BlastMagus: ContextActionApplyBuff.Owner readback failed");
 
-            var resLogic = new AbilityResourceLogic { Amount = BlastRules.BlastStrikeCost };
-            SetField(resLogic, "m_RequiredResource", Ref<BlueprintAbilityResourceReference>(Guids.Game.ArcanePoolResourse));
-            SetField(resLogic, "m_IsSpendResource", true);
-            if (resLogic.RequiredResource != pool || !resLogic.IsSpendResource || resLogic.Amount != BlastRules.BlastStrikeCost)
-                throw new InvalidOperationException("BlastMagus: AbilityResourceLogic readback failed (ArcanePoolResourse, spend, amount " + BlastRules.BlastStrikeCost + ")");
+            var resLogic = BuildPoolCost(pool);
 
             var needBlast = new AbilityCasterHasFacts { NeedsAll = true };
             SetField(needBlast, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(BlastBlueprints.BlastFeature.AssetGuid.ToString()) });
@@ -152,6 +148,16 @@ namespace BlastMagus
             var levels = Archetype.Bp.AddFeatures.Where(e => e.Features.Contains(Feature)).Select(e => e.Level).ToArray();
             if (levels.Length != 1 || levels[0] != BlastRules.BlastStrikeLevel)
                 throw new InvalidOperationException("BlastMagus: BlastStrikeFeature archetype levels [" + string.Join(",", levels) + "], expected [" + BlastRules.BlastStrikeLevel + "]");
+        }
+
+        static AbilityResourceLogic BuildPoolCost(BlueprintAbilityResource pool)
+        {
+            var resLogic = new AbilityResourceLogic { Amount = BlastRules.BlastStrikeCost };
+            SetField(resLogic, "m_RequiredResource", Ref<BlueprintAbilityResourceReference>(Guids.Game.ArcanePoolResourse));
+            SetField(resLogic, "m_IsSpendResource", true);
+            if (resLogic.RequiredResource != pool || !resLogic.IsSpendResource || resLogic.Amount != BlastRules.BlastStrikeCost)
+                throw new InvalidOperationException("BlastMagus: AbilityResourceLogic readback failed (ArcanePoolResourse, spend, amount " + BlastRules.BlastStrikeCost + ")");
+            return resLogic;
         }
 
          

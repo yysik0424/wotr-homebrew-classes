@@ -29,6 +29,7 @@ namespace ManaShifter
         internal static BlueprintFeatureSelection Selection;
         internal static BlueprintFeature MinorPool, MajorUnlock, CombineTwo, CombineThree, CombineFive;
         internal static readonly Dictionary<string, BlueprintFeature> Learned = new Dictionary<string, BlueprintFeature>();
+        internal static readonly List<BlueprintFeature> MajorGrants = new List<BlueprintFeature>();
         internal static readonly Dictionary<string, BlueprintBuff> MajorBuffs = new Dictionary<string, BlueprintBuff>();
         internal static readonly Dictionary<string, BlueprintBuff> MinorBuffs = new Dictionary<string, BlueprintBuff>();
 
@@ -41,8 +42,8 @@ namespace ManaShifter
 
         internal static void RegisterText()
         {
-            B.Text("ChooseBeast", "마법 야수 형상", "Magical Beast Aspect", "마법 야수 하나를 배웁니다. 부분 변신은 즉시, 완전 변신은 쉬프터 4레벨부터 사용할 수 있습니다.",
-                "Learn a magical beast's minor form immediately and its major form from shifter level 4.");
+            B.Text("ChooseBeast", "마법 야수 형상", "Magical Beast Aspect", "마법 야수 하나를 배웁니다. 부분 변신은 즉시, 완전 변신은 쉬프터 10레벨부터 사용할 수 있습니다.",
+                "Learn a magical beast's minor form immediately and its major form from shifter level 10.");
             B.Text("MinorPool", "부분 변신", "Minor Form",
                 "신속 행동으로 부분 변신을 켜고 자유 행동으로 끕니다. 하루 총 3 + 쉬프터 레벨 분 동안, 1분 단위로 사용합니다.",
                 "Activate a minor form as a swift action and end it freely. You can use it for 3 + shifter level minutes per day, in one-minute increments.");
@@ -71,7 +72,7 @@ namespace ManaShifter
         {
             var icon = Get<BlueprintFeatureSelection>("121829d239124685b430f5263031bf83").Icon;
             MinorPool = B.Feature("MinorPool", icon);
-            AddComponents(MinorPool, Resource(AspectResource));
+            AddComponents(MinorPool, Resource(AspectResource), new LegacyMajorForms());
             MajorUnlock = B.Feature("MajorShape", icon);
             AddComponents(MajorUnlock, Resource(MajorResource));
             CombineTwo = B.Feature("CombineTwo", icon);
@@ -118,10 +119,11 @@ namespace ManaShifter
                     f.HideInUI = true;
                 });
                 B.Grant(grant, formAbility);
-                var atFour = new AddFeatureOnClassLevel { Level = 4 };
-                SetField(atFour, "m_Class", Ref<BlueprintCharacterClassReference>(Rules.Shifter));
-                SetField(atFour, "m_Feature", Reference<BlueprintFeatureReference>(grant));
-                AddComponents(feature, atFour);
+                MajorGrants.Add(grant);
+                var majorGrant = new AddFeatureOnClassLevel { Level = Rules.MajorFormLevel };
+                SetField(majorGrant, "m_Class", Ref<BlueprintCharacterClassReference>(Rules.Shifter));
+                SetField(majorGrant, "m_Feature", Reference<BlueprintFeatureReference>(grant));
+                AddComponents(feature, majorGrant);
                 BeastEffects.Configure(spec.Key, minor, major);
                 BeastEffects.GrantDailyResources(feature, spec.Key);
             }
@@ -225,5 +227,20 @@ namespace ManaShifter
             evt.AddDamageModifier(level >= 15 ? 6 : level >= 8 ? 4 : 2, Fact, ModifierDescriptor.UntypedStackable);
         }
         public void OnEventDidTrigger(RuleCalculateWeaponStats evt) { }
+    }
+
+    public sealed class LegacyMajorForms : UnitFactComponentDelegate, IAreaHandler, IGlobalSubscriber
+    {
+        public void OnAreaBeginUnloading() { }
+
+        public void OnAreaDidLoad()
+        {
+            if (Owner.Progression.GetClassLevel(B.Shifter) >= Rules.MajorFormLevel) return;
+            foreach (var shape in Forms.MajorBuffs.Values)
+                Owner.Buffs.GetBuff(shape)?.Remove();
+            foreach (var grant in Forms.MajorGrants)
+                if (Owner.GetFact(grant) is Feature fact) Owner.RemoveFact(fact);
+            if (Owner.GetFact(Forms.MajorUnlock) is Feature unlock) Owner.RemoveFact(unlock);
+        }
     }
 }

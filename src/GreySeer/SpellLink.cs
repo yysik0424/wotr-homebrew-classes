@@ -49,6 +49,14 @@ namespace GreySeer
 
     public class DesignateTarget : AbilityApplyEffect
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            var owner = ability.Caster.Unit;
+            var link = owner.Get<SwordLinkPart>();
+            return link?.Payment?.Guarded == Guarded && link.Command == null &&
+                link.Target?.IsInGame == true && !link.Target.State.IsDead && owner.IsEnemy(link.Target);
+        }
+
         public bool Guarded;
         public override void Apply(AbilityExecutionContext context, TargetWrapper target)
         {

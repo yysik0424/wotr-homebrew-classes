@@ -6,6 +6,7 @@ namespace GreySeer
     internal sealed class StrikePayment
     {
         readonly bool guarded;
+        internal bool Guarded => guarded;
         bool protectedCast;
         bool finished;
 
@@ -31,7 +32,7 @@ namespace GreySeer
     // Owner-approved progression and reservoir bands, 2026-11-23.
     internal static class Rules
     {
-        internal static readonly int[] ExchangeLevels = { 1, 5, 9, 13, 17 };
+        internal static readonly int[] ExchangeLevels = { 1, 3, 5, 7, 9, 11, 13, 15, 17, 19 };
         internal const int StrikeCost = 1;
 
         // Owner's 2026-11-27 progression: the three two-weapon feats and the level-19 improvement.

@@ -23,7 +23,6 @@ namespace Golemancer
 
         public static readonly ReflectionLookup[] All =
         {
-            new ReflectionLookup("mscorlib", "System.Collections.Generic.List`1", "_version", LookupKind.Field, LookupMode.Exact),
             // Checks\TextScenario.cs (S20, 2026-11-17): LocalizedString 의 실제 조회 키(비공개 인스턴스 메서드 — Shared 사슬 끝의 m_Key, dnlib 2026-11-17 @0x0000~0x0046). LoadString 이 이 키로 팩을 조회한다.
             new ReflectionLookup(A, "Kingmaker.Localization.LocalizedString", "GetActualKey", LookupKind.Method, LookupMode.Exact),
             // Checks\Scenarios.cs IdentifyForeignCopy (S11·S16, 2026-11-17): 다른 모드(PrestigePlus)의 후처리가 붙은 BlueprintsCache.Load(BlueprintGuid) 의 Harmony 패치 정보.
@@ -88,7 +87,6 @@ namespace Golemancer
             F("Kingmaker.UnitLogic.Mechanics.Components.ContextCalculateAbilityParamsBasedOnClass", "m_CharacterClass"),
              
             F("Kingmaker.UnitLogic.ActivatableAbilities.BlueprintActivatableAbility", "m_Buff"),
-            F("Kingmaker.UnitLogic.ActivatableAbilities.BlueprintActivatableAbility", "m_ActivateWithUnitCommand"),
             // T7 Repair.Build — 응급 수리 변형 6(AbilityVariants.m_Variants)과 변형의 부모(BlueprintAbility.m_Parent). dnlib 2026-11-14.
             F("Kingmaker.UnitLogic.Abilities.Components.AbilityVariants", "m_Variants"),
             F("Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility", "m_Parent"),
@@ -96,17 +94,12 @@ namespace Golemancer
             F("Kingmaker.UnitLogic.FactLogic.AddAdditionalLimb", "m_Weapon"),
             F("Kingmaker.UnitLogic.Mechanics.Components.AdditionalDiceOnAttack", "m_DamageEntries"),
             // T5 점검 S12 — 추출물 시전 가능 판정(비공개 게터, IL @017E-01E5). 억제 고정물의 SuppressBuffs.m_Buffs·m_ExcludedBuffs 는 FindField(잠금 정규식 밖, T4 D11 선례 — 없으면 이름 붙여 던진다).
-            new ReflectionLookup(A, "Kingmaker.UnitLogic.Abilities.AbilityData", "CanBeCastByCaster", LookupKind.Property, LookupMode.Exact),
             // T5 Fix round 2 확정 원장 — 정산한 상한 걷기(BaseDamage.MaximumValue 비공개 설정자 @0000-0007), 훅 등록 관측(RulebookEventBus.Hooks 비공개 정적 → m_DidTriggerHooks). dnlib 2026-11-12.
-            new ReflectionLookup(A, "Kingmaker.RuleSystem.Rules.Damage.BaseDamage", "MaximumValue", LookupKind.Property, LookupMode.Exact),
-            new ReflectionLookup(A, "Kingmaker.PubSubSystem.RulebookEventBus", "Hooks", LookupKind.StaticField, LookupMode.Exact),
-            new ReflectionLookup(A, "Kingmaker.PubSubSystem.RulebookEventHooksManager", "m_DidTriggerHooks", LookupKind.Field, LookupMode.Exact),
             // RulebookRegistry.IsGloballySubscribed — 규칙 처리기 구독 판정(EventBus.IsGloballySubscribed 는 IGlobalRulebookHandler<T> 만 구현한 객체에 항상 거짓, 2026-11-15 골렘술사 로그 결함).
             // 비공개 m_Listeners(GetField 직접 = Exact) · SubscribersList<>.List(닫힌 SubscribersList<> 형식에 직접 GetField = Exact). 필드 형식 잠금 = 시험 CheckRulebookSubscriptionProbes. dnlib 2026-11-15.
             new ReflectionLookup("Assembly-CSharp", "Kingmaker.PubSubSystem.RulebookSubscriptionManager`1", "m_Listeners", LookupKind.Field, LookupMode.Exact),
             new ReflectionLookup("Assembly-CSharp", "Kingmaker.PubSubSystem.SubscribersList`1", "List", LookupKind.Field, LookupMode.Exact),
             // Fusion.EnginePartsOf(2026-11-17 결함 수리) — OnPreSave 파트 집합 단언의 원본 목록(GetAll<EntityPart>() 는 UpdateCache @0014~001B 로 null). dnlib 2026-11-17.
-            new ReflectionLookup(A, "Kingmaker.EntitySystem.EntityPartsManager", "m_Parts", LookupKind.Field, LookupMode.Exact),
         };
     }
 }

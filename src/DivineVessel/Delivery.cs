@@ -16,7 +16,7 @@ using Kingmaker.Utility;
 
 namespace DivineVessel
 {
-    internal enum DeliveryRoute { Allies, Prayer, Hostile, Summon, NativePoint }
+    internal enum DeliveryRoute { Allies, Restoration, Prayer, Hostile, Summon, NativePoint }
 
     internal static class Delivery
     {
@@ -91,7 +91,7 @@ namespace DivineVessel
 
         static TargetWrapper Focus(UnitEntityData caster, BlueprintAbility spell, DeliveryRoute route, TargetWrapper focus)
         {
-            if (route == DeliveryRoute.Allies || route == DeliveryRoute.Prayer || spell.Range == AbilityRange.Personal) return caster;
+            if (IsAllied(route) || route == DeliveryRoute.Prayer || spell.Range == AbilityRange.Personal) return caster;
             var original = new AbilityData(spell, caster.Descriptor);
             if (route == DeliveryRoute.Summon || route == DeliveryRoute.NativePoint)
             {
@@ -120,13 +120,16 @@ namespace DivineVessel
             return Focus(caster, spell, DeliveryCatalog.Route(spell), focus) != null;
         }
 
-        internal static bool UsesAllyFocus(BlueprintAbility entry) => DeliveryCatalog.Route(Native(entry)) == DeliveryRoute.Allies;
+        static bool IsAllied(DeliveryRoute route) => route == DeliveryRoute.Allies || route == DeliveryRoute.Restoration;
+        internal static bool UsesAllyFocus(BlueprintAbility entry) => IsAllied(DeliveryCatalog.Route(Native(entry)));
+
+        internal static bool SharesDomainBuff(BlueprintAbility entry) => DeliveryCatalog.SharesBuff(Native(entry));
 
         internal static TargetWrapper DomainTarget(UnitEntityData caster, BlueprintAbility entry, TargetWrapper focus)
         {
             var spell = Native(entry);
             var route = DeliveryCatalog.Route(spell);
-            if (route != DeliveryRoute.Allies || spell.Range == AbilityRange.Personal)
+            if (!IsAllied(route) || spell.Range == AbilityRange.Personal)
                 return Focus(caster, spell, route, focus);
             var target = focus ?? new TargetWrapper(caster);
             if (target.Unit != null && caster.IsEnemy(target.Unit)) return null;
@@ -172,7 +175,7 @@ namespace DivineVessel
             var target = Focus(caster, spell, route, focus);
             if (target == null) return;
             var data = Spell(caster, entry, tier);
-            if (route != DeliveryRoute.Allies && route != DeliveryRoute.Prayer)
+            if (!IsAllied(route) && route != DeliveryRoute.Prayer)
             {
                 // Execute the native projectile/area/summon once. The outer positive/negative channel
                 // already paid the action and pool cost. RuleCastSpell would spend a second action's resources.
@@ -190,11 +193,13 @@ namespace DivineVessel
                 foreach (var candidate in area.Select(context, caster))
                     if (candidate.Unit != null && caster.IsEnemy(candidate.Unit)) recipients.Add(candidate.Unit);
             }
+            var fx = data.Blueprint.GetComponents<AbilitySpawnFx>().ToList();
             foreach (var recipient in recipients)
             {
                 if (recipient == null) continue;
                 TargetWrapper unit = recipient;
                 var context = Context(data, unit);
+                context.FxSpawners = fx;
                 context.Recalculate();
                 using (context.GetDataScope(unit))
                 {

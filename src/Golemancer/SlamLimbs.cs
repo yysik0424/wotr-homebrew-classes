@@ -148,15 +148,6 @@ namespace Golemancer
         }
 
         // 합체한 본체의 기대 id: 형태 버프가 없으면 없음, 정확히 1이면 그 키 × 표(max(합체 손 슬램, 표 값) − 손 슬램), 2 이상이면 던진다.
-        public static string WantedForMaster(UnitEntityData master, int masterLevel, bool overdrive)
-        {
-            if (master == null) throw new ArgumentNullException("master");
-            var forms = Fusion.FormsOn(master);
-            if (forms.Count == 0) return null;
-            if (forms.Count != 1) throw new InvalidOperationException("Golemancer: " + master.CharacterName + " has " + forms.Count + " fusion forms — cannot tell which slam its limbs use");
-            int extra = SlamRules.MasterExtraLimbs(masterLevel, overdrive);
-            return extra == 0 ? null : SlamRules.LimbId(Fusion.KeyOfForm(forms[0].Blueprint), extra);
-        }
 
         public static int AlchemistLevel(UnitEntityData master)
         {

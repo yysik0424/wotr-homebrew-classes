@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Designers.Mechanics.Facts;
@@ -90,10 +91,27 @@ namespace Spellfist
                 bonus += SpellfistRules.ReservoirMax(level, Owner.Stats.Intelligence.Bonus) - SpellfistRules.ReservoirBase;
         }
 
+        static readonly HashSet<BlueprintGuid> Retired = new HashSet<BlueprintGuid>(
+            ExploitGuids.Chain.Select(row => BlueprintGuid.Parse(row.clone))
+                .Concat(new[] { BlueprintGuid.Parse(Guids.ExploitSelection), BlueprintGuid.Parse(Guids.GreaterExploitsMarker11) }));
+
+        internal static void RemoveLegacyExploits(Kingmaker.EntitySystem.Entities.UnitEntityData owner)
+        {
+            owner.Progression.Selections.Remove(Exploits.Selection);
+            // Removing the parent normally revokes its granted abilities. Check the live
+            // collection again for orphaned abilities and temporary buffs from older saves.
+            foreach (var fact in owner.Facts.List.Where(f => Retired.Contains(f.Blueprint.AssetGuid)).ToArray())
+                if (owner.Facts.List.Contains(fact)) owner.RemoveFact(fact);
+            foreach (var buff in owner.Buffs.Enumerable.Where(b => b.Context?.SourceAbility != null
+                && Retired.Contains(b.Context.SourceAbility.AssetGuid)).ToArray())
+                buff.Remove();
+        }
+
         public void OnAreaBeginUnloading() { }
 
         public void OnAreaDidLoad()
         {
+            RemoveLegacyExploits(Owner);
             var resource = Get<BlueprintAbilityResource>(Guids.Game.ArcanistReservoirResource);
             if (Owner.Resources.GetResourceAmount(resource) > resource.GetMaxAmount(Owner))
                 Owner.Resources.Restore(resource);

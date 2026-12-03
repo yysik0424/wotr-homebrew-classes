@@ -1,5 +1,9 @@
 using System;
 using HarmonyLib;
+using Kingmaker.Blueprints;
+using Kingmaker.Blueprints.Items.Components;
+using Kingmaker.Blueprints.Items.Equipment;
+using Kingmaker.UI.Common;
 using Kingmaker.UnitLogic;
 using Kingmaker.EntitySystem.Entities;
 using Kingmaker.UnitLogic.FactLogic;
@@ -43,5 +47,22 @@ namespace DivineVessel
     {
         static bool Prefix(SpontaneousSpellConversion __instance) =>
             __instance.CharacterClass != Blueprints.Cleric || SpellbookGuards.Owner(__instance).GetSpellbook(Blueprints.Cleric) != null;
+    }
+
+    [HarmonyPatch(typeof(UIUtilityItem), nameof(UIUtilityItem.IsItemAbilityInSpellListOfUnit))]
+    internal static class ClericScrolls
+    {
+        static void Postfix(BlueprintItemEquipmentUsable item, UnitDescriptor unit, ref bool __result)
+        {
+            if (__result || item.Type != UsableItemType.Scroll || !SpellbookGuards.Vessel(unit?.Unit)) return;
+            var spell = item.GetComponent<CopyScroll>()?.CustomSpell ?? item.Ability;
+            var list = Blueprints.Cleric.Spellbook.SpellList;
+            for (; spell != null; spell = spell.Parent)
+            {
+                if (!spell.IsInSpellList(list)) continue;
+                __result = true;
+                return;
+            }
+        }
     }
 }

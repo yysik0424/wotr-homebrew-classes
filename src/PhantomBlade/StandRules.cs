@@ -196,19 +196,19 @@ namespace PhantomBlade
         // ② 전력 공격: 늘 허용, FullAttackStrikesPerHit 타, 세지 않음. 평상: MayStrike(쓴 수 < N)면 1타, 쓴 수 +1, 0→1 이면 첫 소모 시각 = now.
         // ③ 주사위 = DiceFor(level). 기록이 깨졌으면(시각 역행·음수·라운드 길이 ≤ 0) 던진다.
         // ④ Task 6d(귀신 접촉): ownerHit = 이번 본체 공격이 명중했는가(트리거는 빗나감에도 온다 — OnlyHit=false). TouchLevel 미만에서 빗나감 = 거부·세지 않음(6b 「첫 N 명중」 그대로).
-        //    TouchLevel 이상 = 명중·빗나감 같은 규칙(그 라운드 첫 N 「공격」), 허용이면 Touch = true. 레벨·전력 공격 검증은 빗나감에도 먼저 한다(조용히 건너뛰지 않음).
-        public static RushPlan PlanStrike(int used, TimeSpan firstUsedAt, TimeSpan now, TimeSpan roundLength, bool turnBased, bool roundEventPending, int level, bool fullAttackRound, bool ownerHit)
+        //    독립 타격 활성 중(TouchLevel 이상) 또는 전력 공격 중이면 빗나가도 접촉 굴림을 허용한다. 레벨·전력 공격 검증은 빗나감에도 먼저 한다(조용히 건너뛰지 않음).
+        public static RushPlan PlanStrike(int used, TimeSpan firstUsedAt, TimeSpan now, TimeSpan roundLength, bool turnBased, bool roundEventPending, int level, bool fullAttackRound, bool ownerHit, bool independentTouch)
         {
             Require(used >= 0, "used", used);
             if (turnBased && roundEventPending) throw new InvalidOperationException("PhantomBlade: roundEventPending is a real-time notion but turnBased is set (RoundEventPending returns false in turn-based combat)");
             if (roundLength <= TimeSpan.Zero) throw new ArgumentOutOfRangeException("roundLength", roundLength, "roundLength must be positive");
             if (used > 0 && now < firstUsedAt) throw new InvalidOperationException("PhantomBlade: rush round state is broken: game time " + now + " is before the round's first use " + firstUsedAt);
-            bool touch = IsTouchLevel(level); // 레벨 검증(러시 없는·모르는 레벨이면 던짐)
+            bool touch = IsTouchLevel(level) && (independentTouch || fullAttackRound); // 레벨 검증(러시 없는·모르는 레벨이면 던짐)
             if (fullAttackRound) Require(level >= FullAttackLevel, "level", level);
             int u = used;
             TimeSpan first = firstUsedAt;
             if (u > 0 && !turnBased && !roundEventPending && now - first >= roundLength) u = 0;
-            // 정당한 거부: 10 미만 러시는 명중에만 얹힌다(설계 §13.1·§13.3) — 빗나감은 라운드 타수를 쓰지 않는다.
+            // 일반 러시는 모든 레벨에서 명중에만 얹힌다(설계 §13.1·§13.3) — 빗나감은 라운드 타수를 쓰지 않는다.
             if (!touch && !ownerHit) return new RushPlan(false, 0, 0, 0, u, first, false);
             if (!MayStrike(u, level, fullAttackRound)) return new RushPlan(false, 0, 0, 0, u, first, false);
             if (!fullAttackRound)

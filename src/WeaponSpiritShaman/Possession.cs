@@ -402,6 +402,13 @@ namespace WeaponSpiritShaman
     // (블라스트 메이거스 BlastStateRestriction 과 같은 인터페이스). UI 문구에는 유닛이 넘어오지 않으므로(IAbilityCasterRestriction.GetAbilityCasterRestrictionUIText()) 조건 전체를 한 문장으로 보인다.
     public class PossessionGate : BlueprintComponent, IAbilityCasterRestriction
     {
+        public bool IsActionBarSelectionActive(Kingmaker.UnitLogic.Abilities.AbilityData ability)
+        {
+            foreach (var tier in Possession.Buffs)
+                if (tier != null && ability.Caster.Unit.Buffs.HasFact(tier)) return true;
+            return false;
+        }
+
          
         public bool IsCasterRestrictionPassed(UnitEntityData caster)
         {

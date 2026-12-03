@@ -33,6 +33,7 @@ namespace HomebrewClasses.Loader
         static readonly CombatPreview Instance = new CombatPreview();
         static Action<string> report;
         static bool failed;
+        internal static LoaderSettings Options = new LoaderSettings();
         // These are the same references that TurnController updates for map, portrait and target-selector hover.
         static readonly AccessTools.FieldRef<TurnBased.Controllers.TurnController, AbilityData> TurnAbility =
             AccessTools.FieldRefAccess<TurnBased.Controllers.TurnController, AbilityData>("m_CurrentAbilityInTargetSelector");
@@ -107,7 +108,7 @@ namespace HomebrewClasses.Loader
 
         static void AbilityTooltip(BlueprintAbility ___BlueprintAbility, AbilityData ___m_AbilityData, ref IEnumerable<ITooltipBrick> __result)
         {
-            if (!Active || ___BlueprintAbility == null) return;
+            if (!Options.PreviewTooltips || !Active || ___BlueprintAbility == null) return;
             try
             {
                 bool ko = ActionChecks.Korean(___BlueprintAbility);
@@ -117,7 +118,7 @@ namespace HomebrewClasses.Loader
         }
         static void ToggleTooltip(BlueprintActivatableAbility ___BlueprintActivatableAbility, ActivatableAbility ___m_Ability, ref IEnumerable<ITooltipBrick> __result)
         {
-            if (!Active || ___BlueprintActivatableAbility == null) return;
+            if (!Options.PreviewTooltips || !Active || ___BlueprintActivatableAbility == null) return;
             try { AddLine(SkillPreview.Toggle(___BlueprintActivatableAbility, ___m_Ability, ActionChecks.Korean(___BlueprintActivatableAbility)), ref __result); }
             catch (Exception ex) { Report(ex); }
         }
@@ -277,15 +278,15 @@ namespace HomebrewClasses.Loader
             shownTarget = target;
             nextRefresh = Time.unscaledTime + 0.25f;
             string text = null;
-            if (selected != null) text = SkillPreview.Selected(selected, target, ActionChecks.Korean(selected.Blueprint));
+            if (selected != null) text = CombatForecast.Ability(selected, target, ActionChecks.Korean(selected.Blueprint), Options);
             else if (target != null && turn?.SelectedUnit is UnitEntityData actor && actor.IsDirectlyControllable)
             {
                 bool ko = ActionChecks.Korean(null) || ActionChecks.Hangul(actor.CharacterName);
-                string values = WeaponPreview.Describe(actor, target, ko);
-                if (values != null) text = actor.CharacterName + " → " + target.CharacterName + "\n" + values;
+                string values = WeaponPreview.Panel(actor, target, ko, Options);
+                if (!string.IsNullOrEmpty(values)) text = actor.CharacterName + " → " + target.CharacterName + "\n" + values;
             }
-            if (notice != null && Time.unscaledTime < expires)
-                text = string.IsNullOrEmpty(text) ? notice : text + "\n" + notice;
+            if (Options.PreviewResults && string.IsNullOrEmpty(text) && notice != null && Time.unscaledTime < expires)
+                text = notice;
             if (string.IsNullOrEmpty(text)) { Hide(); return; }
             if (panel == null)
             {

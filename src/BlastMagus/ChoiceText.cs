@@ -240,7 +240,7 @@ namespace BlastMagus
                         "Ranged blast: standard action, {0} feet, ranged touch attack, spell resistance applies. Damage: {1} per blast rank + half your Intelligence modifier.",
                         BlastFacts.VanillaBlastRangeFeet, Dice(1));
                 strike = F("폭발({0}레벨부터, 신속 행동, 아케인 풀 {1}점): 다음 근접 제작 무기 명중에 블라스트 랭크당 {2} + 지능 수정치의 절반을 싣는다({3}레벨 {4}). 주문 저항을 받는다.",
-                    "Blast Strike (level {0}+, swift action, {1} arcane pool point): your next melee manufactured-weapon hit also deals {2} per blast rank + half your Intelligence modifier ({4} at level {3}); spell resistance applies.",
+                    "Blast Strike (level {0}+, swift action, {1} arcane pool points): your next melee manufactured-weapon hit also deals {2} per blast rank + half your Intelligence modifier ({4} at level {3}); spell resistance applies.",
                     BlastRules.BlastStrikeLevel, BlastRules.BlastStrikeCost, Dice(1), Rank().LastLevel, Dice(BlastRules.StrikeDice(BlastRules.BlastRank(Rank().LastLevel), false)));
             }
             else
@@ -254,7 +254,7 @@ namespace BlastMagus
                         "Ranged blast: standard action, {0} feet, ranged attack (not touch), no spell resistance. Damage: {1} per blast rank + blast rank + Intelligence modifier.",
                         BlastFacts.VanillaBlastRangeFeet, Dice(1));
                 strike = F("폭발({0}레벨부터, 신속 행동, 아케인 풀 {1}점): 다음 근접 제작 무기 명중에 블라스트 랭크당 {2} + 주사위 수 + 지능 수정치를 싣는다({3}레벨 {4}). 주문 저항을 받지 않고, 피해 감소에는 마법 피해로 취급된다.",
-                    "Blast Strike (level {0}+, swift action, {1} arcane pool point): your next melee manufactured-weapon hit also deals {2} per blast rank + the number of dice plus your Intelligence modifier ({4} at level {3}); no spell resistance, and it counts as magic against damage reduction.",
+                    "Blast Strike (level {0}+, swift action, {1} arcane pool points): your next melee manufactured-weapon hit also deals {2} per blast rank + the number of dice plus your Intelligence modifier ({4} at level {3}); no spell resistance, and it counts as magic against damage reduction.",
                     BlastRules.BlastStrikeLevel, BlastRules.BlastStrikeCost, Dice(1), Rank().LastLevel, Dice(BlastRules.StrikeDice(BlastRules.BlastRank(Rank().LastLevel), false)));
             }
             P warning = null;
@@ -301,7 +301,7 @@ namespace BlastMagus
                     "With the KineticistElementsExpanded mod enabled you can also choose {0} (physical) and {1} (energy).",
                     NameList(d, group(ElementSource.Kee, DamageKind.Physical)), NameList(d, group(ElementSource.Kee, DamageKind.Energy))),
                 F("원소와 상관없이 같은 것: 블라스트 랭크({0}레벨 {1}, {2}레벨 {3}), 폭발({4}레벨부터, 아케인 풀 {5}점 — 한글 패치의 비전력), 에너지 주입({6}, {7}레벨에 {8}씩 늘어 {9}).",
-                    "The same for every element: blast rank ({1} at level {0}, {3} at level {2}), Blast Strike (from level {4}, {5} arcane pool point), Energize Weapon ({6}, gaining {8} at levels {7}, up to {9}).",
+                    "The same for every element: blast rank ({1} at level {0}, {3} at level {2}), Blast Strike (from level {4}, {5} arcane pool points), Energize Weapon ({6}, gaining {8} at levels {7}, up to {9}).",
                     s.FirstLevel, s.FirstRank, s.LastLevel, s.TopRank, BlastRules.BlastStrikeLevel, BlastRules.BlastStrikeCost,
                     Dice(BlastRules.EnergizeDice(BlastFacts.MinLevel)), new P(string.Join("·", growth), string.Join(", ", growth)),
                     Dice(BlastRules.EnergizeDice(growth[0]) - BlastRules.EnergizeDice(growth[0] - 1)), Dice(BlastRules.EnergizeDice(BlastFacts.MaxLevel))),
@@ -341,7 +341,7 @@ namespace BlastMagus
         {
             return Lines(
                 F("신속 행동으로 아케인 풀 {0}점을 쓴다. 이 라운드에 성공시키는 다음 근접 제작 무기 명중 한 번에 블라스트 피해 전체(주사위와 블라스트 피해 보너스)가 실린다.",
-                    "Swift action, spending {0} arcane pool point. The next melee manufactured-weapon hit you land this round carries the full blast damage (its dice and its blast damage bonus).", BlastRules.BlastStrikeCost),
+                    "Swift action, spending {0} arcane pool points. The next melee manufactured-weapon hit you land this round carries the full blast damage (its dice and its blast damage bonus).", BlastRules.BlastStrikeCost),
                 StrikeDiceLine(),
                 new P("에너지 원소의 폭발은 피해 보너스가 지능 수정치의 절반이고 주문 저항을 받는다.", "For energy elements the damage bonus is half your Intelligence modifier and spell resistance applies."),
                 new P("물리 원소의 폭발은 피해 보너스가 주사위 수 + 지능 수정치이고, 주문 저항을 받지 않으며, 피해 감소에는 마법 피해로 취급된다(DR/마법 통과).",

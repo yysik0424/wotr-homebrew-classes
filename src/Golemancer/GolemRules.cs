@@ -36,7 +36,6 @@ namespace Golemancer
             // 출처: 본편 StoneGolemSlow 341cd9a1… AbilityTargetsAround 10피트(정찰 §7)
             public static readonly int SlowAuraRadiusFeet = 10;
             // 출처: 설계 §4.1·§4.7 「10레벨부터 골렘을 입는다」(StringsTable Archetype.Description), 계획 T5 Archetype.AddAt(10, 합체 특성)
-            public static readonly int FusionLevel = 10;
              
             public static readonly int RepairPercentPerSlotLevel = 10;
             // 출처: 본편 AlchemistSpellLevels bf4a0a03… Levels[20].Count = [0,5,5,5,5,5,5] — 추출물 슬롯 레벨 1..6(시험 `jbp: alchemist max extract level`)
@@ -44,7 +43,6 @@ namespace Golemancer
             // 출처: 설계 §4.7 「인접 필요」 — PF1 인접 = 5피트 칸(CRB 8장 전술 이동). 판정 = 두 유닛 중심 거리 − 두 Corpulence ≤ 5피트(엔진 접촉 사거리도 Corpulence 합에 더한다: AbilityData.GetApproachDistance @023C~0253)
             public static readonly int AdjacentFeet = 5;
             // 출처: 설계 §4.8·§4.9 「20레벨: 면역 공유」 — owner approval 2026-11-14(과부하 제외)
-            public static readonly int CapstoneLevel = 20;
              
             //   초 = 엔진 Rounds.Seconds(값 × 6초). 게임 동작 값이 아니라 FX 표시 시간이다.
             public static readonly int RepairFxLifetimeRounds = 1;
@@ -61,7 +59,6 @@ namespace Golemancer
             // 출처: 설계 §4.4 「골렘 슬램 1회」 = 재질 버프(Polymorph) 주 손 1개(Materials.BuildBuff m_MainHand, m_OffHand null) — 표 값에서 이것을 뺀 만큼이 추가 사지(소유자 결정 2026-11-16 의 파생 기준).
             public static readonly int GolemHandSlams = 1;
             // 출처: 설계 §4.7 「합체 = 슬램 2회」 = 형태 버프(Polymorph) 주 손 + 보조 손(Fusion.BuildForm m_MainHand·m_OffHand) — 소유자 결정 2026-11-16: 합체 중 횟수 = max(이 값, 표 값).
-            public static readonly int FusionHandSlams = 2;
             // 출처: 소유자 결정 2026-11-16 「골렘 폭주 지속 = 소모한 추출물의 주문 레벨 × 2 라운드」(1레벨 2라운드 … 6레벨 12라운드) — OverdriveRules.DurationRounds.
             public static readonly int OverdriveRoundsPerExtractLevel = 2;
             // 출처: 소유자 결정 2026-11-16 「골렘 폭주 학파 효과」 — 소모한 추출물의 학파 → 지속 동안의 추가 효과(유일한 원장 — 버프·문구·시험이 여기서 파생, C4). 학파 없음은 효과 없음(행 없음).

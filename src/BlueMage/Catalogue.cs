@@ -5,20 +5,20 @@ namespace BlueMage
     internal sealed class Technique
     {
         internal readonly int Tier;
-        internal readonly string Source, Korean, English, Boss;
-        internal BlueprintAbility Spell;
-        internal Technique(int tier, string source, string korean, string english, string boss = null)
-        { Tier = tier; Source = source; Korean = korean; English = english; Boss = boss; }
+        internal readonly string Source, Korean, English, Boss, Brain, LegacySource;
+        internal BlueprintAbility Spell, LegacySpell;
+        internal Technique(int tier, string source, string korean, string english, string boss = null, string brain = null, string legacySource = null)
+        { Tier = tier; Source = source; Brain = brain; LegacySource = legacySource; Korean = korean; English = english; Boss = boss; }
     }
 
     internal static class Catalogue
     {
         internal static readonly Technique[] All = {
             new Technique(1, "d72908910a97ec742920c0e702aeb6dd", "산성 침", "Acid Spit"),
-            new Technique(1, "4ac47ddb9fa1eaf43a1b6809980cfbd2", "마력유도탄", "Magic Missile"),
-            new Technique(1, "bd81a3931aa285a4f9844585b5d97e51", "공포 유발", "Cause Fear"),
-            new Technique(1, "4783c3709a74a794dbe7c8e7e0b1b038", "불타는 손", "Burning Hands"),
-            new Technique(1, "3d01ee7e4f16aab478c23923c9e9ea8b", "보호의 심판", "Judgment of Protection", "64dcc27d70edc1148b31257fcc2241ce"),
+            new Technique(1, MarketTechniques.Gnaw, "쥐떼의 갉아먹기", "Swarm Gnaw", legacySource: "4ac47ddb9fa1eaf43a1b6809980cfbd2"),
+            new Technique(1, MarketTechniques.Stench, "드레치의 악취", "Dretch Stench", brain: "86647d6fddd579840a06e4f4de114c20", legacySource: "bd81a3931aa285a4f9844585b5d97e51"),
+            new Technique(1, MarketTechniques.Rend, "아브리칸딜루의 갑옷 찢기", "Abrikandilu Armor Rend", brain: "abd5d305d6181cf43b1e138d79956303", legacySource: "4783c3709a74a794dbe7c8e7e0b1b038"),
+            new Technique(1, MarketTechniques.Claw, "그림자 악마의 서리 발톱", "Shadow Demon's Frost Claw", boss: "d4b8db4dd6e88754086a5bab18974422", legacySource: MarketTechniques.OldJudgment),
             new Technique(2, "ffe49c45f3686fe4ba4ee133b5267701", "화염 숨결", "Fiery Breath"),
             new Technique(2, "27695731aa092bc488c6092bfc68e31d", "육신 버리기", "Abandon Flesh"),
             new Technique(2, "3e4ab69ada402d145a5e0ad3ad4b8564", "거울상", "Mirror Image"),

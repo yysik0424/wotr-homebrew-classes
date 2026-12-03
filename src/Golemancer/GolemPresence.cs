@@ -56,11 +56,6 @@ namespace Golemancer
             return pet.SaddledPart != null && pet.SaddledPart.Rider != null;
         }
 
-        static bool FusionBusy(UnitEntityData master)
-        {
-            var fusion = master.Get<UnitPartGolemFusion>();
-            return fusion != null && (fusion.HiddenByUs || fusion.CurState != FusionState.Idle);
-        }
 
         static bool InCombat(UnitEntityData master, UnitEntityData pet)
         {
@@ -91,7 +86,7 @@ namespace Golemancer
         // The separate UnitPartPet.ShouldBeHidden flag belongs to the game's story and fusion systems.
         internal static void Reconcile(UnitEntityData master, UnitPartGolemMaster part)
         {
-            if (part == null || part.Called == true || part.Life.InFlight != null || Fusion.IsPreview(master)) return;
+            if (part == null || part.Called == true || part.Life.InFlight != null || !string.IsNullOrEmpty(master.PreviewOf.Id)) return;
             var pet = Bound(master, part);
             if ((object)pet == null) return;
             if (!part.Called.HasValue)
@@ -99,15 +94,22 @@ namespace Golemancer
                 var game = Game.Instance;
                 if (game == null || game.Player == null || game.CurrentlyLoadedArea == null || master.HoldingState == null
                     || (LoadingProcess.Instance != null && LoadingProcess.Instance.IsLoadingInProcess)) return;
-                part.Called = GolemPresenceRules.KeepLegacyPet(InCombat(master, pet), Mounted(pet), FusionBusy(master), Overdriven(master), part.Broken || pet.State.IsDead);
+                part.Called = GolemPresenceRules.KeepLegacyPet(InCombat(master, pet), Mounted(pet), Overdriven(master), part.Broken || pet.State.IsDead);
             }
-            if (part.Called == false && pet.IsInGame && !Mounted(pet) && !FusionBusy(master))
+            if (part.Called == false && pet.IsInGame && !Mounted(pet))
                 pet.IsInGame = false;
+        }
+
+        internal static bool CalledAndPresent(UnitEntityData master)
+        {
+            var part = master.Get<UnitPartGolemMaster>();
+            var pet = Bound(master, part);
+            return (object)pet != null && !part.Broken && !pet.State.IsDead && IsPresentForAbility(master, part, pet);
         }
 
         static UnitEntityData Available(UnitEntityData master, bool call)
         {
-            if ((object)master == null || master.Destroyed || master.DestroyMark || !master.IsInGame || !master.IsPlayerFaction || master.State.IsDead || Fusion.IsPreview(master)) return null;
+            if ((object)master == null || master.Destroyed || master.DestroyMark || !master.IsInGame || !master.IsPlayerFaction || master.State.IsDead || !string.IsNullOrEmpty(master.PreviewOf.Id)) return null;
             var part = master.Get<UnitPartGolemMaster>();
             if (part == null || !part.Called.HasValue || part.Called.Value == call || part.Broken || part.Life.InFlight != null) return null;
             var state = part.Life.State;
@@ -118,7 +120,7 @@ namespace Golemancer
             var pet = Bound(master, part);
             if ((object)pet == null || pet.IsInGame == call || pet.State.IsDead || pet.HoldingState == null || !ReferenceEquals(pet.HoldingState, master.HoldingState)) return null;
             var companion = pet.Get<UnitPartPet>();
-            if (companion == null || companion.ShouldBeHidden || Mounted(pet) || FusionBusy(master) || Overdriven(master)) return null;
+            if (companion == null || companion.ShouldBeHidden || Mounted(pet) || Overdriven(master)) return null;
             return GolemPresenceRules.AllowsCombat(call, InCombat(master, pet)) ? pet : null;
         }
 
@@ -126,7 +128,7 @@ namespace Golemancer
 
         internal static bool IsPresentForAbility(UnitEntityData master, UnitPartGolemMaster part, UnitEntityData pet)
         {
-            return (object)pet != null && part.Called != false && (pet.IsInGame || FusionBusy(master));
+            return (object)pet != null && part.Called != false && pet.IsInGame;
         }
 
         public static bool TryUse(UnitEntityData master, bool call)
@@ -157,6 +159,9 @@ namespace Golemancer
 
     public sealed class GolemPresenceRestriction : BlueprintComponent, IAbilityCasterRestriction
     {
+        public bool IsActionBarSelectionActive(Kingmaker.UnitLogic.Abilities.AbilityData ability)
+            => Call && GolemPresence.CalledAndPresent(ability.Caster.Unit);
+
         public bool Call;
         public bool IsCasterRestrictionPassed(UnitEntityData caster) { return GolemPresence.CanUse(caster, Call); }
         public string GetAbilityCasterRestrictionUIText() { return Strings.Resolve(ModContext.StringPrefix + (Call ? "GolemCall.Unavailable" : "GolemDismiss.Unavailable")); }

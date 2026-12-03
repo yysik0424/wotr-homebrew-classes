@@ -19,7 +19,7 @@ namespace Spellfist
         // 대신 아래 형식만 하나씩 패치한다 = 이 DLL 의 [HarmonyPatch] 형식 전부에서 공용 BlueprintsCacheInitPatch 를 뺀 것(시험이 집합 일치를 고정 — 공용에 패치가 늘면 시험이 빨개진다).
         // 공용 Checks\CheckPatches 는 [HarmonyPatch] 가 없고 CheckRunner.Begin 이 RUN_CHECKS.txt 가 있을 때 직접 건다(PatchAll 과 무관하게 그대로 동작).
         // SpellListPatch(FistSpellstrike.cs) = 판정 J1 의 Harmony 예외 1건(UnitPartMagus.IsSpellFromMagusSpellList Postfix, 설계 §11-12).
-        static readonly Type[] PatchTypes = { typeof(LocaleChangedPatch), typeof(GetTextPatch), typeof(BrawlerHook), typeof(SpellListPatch), typeof(ExploitPrerequisite), typeof(ReservoirBookPatch) };
+        static readonly Type[] PatchTypes = { typeof(LocaleChangedPatch), typeof(GetTextPatch), typeof(BrawlerHook), typeof(SpellListPatch), typeof(ReservoirBookPatch) };
 
         public static bool Load(UnityModManager.ModEntry modEntry)
         {

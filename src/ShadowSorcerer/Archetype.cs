@@ -59,6 +59,16 @@ namespace ShadowSorcerer
                 SetField(f, "m_DescriptionShort", NoText()); // 2026-11-17: 짧은 설명 없음 = 본편 jbp 의 빈 키(엔진 get_DescriptionShort 가 빈 값이면 설명으로 대체, null 이면 "<null>")
                 f.IsClassFeature = true;
             });
+            var bloodline = Create<BlueprintFeature>("ShadowPlaneBloodline", Guids.ShadowPlaneBloodline, f => {
+                SetField(f, "m_DisplayName", Strings.L("bloodline.name"));
+                SetField(f, "m_Description", Strings.L("bloodline.desc"));
+                SetField(f, "m_DescriptionShort", NoText());
+                f.IsClassFeature = true;
+                f.Ranks = 1;
+            });
+            var grant = new Kingmaker.UnitLogic.FactLogic.AddFacts();
+            SetField(grant, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(Guids.ShadowPlaneBloodline) });
+            AddComponents(EchoFeature, grant, new RetireChosenBloodline());
             AddAt(ShadowRules.MinLevel, EchoFeature);
             // 분신 표시는 이전 세이브의 GUID와 이름도 등록하며, 신규 레벨 상승에는 현재 단계표만 적용한다.
             string[] guids = { Guids.Doubles1, Guids.Doubles2, Guids.Doubles3 };

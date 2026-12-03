@@ -48,12 +48,7 @@ namespace HomebrewClasses.Loader
             var hand = meleeOnly ? actor.GetThreatHandMelee(false) : actor.GetThreatHand();
             var weapon = hand?.MaybeWeapon;
             if (weapon == null) return null;
-            if (!ReferenceEquals(actor, owner) || Time.unscaledTime >= refreshAt)
-            {
-                cache.Clear();
-                owner = actor;
-                refreshAt = Time.unscaledTime + 1f;
-            }
+            RefreshSheet(actor);
             var main = Sheet(actor, hand);
             bool revealed = ActionChecks.Revealed(target, UnitInfoPart.Defence);
             bool touch = weapon.Blueprint.AttackType.IsTouch();
@@ -77,6 +72,53 @@ namespace HomebrewClasses.Loader
                 text += " · " + other.Weapon.Name + " " + string.Join("/", stats.Attacks.Select(v => side.At(v + side.TargetBonus, side.Armor)));
             }
             return text;
+        }
+
+        static void RefreshSheet(UnitEntityData actor)
+        {
+            if (!ReferenceEquals(actor, owner) || Time.unscaledTime >= refreshAt)
+            {
+                cache.Clear();
+                owner = actor;
+                refreshAt = Time.unscaledTime + 1f;
+            }
+        }
+
+        internal static string Panel(UnitEntityData actor, UnitEntityData target, bool ko, LoaderSettings options, bool melee = false, bool full = true)
+        {
+            if (actor == null || target == null || target.Destroyed || !actor.IsPlayerFaction || !actor.IsEnemy(target)) return null;
+            var hand = melee ? actor.GetThreatHandMelee(false) : actor.GetThreatHand();
+            var weapon = hand?.MaybeWeapon;
+            if (weapon == null) return null;
+            RefreshSheet(actor);
+            var stats = Sheet(actor, hand);
+            var rows = new List<string>();
+            bool seen = ActionChecks.Revealed(target, UnitInfoPart.Defence);
+            bool touch = weapon.Blueprint.AttackType.IsTouch();
+            var odds = seen ? AttackOdds.Read(actor,target,weapon.Blueprint.AttackType,true) : null;
+            if (options.PreviewHit && stats.Attacks?.Length > 0)
+                rows.Add((ko ? "예상 명중  " : "Est. hit  ") + (seen ? odds.BandAt(stats.Attacks[0]+odds.TargetBonus) : (ko ? "미확인" : "unknown")));
+            if (options.PreviewEffects && !string.IsNullOrEmpty(stats.Damage))
+                rows.Add((ko ? "기본 피해  " : "Base damage  ") + stats.Damage);
+            if (options.PreviewDefenses && seen) {
+                string label = touch ? (ko ? "접촉 AC  " : "Touch AC  ") : "AC  ";
+                rows.Add(label + odds.Armor + odds.Details(ko));
+            }
+            if (full && options.PreviewFollowUps && seen) {
+                var hands = new List<WeaponSlot> { hand, actor.Body.PrimaryHand, actor.Body.SecondaryHand };
+                if (actor.Body.AdditionalLimbs != null) hands.AddRange(actor.Body.AdditionalLimbs);
+                var visited = new HashSet<ItemEntityWeapon>();
+                foreach (var slot in hands) {
+                    var other = slot?.MaybeWeapon;
+                    if (other == null || !visited.Add(other)) continue;
+                    var attacks = Sheet(actor,slot).Attacks;
+                    if (attacks == null) continue;
+                    var side = other == weapon ? odds : AttackOdds.Read(actor,target,other.Blueprint.AttackType,true);
+                    var chances = attacks.Skip(other == weapon ? 1 : 0).Select(x => side.At(x+side.TargetBonus,side.Armor)).ToArray();
+                    if (chances.Length > 0) rows.Add(other.Name + (ko ? " 후속  " : " follow-up  ") + string.Join(" / ",chances));
+                }
+            }
+            return string.Join("\n",rows);
         }
 
         internal static string FormatForecast(AttackOdds odds, int[] attacks, bool touch, string range, bool ko, bool full)

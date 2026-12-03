@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md)
 
-A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod Manager mod. Command a pack of animals as a hunter, wear your golem as an alchemist, or fight alongside an ancestral weapon as a barbarian.
+A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity Mod Manager mod. Command a pack of animals as a hunter, send your golem to the front line as an alchemist, or fight alongside an ancestral weapon as a barbarian.
 
 > [Download 0.22.3-beta for Unity Mod Manager](https://github.com/yysik0424/wotr-homebrew-classes/releases/download/v0.22.3-beta/HomebrewClasses-0.22.3-beta.zip) · [Release notes and test coverage](release-notes-0.22.3-beta.md)
 
@@ -383,7 +383,7 @@ Fighter bonus feats (levels 1, 2, 4, 6, … 20), Weapon Training (5, 9, 13, 17),
 | 6 | Guardian Phantom Ranged Guard | +2 AC against ranged attacks while the phantom is manifest |
 | 7 | Guardian Phantom Rush — twice per round | The per-round limit rises to 2 (still one blow per attack) |
 | 10 | Ghost Slash: 2 Projectiles | Ghost Slash fires 2 projectiles |
-| 10 | (Rush rule change — no separate feature) | The phantom now follows up even when your attack **misses**. It makes its own melee touch attack (base attack bonus + Charisma modifier against touch AC). A missed attack still uses up one of that round's follow-ups |
+| 10 | Independent Phantom Strike | Development build 0.22.9-beta. A swift action while the phantom is manifested. Use it 1 + your Charisma modifier times per day (minimum 1), for your Charisma modifier in rounds (minimum 1). The phantom rolls a touch attack even if you miss. This ability has its own uses. |
 | 11 | Guardian Phantom Rush — 3 times per round | Per-round limit of 3 |
 | 14 | Guardian Phantom Ranged Guard (second step) | The AC bonus against ranged attacks rises to +4 in total |
 | 15 | Guardian Phantom Rush — 4 times per round | Per-round limit of 4 |
@@ -415,9 +415,9 @@ Automatic. There are only two rules.
 | 15–18 | 4 |
 | 19–20 | 5 |
 
-What gets counted changes at level 10.
+When Independent Phantom Strike expires, any remaining follow-ups that round trigger on melee hits.
 
-| | Levels 3–9 | Level 10 and up |
+| | Ordinary Rush (all levels) | Independent Phantom Strike active (level 10+) |
 |---|---|---|
 | The phantom follows up when | your attack **hits** | you attack, **hit or miss** |
 | What counts against the limit | only attacks that hit (a miss uses nothing) | every attack (a miss counts as one) |
@@ -427,7 +427,7 @@ Examples:
 
 - Level 7 (limit 2), two attacks, both hit: 2 phantom blows.
 - Level 7 (limit 2), first attack misses, second hits: 1 phantom blow.
-- Level 11 (limit 3), four attacks under haste: the phantom follows up on the first three (rolling on its own even if they miss) and not on the fourth.
+- Level 11 (limit 3), four attacks under haste with Independent Phantom Strike active: the phantom follows up on the first three (rolling on its own even if they miss) and not on the fourth.
 - Level 3 (limit 1), your regular attack and an attack of opportunity both hit: 1 phantom blow, on whichever hit first.
 
 A fighter's number of attacks grows at about the same levels as the limit does, so in ordinary play nearly every attack gets one phantom blow. The limit only bites when haste, two-weapon fighting or attacks of opportunity give you more attacks than it allows.
@@ -448,11 +448,11 @@ A fighter's number of attacks grows at about the same levels as the limit does, 
 | 6 | 1 | 1d6 | Rides on your hits |
 | 7–8 | 2 | 1d6 | Rides on your hits |
 | 9 | 2 | 1d8 | Rides on your hits |
-| 10 | 2 | 1d8 | Touch attack per attack |
-| 11 | 3 | 1d8 | Touch attack per attack |
-| 12–14 | 3 | 1d10 | Touch attack per attack |
-| 15–18 | 4 | 2d6 | Touch attack per attack |
-| 19–20 | 5 | 2d6 | Touch attack per attack |
+| 10 | 2 | 1d8 | On hit, or touch attacks while Independent Phantom Strike is active |
+| 11 | 3 | 1d8 | On hit, or touch attacks while Independent Phantom Strike is active |
+| 12–14 | 3 | 1d10 | On hit, or touch attacks while Independent Phantom Strike is active |
+| 15–18 | 4 | 2d6 | On hit, or touch attacks while Independent Phantom Strike is active |
+| 19–20 | 5 | 2d6 | On hit, or touch attacks while Independent Phantom Strike is active |
 
 #### Ghost Slash
 
@@ -545,7 +545,7 @@ Existing Phantom Blades discard the retired absorption resource on area load.
 
 ### Overview
 
-The Blast Magus fits elemental detonations between blade and spell. At 1st level you pick one element, fire a kineticist-style ranged blast driven by Intelligence, and keep your melee weapon charged with extra damage of the same element. From 4th level you can spend 1 arcane pool point to load your next melee hit with a full blast's worth of damage. Spell Combat and Spellstrike are untouched, so a single hit can carry weapon damage, Energize Weapon, a touch spell and Blast Strike at once. The price is your cantrips, spell recall and the arcane pool's weapon enhancement. From level 20, the blast from Blast Strike deals its ordinary damage even when the weapon critically hits.
+The Blast Magus fits elemental detonations between blade and spell. At 1st level you pick one element, fire a kineticist-style ranged blast driven by Intelligence, and keep your melee weapon charged with extra damage of the same element. From development build 0.22.9-beta, at 4th level you can spend 3 arcane pool points to load your next melee hit with a full blast's worth of damage. Spell Combat and Spellstrike are untouched, so a single hit can carry weapon damage, Energize Weapon, a touch spell and Blast Strike at once. The price is your cantrips, spell recall and the arcane pool's weapon enhancement. From level 20, the blast from Blast Strike deals its ordinary damage even when the weapon critically hits.
 
 ### What you give up
 
@@ -572,7 +572,7 @@ Everything else is unchanged, including Spell Combat, Spellstrike and spellcasti
 | 1 | Energize Weapon | Free-action toggle. Every attack with a melee manufactured weapon deals +1d6 damage of your element |
 | 1, 3, 5, 7, 9, 11, 13, 15, 17, 19 | Blast Rank +1 | Blast rank rises by 1 (rank 1 at 1st level, rank 10 at 19th). Each rank adds to your blast damage dice |
 | 3, 6, 9, 12, 15, 18 | Blast Magus Arcana | Choose one magus arcana (the four weapon-enhancement-only arcana are not offered) |
-| 4 | Blast Strike | Swift action, 1 arcane pool point. Your next melee manufactured-weapon hit this round carries full blast damage (d6s equal to your blast rank, plus a bonus) |
+| 4 | Blast Strike | Swift action, 3 arcane pool points. Your next melee manufactured-weapon hit this round carries full blast damage (d6s equal to your blast rank, plus a bonus) |
 | 7 | Energize Weapon: 2d6 | Energize Weapon damage becomes 2d6 |
 | 13 | Energize Weapon: 3d6 | Energize Weapon damage becomes 3d6 |
 | 19 | Energize Weapon: 4d6 | Energize Weapon damage becomes 4d6 |
@@ -610,7 +610,7 @@ Everything else is unchanged, including Spell Combat, Spellstrike and spellcasti
 
 #### Blast Strike
 
-- Activation: swift action, targets yourself, costs 1 arcane pool point. It applies an effect that lasts 1 round.
+- Activation: swift action, targets yourself, costs 3 arcane pool points. It applies an effect that lasts 1 round.
 - Effect: the next hit you land that round with a **melee manufactured weapon** deals a separate packet of blast damage right after the weapon damage. If you miss, the effect stays and waits for your next hit in the same round; it ends when the round ends. In a full attack only the first hit triggers it.
 - Hits with unarmed strikes, natural attacks or ranged weapons do not trigger it (the effect remains).
 - A Spellstrike touch spell can ride the same hit.
@@ -687,7 +687,7 @@ Offered only while the KineticistElementsExpanded mod is enabled:
 
 ### Resources
 
-- Blast Pool (the arcane pool resource): half magus level + Intelligence modifier, recovered the same way as the base arcane pool. Blast Strike costs 1 point.
+- Blast Pool (the arcane pool resource): half magus level + Intelligence modifier, recovered the same way as the base arcane pool. Blast Strike costs 3 points. At level 20 with a +8 Intelligence modifier, an 18-point pool pays for six activations per rest.
 - Elemental Blast and Energize Weapon: no cost.
 - Burn: maximum 0. You cannot accept burn.
 
@@ -716,7 +716,7 @@ Offered only while the KineticistElementsExpanded mod is enabled:
 | Item | Details |
 |---|---|
 | Base class | Brawler — a class added by the external mod BrawlerClassWrath |
-| Key ability | Intelligence (spellcasting, reservoir, exploit DCs). Recommended abilities are Intelligence, Strength, Dexterity |
+| Key ability | Intelligence (spellcasting, reservoir). Recommended abilities are Intelligence, Strength, Dexterity |
 | Spellcasting | Changed — the non-casting brawler gains an arcanist-style arcane spellbook (Intelligence, up to 6th-level spells) |
 | Required mods | BrawlerClassWrath (without it this archetype does not appear) |
 | Optional integrations | Spellbook Merge 1.7.1 |
@@ -726,7 +726,7 @@ Offered only while the KineticistElementsExpanded mod is enabled:
 
 In development build 0.17.50-beta, character creation recommends Intelligence, Strength and Dexterity.
 
-The Spellfist is a brawler who carries arcane spells in the same body as the fists. At 1st level you pick three arcane schools, then prepare and cast only magus spells of those schools the way an arcanist does, reaching 6th-level spells at 16th level. A single arcane reservoir lets you pull spells forward as swift actions and powers a set of arcanist exploits. From 2nd level you hold a touch spell in your hand and discharge it through your unarmed flurry. You keep the brawler's bonus combat feats and flurry, and give up maneuver training, Knockout and Awesome Blow.
+The Spellfist is a brawler who carries arcane spells in the same body as the fists. At 1st level you pick three arcane schools, then prepare and cast only magus spells of those schools the way an arcanist does, reaching 6th-level spells at 16th level. A single arcane reservoir lets you pull spells forward as swift actions. From 2nd level you hold a touch spell in your hand and discharge it through your unarmed flurry. You keep the brawler's bonus combat feats and flurry, and give up maneuver training, Knockout and Awesome Blow.
 
 The main book can merge on the same mythic paths as the Magus book. Select Spellfist to advance arcane casting through a prestige class. A 9th-level Spellfist who chooses this book at Loremaster 1 reaches caster level 10 and unlocks 4th-level slots. Brawler Martial Training counts Brawler levels as Fighter and Monk levels for feat prerequisites.
 
@@ -734,13 +734,13 @@ The main book can merge on the same mythic paths as the Magus book. Select Spell
 
 | Level | Base feature | Notes |
 |---|---|---|
-| 3 | Maneuver Training (1st) | Replaced by an exploit choice |
+| 3 | Maneuver Training (1st) | — |
 | 4 | Knockout | No replacement |
-| 7 | Maneuver Training (2nd) | Replaced by an exploit choice |
-| 11 | Maneuver Training (3rd) | Replaced by an exploit choice |
-| 15 | Maneuver Training (4th) | Replaced by an exploit choice |
+| 7 | Maneuver Training (2nd) | — |
+| 11 | Maneuver Training (3rd) | — |
+| 15 | Maneuver Training (4th) | — |
 | 16 | Awesome Blow | The price of Fist Spellstrike |
-| 19 | Maneuver Training (5th) | Replaced by an exploit choice |
+| 19 | Maneuver Training (5th) | — |
 | 20 | Improved Awesome Blow | The price of Fist Spellstrike |
 
 Nothing else is removed from the brawler.
@@ -754,17 +754,11 @@ Nothing else is removed from the brawler.
 | 1 | Arcane Reservoir | Maximum = 3 + half your brawler level (rounded down) + Intelligence modifier. Refills fully on rest. |
 | 1 | Reservoir Quicken | Toggle. In combat, spells are cast as swift actions; each successful cast drains points equal to the spell level (minimum 1). |
 | 2 | Fist Spellstrike | Hold a touch spell from your Spellfist spellbook and deliver it with an unarmed strike (flurry included) or a melee weapon attack. |
-| 3 | Spellfist Exploits | Choose one exploit (1st) |
 | 4 | — | 2nd-level spells |
 | 7 | — | 3rd-level spells |
-| 7 | Spellfist Exploits | Choose one exploit (2nd) |
 | 10 | — | 4th-level spells |
-| 11 | Spellfist Exploits | Choose one exploit (3rd) |
-| 11 | Greater Exploits | Greater Spell Resistance becomes available |
 | 13 | — | 5th-level spells |
-| 15 | Spellfist Exploits | Choose one exploit (4th) |
 | 16 | — | 6th-level spells |
-| 19 | Spellfist Exploits | Choose one exploit (5th) |
 
 ### Abilities in detail
 
@@ -791,7 +785,7 @@ Cantrips are available from 1st level, but only if one of your schools has any (
 - A resource you gain automatically. Maximum = 3 + half your brawler level (rounded down) + Intelligence modifier.
 - Examples: 6 points at level 1 with a +3 modifier, 13 at level 10 with +5, and 22 at level 20 with +9.
 - It refills to the maximum when you rest, and also when you level up.
-- It pays for two things: Reservoir Quicken and exploits.
+- Pays the cost of Reservoir Quicken.
 
 #### Reservoir Quicken
 
@@ -812,16 +806,6 @@ Cantrips are available from 1st level, but only if one of your schools has any (
 - If the attack misses, the charge stays and rides on your next attack that hits.
 - There is no extra cost beyond the spell slot (and the reservoir points if you quickened the spell).
 - It pairs naturally with Reservoir Quicken: take the touch spell as a swift action, then deliver it with your flurry in the same round.
-
-#### Spellfist Exploits
-
-- You choose one at levels 3, 7, 11, 15 and 19, five in total. Each exploit can be chosen only once.
-- They do what the base game's arcanist exploits do, with different scaling:
-  - damage and effect rank use brawler level instead of arcanist level;
-  - saving throw DCs use Intelligence instead of Charisma;
-  - values that depend on caster level (Energy Shield resistance, save DCs) use character level.
-- Their cost is paid from the arcane reservoir.
-- The full list is in the exploit table under Choices.
 
 ### Choices
 
@@ -844,41 +828,17 @@ You make the same choice three times at 1st level and cannot pick a school twice
 - Universal spells (one cantrip in the base game) belong to no school and cannot be learned.
 - The choice cannot be undone.
 
-#### Exploits (levels 3, 7, 11, 15, 19 — choose five)
-
-Every exploit is paid for from the arcane reservoir. Values use your brawler level unless marked as based on character level. Exploits that allow a saving throw have DC = 10 + half your character level (at most 9) + your Intelligence modifier.
-
-| Exploit | Action and cost | Effect | Requirements |
-|---|---|---|---|
-| Dimensional Slide | Move action, 1 reservoir point | Teleport to a point within 30 feet. The distance does not grow with level. | — |
-| Arcane Barrier | Swift action, 1 reservoir point and up | Gain temporary hit points equal to your brawler level + your Intelligence modifier. Lasts 1 minute per brawler level, or until the temporary hit points are gone. Using it again replaces the temporary hit points and the duration (they do not stack). The cost rises by 1 with each use, up to 3, and returns to 1 when you rest. | — |
-| Energy Shield | Standard action, 1 reservoir point | Each use, choose acid, cold, electricity or fire and gain resistance to that energy. Resistance (by character level): 10 at levels 1-4, 15 at 5-9, 20 at 10-14, 25 at 15-19, 30 at 20. Lasts 1 minute per brawler level. | — |
-| Force Strike | Standard action, 1 reservoir point | Strike one enemy within 30 feet with force. It always hits: no attack roll and no saving throw. Damage: 1d4 force + your brawler level. | — |
-| Spell Resistance | Standard action, 1 reservoir point | Gain spell resistance equal to 6 + your brawler level for a number of rounds equal to your Intelligence modifier. | — |
-| Greater Spell Resistance | — | Whenever you use the Spell Resistance exploit, the spell resistance is 11 + your brawler level instead. It is not a separate ability; duration and cost are unchanged. | Brawler level 11, Spell Resistance exploit |
-| Shadow Veil | Standard action, 1 reservoir point | Every attack against you has a 20% miss chance, and you gain a +5 bonus on Stealth checks. Lasts your Intelligence modifier + 1 rounds. It does not grow with level. | — |
-| Wooden Flesh | Standard action, 1 reservoir point | Gain a +2 natural armor bonus to AC and damage reduction equal to your Intelligence modifier against physical damage that is not slashing (DR N/slashing), and count as a plant creature while it lasts. Lasts 1 minute per brawler level. | — |
-| Armored Mask | Standard action, 1 reservoir point | Gain the effect of mage armor (+4 armor bonus to AC for 1 hour per brawler level). If you already have mage armor, you instead gain shield of faith for 1 minute per brawler level (deflection bonus by character level: +2 at levels 1-5, +3 at 6-11, +4 at 12-17, +5 from 18). With the Archmage Armor mythic ability you get its improved version of mage armor instead. The armor bonus does not stack with the armor bonus of worn armor; only the higher one applies. | — |
-| Ice Missile | Standard action, 1 reservoir point | Ranged touch attack against one enemy within 30 feet. Cold damage (1 + (brawler level - 1) / 2, rounded down)d6 + your Intelligence modifier: 2d6 at level 3, 4d6 at 7, 6d6 at 11, 8d6 at 15, 10d6 at 19. A target that is hit and fails a Fortitude save is staggered for 1 round. The damage applies regardless of the save. | — |
-| Lightning Lance | Standard action, 1 reservoir point | Ranged touch attack against one enemy within 30 feet. Electricity damage with the same dice as Ice Missile. A target that is hit and fails a Fortitude save has a 20% miss chance on all of its attacks for 1 round (it is not blinded). The damage applies regardless of the save. | — |
-
-- Ice Missile and Lightning Lance: if you also have Powerful Exploit (Elemental Focus — Water / Air), which an Elemental Master arcanist gains at level 9 (through multiclassing), the damage dice become d8 (the number of dice stays the same).
-
-These eleven are the whole list. Other arcanist exploits (the ones that convert spell slots into reservoir points, Potent Magic and so on) are not offered.
-
 ### Feats
 
 - No feats are granted automatically.
 - The brawler's bonus combat feat slots are unchanged.
-- The maneuver training slots (levels 3, 7, 11, 15, 19) become exploit choices.
-- Spellfist exploits exist only in this archetype's own selection. They do not show up in the base game's extra-exploit feat lists.
 - No feats are added specifically for this archetype.
 
 ### Resources
 
 | Resource | Maximum | Recovery | Spent on |
 |---|---|---|---|
-| Arcane Reservoir | 3 + half your brawler level (rounded down) + Intelligence modifier | Fully on rest, fully on level-up | Reservoir Quicken (spell level, minimum 1), exploits (1 point; Arcane Barrier 1 to 3) |
+| Arcane Reservoir | 3 + half your brawler level (rounded down) + Intelligence modifier | Fully on rest, fully on level-up | Reservoir Quicken (spell level, minimum 1) |
 | Spell slots | Magus table for the same level | Rest | Casting spells |
 
 The reservoir is the same resource as the base game arcanist's arcane reservoir. Unlike the arcanist's, it refills completely on rest rather than halfway.
@@ -892,7 +852,7 @@ The reservoir is the same resource as the base game arcanist's arcane reservoir.
 - **Multiclass spellbooks**. From development version 0.19.13-beta, Reservoir Quicken applies only when casting from the Spellfist book. A spell also known as a wizard uses its usual action and preserves reservoir points when cast from a wizard slot.
 - **Magus multiclass**: not supported. With magus levels, Fist Spellstrike is not attached to the Spellfist spellbook and the magus's own Spellstrike is used as is.
 - **Other mods that alter Spellstrike**: when another mod has already allowed a spell for Spellstrike, that result is kept. This mod only adds spells from the Spellfist spellbook on top.
-- A Spellfist exploit satisfies feature prerequisites that name the corresponding arcanist exploit. Ice Missile and Lightning Lance each count toward their greater exploit.
+- As of development build 0.22.9-beta, Spellfist no longer grants exploits. Loading an area clears its former exploit choices and effects from existing characters.
 - **Known limitation**: if combat ends, or the reservoir drops and lowers the cap, before you turn the toggle off, a queued quickened cast may stay queued instead of being cancelled.
 
 </details>
@@ -1612,7 +1572,7 @@ On the selection screen each option has its own multi-line description. It lists
 
 ### Overview
 
-The Bulwark Mage is a front-line wizard who casts in heavy armor behind a tower shield. Armor and shields cause no arcane spell failure, and as you level you pick up the shield features of the fighter's Tower Shield Specialist along with armor training. The signature ability is Shield Rebuke: when a melee weapon hits you, your shield answers the attacker. The intended stance is a quarterstaff in one hand and a tower shield in the other. The price is steep — you give up your arcane school, arcane bond, Scribe Scroll and all five wizard bonus feats.
+The Bulwark Mage is a front-line wizard who casts in heavy armor behind a tower shield. Armor and shields cause no arcane spell failure, and as you level you pick up the shield features of the fighter's Tower Shield Specialist along with armor training. The signature ability is Shield Rebuke: when an enemy makes a melee weapon attack against you, roll an Intelligence-based melee touch attack to rebuke them. The intended stance is a quarterstaff in one hand and a tower shield in the other. The price is steep — you give up your arcane school, arcane bond, Scribe Scroll and all five wizard bonus feats.
 
 ### What you give up
 
@@ -1631,7 +1591,7 @@ The wizard spellbook, spell learning and the wizard's weapon proficiencies are u
 |---|---|---|
 | 1 | Bulwark Proficiency | Proficiency with light, medium and heavy armor and with all shields (bucklers, light, heavy and tower shields). None of them cause arcane spell failure |
 | 1 | One-Handed Staff | You can wield a quarterstaff in one hand (without the two-handed Strength bonus) |
-| 1 | Shield Rebuke | Learn one rebuke. The rebuke you keep active hits any attacker who strikes you with a melee weapon. Once per your round, 3 + Intelligence modifier times per day (minimum 1) |
+| 1 | Shield Rebuke | Learn one rebuke. Your active rebuke attempts a touch attack against an enemy who makes a melee weapon attack against you. Once per your round, 3 + Intelligence modifier times per day (minimum 1) |
 | 1 | Bonded Shield | While you hold a tower shield in your off hand, once per day you can regain one wizard spell you have already cast |
 | 2, 6, 10, 14, 18 | Burst Barrier | The base game's Tower Shield Specialist feature, unchanged. Five ranks |
 | 3, 7, 11, 15 | Armor Training | The fighter's Armor Training, ranks 1–4. Each rank raises your armor's maximum Dexterity bonus by 1 and reduces its armor check penalty by 1; armor no longer slows you |
@@ -1677,9 +1637,9 @@ Vortex pulls each enemy toward an open space beside you. Obstacles or occupied s
 
 **Trigger** — it fires automatically when all of the following are true:
 
-1. One of the rebukes you know is switched on (a toggle, free action; only one can be active at a time, and it stays on through rest).
+1. One of the rebukes you know is switched on (a toggle, free action; only one can be active at a time, and it stays on through rest). In development build 0.22.9-beta, choosing another rebuke immediately ends the previous one. You can also turn off the selected rebuke after spending your last use.
 2. You are holding a tower shield in your off hand.
-3. A melee weapon attack **hits** you (whether or not it deals damage).
+3. An enemy makes a melee weapon attack against you. In development build 0.22.9-beta their miss also triggers the rebuke. Roll a separate Intelligence-based melee touch attack. Missing spends one use.
 4. You have not rebuked yet during your current round.
 5. You have at least one daily use left.
 
@@ -1805,7 +1765,7 @@ Kept: spellcasting, the first blessing, bonus feats (levels 3, 6, 9, 12, 15, 18)
 | 1 | Chaos Rage | Free action, in combat only. +4 Strength and Constitution, +2 Will saves, -2 AC. Uses per day: max(1, half warpriest level + Wisdom modifier). You can cast spells while raging and are not fatigued afterwards |
 | 1 | Frenzied Casting (part of Chaos Rage) | Once per combat, the first eligible warpriest spell you cast while raging is cast as a swift action. Spell level cap 1 (2 at 7th level, 3 at 10th, 4 at 13th, 5 at 16th, 6 at 19th) |
 | 1 | Pain (part of Chaos Rage) | Each melee weapon hit on an enemy while raging adds 1 stack: -1 attack rolls, saves and skill checks per stack (at most -5) for 3 rounds. At 6 stacks the target makes a Will save (DC 10 + half warpriest level + Wisdom modifier) or is confused for 1d2 rounds |
-| 1 | Mutations of Madness | Each time you start a rage, 1-3 mutations (up to 4-8 at higher levels) are drawn at random from 32. A mutation drawn again stacks. All end with the rage |
+| 1 | Mutations of Madness | Each time you start a rage, 2-5 mutations (5-10 at higher levels) are drawn at random from 32. A mutation drawn again stacks. All end with the rage |
 | 3 | Chaos Rage: magic natural weapons | While raging, your natural weapon attacks count as magic |
 | 7 | Chaos Rage: cold iron and silver natural weapons | While raging, your natural weapon attacks also count as cold iron and silver |
 | 10 | Chaos Rage: chaotic and evil natural weapons | While raging, your natural weapon attacks also count as chaotic and evil, whatever your own alignment |
@@ -1854,15 +1814,16 @@ Kept: spellcasting, the first blessing, bonus feats (levels 3, 6, 9, 12, 15, 18)
 
 | Warpriest level | Number of mutations |
 |---|---|
-| 1-5 | 1-3 |
-| 6-10 | 2-5 |
-| 11-15 | 3-6 |
-| 16-20 | 4-8 |
+| 1-5 | 2-5 |
+| 6-10 | 3-6 |
+| 11-15 | 4-8 |
+| 16-20 | 5-10 |
 
 - Stacking: most mutations add their effect again when drawn again (see the stacking column in the Choices tables).
 - A mutation that would do nothing now is not drawn (that draw is made among the others):
   - Natural attacks whose slots are full: one bite, one gore, one tail, and two claws and pincers combined. The same attacks from your race, a polymorph or other effects count. The other natural attacks (Extra Arm, Tentacle, Stinger, Wings, Hooves, Talons, Neuro-Stinger) have no limit.
   - Tough Hide, Horrific Form and Long Limbs once already drawn (once per rage).
+  - Each harmful mutation can appear once per rage. Different harmful mutations can occur together.
 - If you become a wolf and then rage, you keep the wolf’s bite. The rage draws the usual number of mutations from the remaining eligible options, including harmful ones. It excludes the 12 natural attack mutations from that draw. Changing shape after starting a rage does not reroll its mutations.
 - Natural attacks: each adds one 1d6 natural attack to your full attack. While you hold a weapon it is a secondary attack (-5 on the attack roll, half the Strength bonus).
 - All mutations end when the rage ends. They do not change during a rage (a rage that is suppressed and then resumes keeps the mutations it already has). If you level up during a rage and your features are reapplied, the mutations are drawn again from scratch.
@@ -1932,11 +1893,11 @@ Harmful mutations (5)
 
 | Mutation | Effect | Stacking |
 |---|---|---|
-| Twisted Legs | -10 ft speed | Applies again |
-| Blurred Eyes | -2 on attack rolls | Applies again |
-| Exposed Nerves | -2 AC | Applies again |
-| Bursting Veins | You take 1 damage every round | 1 more damage each time |
-| Seething Mind | -2 on Will saves | Applies again |
+| Twisted Legs | -10 ft speed | Once per rage |
+| Blurred Eyes | -2 on attack rolls | Once per rage |
+| Exposed Nerves | -2 AC | Once per rage |
+| Bursting Veins | You take 1 damage every round | Once per rage |
+| Seething Mind | -2 on Will saves | Once per rage |
 
 Two-sided mutations (5) - the upside and the downside come together, and drawing one again adds both.
 
@@ -2446,11 +2407,14 @@ With the shadow toggled on, one shadow repeats your first eligible harmful sorce
 | Level | Base feature | Notes |
 |---|---|---|
 | 1 | Spells Given to Shadow | The shadow spends one extra slot to fire an echo. With one slot left you can still cast the original. |
+| 1 | Sorcerer bloodline selection | Development build 0.22.9-beta grants the Shadow Plane bloodline automatically. |
 | 7 | Bloodline Feat Selection | Removed |
 | 13 | Bloodline Feat Selection | Removed |
 | 19 | Bloodline Feat Selection | Removed |
 
-Your bloodline choice, bloodline powers, bloodline spells and bloodline arcana are all kept, and so is the Sorcerer bonus feat at level 1.
+From development build 0.22.9-beta, Shadow Sorcerers automatically gain the Shadow Plane bloodline at level 1. Its powers are Shadow Echo, the shadow doubles and nine additional spells.
+
+In development build 0.22.9-beta, loading an existing Shadow Sorcerer removes eligible old bloodline spells from the sorcerer spellbook, including matching spells learned manually. Spells still granted by another feature or the new bloodline, spells marked as mythic, and copies in other spellbooks are preserved.
 
 ### What you gain (by level)
 
@@ -2538,7 +2502,6 @@ Your bloodline choice, bloodline powers, bloodline spells and bloodline arcana a
 #### Shadow Arcana
 
 - At Sorcerer levels 3, 5, 7, 9, 11, 13, 15, 17 and 19 you automatically learn one spell of spell level 1 through 9. The spells are fixed, not chosen.
-- They are added on top of your bloodline spells.
 - If you already know the spell, nothing further is added.
 
 | Sorcerer level | Spell level | Spell |
@@ -2555,7 +2518,7 @@ Your bloodline choice, bloodline powers, bloodline spells and bloodline arcana a
 
 ### Choices
 
-The archetype adds no choices of its own. You pick a bloodline exactly as a base Sorcerer does and receive its powers, spells and arcana. Only the bloodline feat selections at levels 7, 13 and 19 are missing.
+The bloodline is automatic. You still choose your level 1 sorcerer bonus feat.
 
 ### Feats
 
@@ -2566,7 +2529,7 @@ The archetype adds no choices of its own. You pick a bloodline exactly as a base
 
 ### Resources
 
-- Shadow Echo uses no resource. Its only limit is one echoed spell per round.
+- You can echo one spell per round. When the echo fires, it spends one additional sorcerer slot of the level used for the original spell. If only one slot of that level remains before you cast, only the original fires.
 - Daily slots follow the standard sorcerer table. Existing remaining slots are preserved until rest refills the full allowance.
 
 ### Compatibility and notes
@@ -2600,9 +2563,9 @@ The archetype adds no choices of its own. You pick a bloodline exactly as a base
 | Aspect | Details |
 |---|---|
 | Base class | Arcanist. Intelligence governs spellcasting. Wield your chosen weapon and a quarterstaff together. |
-| Versions | The **0.17.39-beta** release includes the spell and weapon link. The **0.17.40-beta** development build adds staff spell storage. **0.17.41-beta** adds the permanent Strength 16 entry requirement and two-handed primary weapon choices. **0.17.42-beta** adds consumable wand cores. From **0.17.44-beta**, storing your own spell costs 1 arcane reservoir point. |
+| Versions | **0.22.8-beta** grants five exploit choices. Development build **0.22.9-beta** trades those choices and Greater Exploits for sword and staff training. |
 | Spellcasting | Standard arcanist preparation, casts per day and spell progression, reaching 9th-level spells at arcanist level 18. Consume Spells still lets you turn a spell slot into reservoir points. |
-| Abilities | Intelligence powers the arcane spellbook. Strength and weapon bonuses support ordinary melee attacks, while Charisma affects Consume Spells uses and many exploits. |
+| Abilities | Intelligence powers the arcane spellbook. Strength and weapon bonuses support ordinary melee attacks, while Charisma affects daily uses of Consume Spells. |
 | Class mod requirement | Included in Homebrew Classes. No separate class mod is required. |
 
 ### Overview
@@ -2615,7 +2578,9 @@ Hit an enemy with an arcanist spell to improve your next strike against it. Lead
 
 | Level | Exchange |
 |---|---|
-| 1, 5, 9, 13, 17 | Give up the arcanist exploit at each listed level. Keep the picks at 3, 7, 11, 15 and 19. |
+| Every odd level from 1 through 19 | All ten arcanist exploit selections. |
+| 1 | The reservoir options that boost the next spell’s caster level or save DC. |
+| 11 and 20 | Greater Exploits at level 11 and Magical Supremacy, which pays reservoir points in place of a spell slot, at level 20. |
 
 ### What you gain (by level)
 
@@ -2716,29 +2681,9 @@ Choose **Designate for Guarded Casting** when an enemy threatens your casting po
 
 For example, a threatened spell using a 5th-level slot costs 2 points to guard. With only 1 left, roll the normal defensive check and lose the follow-up. If nobody threatens the cast, even a guarded designation costs only 1 point when the strike goes ahead. Once protection has been paid for, a later interruption or a foe moving away does not refund it.
 
-#### Choosing your remaining exploits
+#### Spending your reservoir
 
-Your first normal exploit pick comes at level 3. Greater exploits open at level 11. The following options show how a frontline arcanist can spend the same points that fuel a sword strike.
-
-| Exploit | Use with sword and staff |
-|---|---|
-| Armored Mask | Spend a standard action and 1 point for mage armor. If mage armor is already active, gain shield of faith instead. You can do this before closing with the enemy. |
-| Dimensional Slide | Spend a move action and 1 point to reach a visible location within close range. Leave enough points for a follow-up if you intend to cast with your standard action. |
-| Shadow Veil | Spend 1 point for concealment (20% miss chance) and +5 Stealth. Charisma helps determine how long it lasts. |
-| Swift Consume | Consume a slot as a swift action, leaving movement and a standard-action spell available on the same turn. |
-The other native exploits span direct offense, protection and greater upgrades. An offensive exploit can deal damage, but its activation does not count as the arcanist spell that triggers a sword strike.
-
-| Exploit | Effect |
-|---|---|
-| Acid Jet / Ice Missile / Lightning Lance | Make a ranged touch attack for acid, cold or electricity. Sword and Staff's melee accuracy does not apply to these rolls. |
-| Flame Arc / Holy Water Jet | Send fire down a 30-foot line, or use holy water in a line against foes susceptible to it. |
-| Force Strike / Sonic Blast | Force Strike automatically hits one foe within 30 feet like magic missile for 1d4 + level. Sonic Blast makes a ranged touch attack for sonic damage. |
-| Arcane Barrier / Energy Shield | The barrier is a swift source of temporary HP equal to level + Charisma modifier. The shield resists one energy type, starting at 10 and reaching 30 at level 20. |
-| Wooden Flesh / Spell Resistance | Wooden Flesh gives +2 natural armor and damage reduction bypassed by slashing. Spell Resistance starts at 6 + arcanist level. |
-| Potent Magic | When spending 1 reservoir point to raise a spell's caster level or DC, gain +2 in place of +1. Budget for this separately from guarded casting. |
-| Lingering Acid / Icy Tomb | Greater choices. The acid upgrade continues dealing damage in later rounds. The ice upgrade can entangle a foe that fails its save and damage Dexterity. |
-| Burning Flame / Dancing Electricity | Greater choices. The fire upgrade can ignite targets for 3d6 each turn, while the lightning upgrade damages creatures adjacent to the primary target. |
-| Hellfire Ray / Greater Spell Resistance | Greater choices. The former turns a Flame Arc expenditure into split fire and unholy damage. The latter raises spell resistance to 11 + level. |
+With 2 points, you can store a spell in your staff before combat and spend the remaining point to link a regular strike during combat. Consume Spells still converts an available spell slot into reservoir points.
 
 ### Feats
 
@@ -3059,7 +3004,7 @@ Barbarian rage produces the first burst, followed shortly by a second burst as t
 
 ### Choices
 
-Choose from the 50 weapon feats below at or above their minimum barbarian level. Up to two elemental traits can be active together. Each adds **1d6, 2d6, 3d6 or 4d6** on a hit at levels 2, 8, 14 or 20 respectively. The elemental dice apply once on a critical. Choose ten by level 20. When multiple insight bonuses apply to the same roll, use the highest.
+Choose from the 50 weapon feats below at or above their minimum barbarian level. From development build 0.22.9-beta, acid, fire, cold, electricity and sonic can all be learned. Each learned element adds **1d6** on a hit, increasing to **2d6** at barbarian level 10. The elemental dice apply once on a critical. Choose ten by level 20. When multiple insight bonuses apply to the same roll, use the highest.
 
 | Minimum level | Weapon feat | Effect and requirements |
 |---|---|---|
@@ -3096,7 +3041,7 @@ Choose from the 50 weapon feats below at or above their minimum barbarian level.
 | 12 | Greater Weapon Focus | Gain an additional +1 on attack rolls with the bound weapon. Requires Weapon Focus from the inscription or for its category. Overlaps with Greater Weapon Focus for that category. |
 | 12 | Rooted Stance | Gain a +4 competence bonus to combat maneuver defense (CMD) while wielding the bound weapon. |
 | 12 | Judgment Strike | Bound-weapon hits against evil targets deal an extra 2d6 holy damage, rolled once even on a critical hit. |
-| 12 | Spirit Lunge | Toggle to extend your bound melee weapon attacks by 5 feet on your turn. You take −2 AC until your next turn after switching off (one round in real time). Your reach for attacks of opportunity stays the same. |
+| 12 | Spirit Lunge | Toggle to extend your bound melee weapon attacks by 5 feet on your turn. In development build 0.22.9-beta, switching off immediately removes the extra reach. You take −2 AC until your next turn after switching off (one round in real time). Your reach for attacks of opportunity stays the same. |
 | 14 | Giant-Killer | Gain a +2 insight bonus on bound-weapon attack rolls against Large or larger targets. |
 | 14 | Spirit Fortification | Gain the standard 25% fortification against critical hits and sneak attacks while wielding the bound weapon. |
 | 14 | Disarming Critical | Once per round, a confirmed critical hit with the bound melee weapon triggers a free disarm attempt against an armed foe. Fortification can negate the critical. |
@@ -3125,7 +3070,7 @@ Starting with development build **0.17.54-beta**, loading a save or reapplying t
 #### Pairing the weapon with its inscriptions
 
 - **Melee control.** Choose a fauchard and receive proficiency at level 1. Inscribe Dodge to hold the line, then Trip from level 6 to add +2 even to Spirit Trip. Both are weapon inscriptions, separate from your teamwork picks.
-- **Elemental weapon.** A level 14 weapon with Corrosive and Frost adds 3d6 acid and 3d6 cold on a normal hit. Against an acid-resistant enemy, the cold portion still uses the foe's cold resistance.
+- **Elemental weapon.** A level 14 weapon with Corrosive and Frost adds 2d6 acid and 2d6 cold on a normal hit. Against an acid-resistant enemy, the cold portion still uses the foe's cold resistance.
 - **Archer or shield bearer.** A bow accepts ranged inscriptions, enhancement and elemental damage. Bound shield spikes can take Shield Focus. To flank with the spirit, wield a bound melee weapon that can threaten the foe.
 
 #### The starting weapon list
@@ -3230,7 +3175,7 @@ These dream talents share the even-level pick with ordinary rogue talents. The c
 | 6 | Haze of Dreams | 1 | Slow the target's movement with dreamlike visions. |
 | 8 | Rainbow Pattern | 2 | Fascinate creatures in the area with a shifting pattern of light. |
 | 8 | Phantasmal Killer | 2 | Confront a target with a potentially lethal illusion of its worst fear. |
-| 8 | Lulling Aura | 0 | Toggle a 30-foot aura that penalizes enemy saves against sleep by 2, increasing to 4 at level 12. |
+| 8 | Lulling Aura | 0 | Toggle a 30-foot aura that penalizes enemy saves against sleep by 2, increasing to 4 at level 12. In development build 0.22.9-beta, switching it off immediately stops the source of the aura. |
 | 10 | Phantasmal Web | 2 | Ensnare enemies in an illusory web filled with spiders. |
 | 10 | Restless Slumber | 1 | On a failed Will save, the enemy sleeps for 1 round per rogue level, takes 1d10 damage each round, and is confused upon waking. |
 | 12 | Cloak of Dreams | 2 | Surround yourself with a haze that can put nearby creatures to sleep. |
@@ -3347,7 +3292,7 @@ The three responses share **one reaction per round** and consume an attack of op
 
 #### Choosing which opening to take
 
-Each learned reaction has its own toggle and starts enabled. The first eligible action in a round spends your shared reaction and one attack of opportunity. If a mage swings a weapon first, Studied Riposte can spend the reaction you wanted for its spell. Switch off the attack and movement responses when you intend to wait specifically for a cast. A failed trip or missed counterattack still spends the opportunity.
+Each learned reaction starts enabled. In development build 0.22.9-beta, switching one off immediately stops that reaction and preserves the settings of the other two. The first eligible action in a round spends your shared reaction and one attack of opportunity. If a mage swings a weapon first, Studied Riposte can spend the reaction you wanted for its spell. Switch off the attack and movement responses when you intend to wait specifically for a cast. A failed trip or missed counterattack still spends the opportunity.
 
 | Trigger to watch for | What qualifies |
 |---|---|
@@ -3545,7 +3490,7 @@ Automatic Dive checks for a surviving enemy after the ranger's own weapon attack
 | Base attack bonus | Half your oracle level, rounded down. At oracle level 20, your base iterative attacks are +10/+5. |
 | Base class | Oracle. Keeps the oracle's curse, the choice of cure or inflict spells, and normal weapon and armor proficiencies. |
 | Key ability | Intelligence powers divine spellcasting and sets the save DC of arcane research spells. |
-| Spellcasting | Cast divine spells spontaneously as an oracle. For arcane magic, inscribe spells from the wizard list, prepare a small selection at rest, then cast flexibly from that selection. |
+| Spellcasting | Cast divine spells spontaneously as an oracle. In development build 0.22.9-beta choose four permanent wizard spells at each research tier. They share two casts per rest. |
 | First-level choices | Choose a curse, cure or inflict, divine spells and arcane inscriptions. Orisons belong to the divine side. |
 | Class mod requirement | Included in Homebrew Classes. No separate class mod is required. |
 
@@ -3553,7 +3498,7 @@ Automatic Dive checks for a surviving enemy after the ranger's own weapon attack
 
 A prophecy was given to him, too. Whether through sheer force of will or outside intervention, its message remains unknown to him. He began to study the power it left him and, through his own efforts, learned to wield it.
 
-Your oracle’s curse is the mark the prophecy left on you. You follow the trail of failed predictions and copy what you learn from arcane scrolls into a research book. Before a dungeon, the question is which spells to ready. Once inside, you decide whether the same spell is worth both of that tier's casts.
+Your oracle’s curse is the mark left by the prophecy. Choose your research spells as you advance. In combat you can immediately draw on any of them. Decide which spell deserves the second cast at that tier.
 
 With Spellbook Merge 1.7.1, the Intelligence-based main spellbook follows normal oracle mythic merge paths and qualifies for divine prestige advancement. The arcane research book advances only with oracle levels. For example, a 7th-level Prophecy Breaker who advances the main book at Loremaster 1 reaches divine caster level 8 and gains 4th-level divine slots. The research book stays at oracle level 7. A separate class must supply 2nd-level arcane spells for Mystic Theurge entry. Research spells use a base save DC of 10 + spell level + Intelligence modifier, including the usual Spell Focus and Heighten Spell adjustments.
 
@@ -3562,24 +3507,24 @@ With Spellbook Merge 1.7.1, the Intelligence-based main spellbook follows normal
 | Oracle feature surrendered | What changes |
 |---|---|
 | Level 1 mystery and its benefits | The mystery's bonus spells and class skills go with it. You gain the arcane research book alongside your divine spellbook. |
-| Revelations at 1, 3, 7, 11, 15 and 19, and the final revelation at 20 | Each oracle level brings arcane research choices. Your divine spellcasting still progresses through 9th-tier spells. |
+| Revelations at 1, 3, 7, 11, 15 and 19, and the final revelation at 20 | Choose four wizard spells as each research tier opens. Divine casting advances to 9th tier. |
 | Native orisons and main spellbook | The Intelligence-based oracle book replaces the Charisma-based book. Orisons are regranted with Intelligence as well. |
 
 ### What you gain (by level)
 
-Each oracle level offers two arcane spell picks. The fourth column is the **maximum library size** if you fill every open tier. Unlocking a tier does not instantly give you four new spells. Scrolls can fill the space left by level-up choices.
+Choose four distinct wizard spells as each new tier opens. Existing characters with vacancies in an unlocked tier can fill them from the research book. Choices are permanent and available to cast immediately. The book has no preparation, scroll copying or replacement step.
 
-| Oracle level | New tier | Inscribe / prepare / cast at that tier | Total library capacity | Daily casts across all tiers |
+| Oracle level | New tier | Permanent choices / casts per rest at that tier | Total spells known when full | Daily casts across all tiers |
 |---|---|---|---|---|
-| 1 | 1 | 4 / 2 / 2 | 4 | 2 |
-| 4 | 2 | 4 / 2 / 2 | 8 | 4 |
-| 6 | 3 | 4 / 2 / 2 | 12 | 6 |
-| 8 | 4 | 4 / 2 / 2 | 16 | 8 |
-| 10 | 5 | 4 / 2 / 2 | 20 | 10 |
-| 12 | 6 | 4 / 2 / 2 | 24 | 12 |
-| 14 | 7 | 4 / 2 / 2 | 28 | 14 |
-| 16 | 8 | 4 / 2 / 2 | 32 | 16 |
-| 18 | 9 | 4 / 2 / 2 | 36 | 18 |
+| 1 | 1 | 4 / 2 | 4 | 2 |
+| 4 | 2 | 4 / 2 | 8 | 4 |
+| 6 | 3 | 4 / 2 | 12 | 6 |
+| 8 | 4 | 4 / 2 | 16 | 8 |
+| 10 | 5 | 4 / 2 | 20 | 10 |
+| 12 | 6 | 4 / 2 | 24 | 12 |
+| 14 | 7 | 4 / 2 | 28 | 14 |
+| 16 | 8 | 4 / 2 | 32 | 16 |
+| 18 | 9 | 4 / 2 | 36 | 18 |
 
 Caster level keeps increasing at 19 and 20. At level 20 research DC still depends on spell level, and tier 9 still has two casts. The total assumes you use both casts at every tier. Unspent tier 1 uses cannot pay for another tier 9 spell.
 
@@ -3590,21 +3535,21 @@ Caster level keeps increasing at 19 and 20. At level 20 research DC still depend
 | Aspect | Divine spellbook | Arcane research book |
 |---|---|---|
 | Spell list | Oracle orisons and divine spells of tiers 1–9 | Arcane spells of tiers 1–9 from the wizard list |
-| Spells available today | Cast spontaneously from known divine spells | Inscribe up to four distinct spells per tier and prepare two of them |
-| Daily allowance | Oracle daily slots minus two at each unlocked research tier | Two casts per tier, shared by both prepared spells of that tier |
-| Role of Intelligence | Intelligence takes over as the divine casting ability | Raises save DC. The limits of four inscribed, two prepared and two daily casts stay fixed. |
+| Available spells | Cast known divine spells spontaneously | Cast any of the four permanent choices at the tier |
+| Daily allowance | Two fewer divine slots at each unlocked research tier | The four spells at that tier share two casts |
+| Intelligence | Divine casting ability | Raises research save DC. Four choices and two daily casts per tier are fixed. |
 
 Arcane tiers 1 through 9 unlock at oracle levels **1, 4, 6, 8, 10, 12, 14, 16 and 18**. Arcane caster level equals oracle class level. Base save DC is **10 + spell level + Intelligence modifier**. A level 12 oracle with +5 Intelligence unlocks tier 6 and has base DC 16 for a tier 1 spell and DC 21 for a tier 6 spell. Spell Focus and Heighten Spell follow the usual spell rules.
 
-#### From character creation to the first rest
+#### Character creation
 
-Choose your oracle curse and cure or inflict option, then make separate divine and research spell choices. Cure or inflict belongs to your divine progression. Your first research picks come from the 1st-tier wizard list. Open the arcane book to set your preparations and rest before heading out. When placing spells on the action bar, keep track of which book supplied the spell.
+Choose your curse, cure or inflict option, and divine spells. Choose four tier 1 wizard spells for research and cast them immediately. Check the spellbook name when adding a spell to your bar to see which daily pool it uses.
 
-#### What happens to a prepared spell you replace?
+#### The research book on an existing character
 
-Replacing a spell such as Shield removes preparations based on that inscription and its associated custom metamagic versions in the research book. Choose the newly learned spell for preparation and rest to use it the next day. To change just today's loadout, leave the four inscriptions in place and change the two preparations.
+Opening the book keeps existing choices and offers only vacant spots. Filling one preserves the uses already spent that day.
 
-An identically named spell in the divine book keeps its own entry. An arcane replacement acts on the selected research inscription. Inscribing a duplicate at the same tier cannot increase casts. A scroll is eligible only if its spell belongs to the research wizard list and its tier is already open.
+An identically named spell in the divine book keeps its own entry. Your choice of four research spells at each tier is permanent.
 
 #### How large is the divine spellbook?
 
@@ -3627,21 +3572,21 @@ At level 20, tier 9 has four base divine casts and two arcane casts. With Intell
 
 ### Choices
 
-1. **Inscribe.** Choose two arcane spells per oracle level or learn from a scroll. As of 0.21.0-beta, when all four slots are full, the game's confirmation dialog lists your existing spells at *that tier*. Click the name you want to remove, or move the highlight with the up and down arrows, mouse wheel, or controller D-pad. Choose **Replace spell** to confirm. Cancelling keeps your inscriptions and any scroll you were copying.
-2. **Prepare.** Pick two inscriptions from the tier for the next outing. Preparation changes take effect after rest and leave the other inscriptions available for a later day.
-3. **Cast.** If you ready *shield* and *true strike* at tier 1, you can cast *shield* twice or cast each spell once. Either choice spends both tier 1 research casts for the day. Higher arcane tiers and divine spell slots have their own allowances.
+1. Choose four distinct spells when a research tier opens.
+2. In combat, spend a remaining use to cast any one of the four.
+3. If your tier 1 choices include shield and true strike, cast shield twice or each spell once. Rest restores both uses.
 
 ### Feats
 
-Mystery-dependent revelations lose their selection slots. Regular feat picks follow the oracle, and arcanist-style preparation applies specifically to the research book. It grants neither arcanist exploits nor an arcane reservoir. Its cast count can therefore be tracked independently of divine slots and reservoir abilities from any other class.
+Regular feat picks follow the oracle. Research uses its own daily casts and grants no arcanist exploits or arcane reservoir.
 
 ### Resources
 
 | What you change | Result |
 |---|---|
-| Intelligence modifier rises from +4 to +6 | Research base save DC rises by 2 at the same oracle level. Library capacity, preparations and casts stay fixed. |
-| Spend the second tier 1 cast | Both prepared tier 1 spells now share an empty pool. Higher tiers keep their remaining uses. |
-| Cancel a scroll swap in a full tier | All four inscriptions and the scroll remain. Select and confirm which spell to remove to complete the replacement. |
+| Intelligence modifier rises from +4 to +6 | Research save DC rises by 2. Four choices and two daily casts per tier stay fixed. |
+| Spend the second tier 1 cast | All four spells at that tier share the empty pool. Other tiers keep their remaining casts. |
+| Fill an empty research slot on an existing character | The new spell becomes available immediately. Uses already spent stay spent. |
 
 ### Compatibility and notes
 
@@ -3814,7 +3759,7 @@ The active elemental mutation lights up on the action bar. Its icon appears amon
 | 1, 5, 10, 15, 20 | Shifter Aspect selections | Choose one of ten magical beast aspects at each of these levels. |
 | 2 | Track | Lose the bonus equal to half your shifter level on Lore (Nature) checks. |
 | 3 | Woodland Grace | Lose the ability to ignore difficult terrain, immunity to entanglement and +2 AC against attacks of opportunity. |
-| 4 | Major Form | Take the major form of a magical beast you chose. |
+| 4 | Major Form | From development build 0.22.9-beta, major forms unlock at shifter level 10. |
 | 6 | Shifter’s Fury | From development build 0.19.12-beta, you give up iterative attacks with a selected natural weapon. Hydra form retains its five innate bites and elemental damage on each hit. |
 | 9, 14 | Chimeric Aspect and Greater Chimeric Aspect | Combine two magical beast minor forms at level 9 and three at level 14. |
 | 17 | Shifter Claws ×3 critical multiplier | Keep the level-13 claws and gain Mana Crystal. |
@@ -3828,8 +3773,8 @@ Magical beasts and their combined aspects replace the standard animal and chimer
 | Shifter level | What you gain |
 |---|---|
 | 1 | Use your first beast’s minor form and select an element to add damage to natural attacks. |
-| 4, 5, 6 | Take a learned beast’s major form at 4. Learn a second beast at 5 and a second technique at 6. |
-| 8, 9, 10, 11 | The scaling minor bonus reaches +4 at 8. Combine two minor forms at 9. Learn a third beast at 10 and a third technique at 11. |
+| 5, 6 | Learn a second beast at 5 and a second technique at 6. |
+| 8, 9, 10, 11 | The scaling minor bonus reaches +4 at 8. Combine two minor forms at 9. Unlock major forms and learn a third beast at 10 and a third technique at 11. |
 | 14, 15, 16 | Combine three minor forms at 14. Learn a fourth beast and gain the +6 minor bonus at 15. Pick the last technique at 16. |
 | 17 | Activate **Mana Crystal** to keep a learned Empowering Mutation active alongside one element. |
 | 20 | Learn a fifth beast, use minor and major forms at will, combine all five minor aspects and gain **Perfect Crystallization**. |
@@ -3888,14 +3833,14 @@ Ability score bonuses from minor forms, including owlbear Strength and dweomerca
 | Resource or action | Example |
 |---|---|
 | Minor-form minutes | At level 9 you have 12 minutes per day. Spending one minute with two minor aspects combined uses one minute from the pool. |
-| Major-form uses | At level 9 with Wisdom 18, you have 13 uses per day. Taking the major form costs a standard action and uses a separate pool from minor aspects. |
+| Major-form uses | At level 10 with Wisdom 18, you have 14 uses per day. Taking the major form costs a standard action and uses a separate pool from minor aspects. |
 | Mana | At level 16 with Wisdom 18, you have 15 mana per rest. If you learned Maximizing, spend one point to arm your next hit. A miss leaves it armed. |
 | Swift action | A Quickening attack, arming Maximizing, activating Perfect Crystallization and a dweomercat leap compete for the same swift action. |
 | Beast powers | Sphinx dispel has one use per rest and unicorn healing has three. Shifting out and back preserves the remaining uses. |
 
 ### Two combat examples
 
-**Level 6 hydra.** Take Reaching at 1 and Rime at 6. Choose cold for free and spend 1 mana on Rime, then bite with all five heads. The five bites share that activation. Each hit adds 2d4 cold. If all five hit the same enemy, they add 10d4 cold before resistance, but that enemy rolls only one save against entanglement. Hitting a second enemy gives it a separate save.
+**Level 10 hydra.** With Reaching at level 1 and Rime at 6, take hydra form at level 10, choose cold and spend 1 mana on Rime. Five hits on the same target add 15d4 cold before resistance (37.5 on average). That target makes one entangle save that round.
 
 **Level 20 crystal.** Elemental damage starts at 1d4 and gains 1d4 every five levels, capped at 3d4 normally or 5d4 while Intensifying is active. In crystal form, use **Perfect Crystallization** as a swift action to maximize base weapon and elemental mutation dice on every natural hit for one round. With Intensifying active, that is 20 elemental damage per hit before resistance. Perfect Crystallization has its own use once per rest. Learned techniques share a pool equal to **3 + half shifter level (rounded down) + Wisdom modifier** per rest, minimum 1.
 
@@ -4123,7 +4068,7 @@ Numbers indicate spell levels. Your deity and domain prerequisites determine whi
 
 From development build 0.22.6-beta, uses per rest equal **3 + cleric level + Charisma modifier**, with a minimum of one. A vessel with 19 Charisma gets 13 uses at level 6 and 27 at level 20. The native **Extra Channel** feat adds two uses to the same pool. Delivered spells use cleric level as caster level and a base save DC of **10 + spell tier + Charisma modifier**.
 
-**Level 17, Charisma 18, Fire and Healing domains.** Start with 15 uses. An ordinary channel leaves 14. Preparing Fireball for the next channel leaves 13 after casting. Following it with Mass Heal leaves 11. The Mass Heal channel includes the common blessings and uses the single extra spell slot.
+**Level 17, Charisma 18, Fire and Healing domains.** Without Extra Channel, you start with 24 uses after resting (3 + 17 + 4). An ordinary channel costs one use, leaving 23. Channeling Fireball next leaves 22. Following it with Mass Heal costs two uses, leaving 20. Mass Heal is the only domain spell delivered on that last channel.
 
 **At level 20**, once per combat, activate **Ready Swift Channel** to use your next standard-action healing channel as a swift action. You can spend your standard action elsewhere that turn. The channel still costs one use, or two with a greater spell.
 
@@ -4156,6 +4101,8 @@ These blessings last **one round** on allies in range. They follow the deity’s
 ### At a glance
 
 Available in development build **0.20.0-beta**. The Singing Sword is an Intelligence-based skald built around the Blade’s Offensive and Defensive Spins from *Baldur’s Gate II*. Strike a front-line foe to create an **opening**, then catch that foe and its neighbor in the same Whirlwind Slash next round. The opening spreads. On the third round you can choose whom to trip, and on the fourth whom to strike again.
+
+In development build 0.22.8-beta, the second movement is displayed in game as **Recitative**.
 
 | Character creation | What to expect |
 |---|---|
@@ -4228,7 +4175,7 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
 2. **Create an opening with that dance.** Offensive Spin asks you to land a melee hit. For Defensive Spin, an enemy only needs to attack you in melee. The skald who created an opening can use it after switching dances.
-3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitavtive → Aria → Finale, even if you choose the same dance again. The new movement determines the special effect. From level 10, the previous dance’s basic effects can briefly continue. Each movement’s extra effect triggers once when its condition is met.
+3. **On a later round, choose a dance for the foes and openings in front of you.** Each activation advances one movement through Recitative → Aria → Finale, even if you choose the same dance again. The new movement determines the special effect. From level 10, the previous dance’s basic effects can briefly continue. Each movement’s extra effect triggers once when its condition is met.
 4. **Hold your current dance if you need its basic effect.** From development build 0.22.1-beta, each movement lasts **10 rounds (one minute in real time)**. From the next round onward, enter the same or a different dance whenever you want to advance. The new movement gets its own ten rounds. If it expires or combat ends, the openings clear. Entering a dance after Finale starts a fresh Prelude and costs another daily use.
 
 ### Level 10 · Linked Dances
@@ -4252,7 +4199,7 @@ Only the most recent previous dance carries over. Switching to a third dance rep
 
 Find the dance you want to enter down the left and the next movement across the top. If two foes have openings going into Finale, Whirlwind can strike both again. Defensive Spin lets you designate one of them and parry its next weapon hit.
 
-| Dance | Prelude | Recitavtive | Aria | Finale |
+| Dance | Prelude | Recitative | Aria | Finale |
 |---|---|---|---|---|
 | Offensive | Mark the first foe hit | Hit a marked foe to add base weapon dice to the next dance's first hit | On a melee hit against a marked foe, attempt to sunder its armor. The next dance's first hit on that foe pierces DR equal to half your skald level (minimum 1) | Roll another set of base weapon dice on a hit against a marked foe |
 | Defensive | Mark the first foe that attacks you in melee | Reduce the first physical damage from a marked foe by your skald level | Disarm a marked foe that misses you | Use Choose Opponent to parry a designated marked foe's first weapon hit |
@@ -4266,7 +4213,7 @@ Find the dance you want to enter down the left and the next movement across the 
 | Round | Level 1 · Duel against an armed foe | Level 14 · Break up a three-foe front line |
 |---|---|---|
 | 1 · Prelude | Enter **Offensive Spin** and land a melee hit to mark the foe. This spends your only daily use. You still have access to all three remaining movements in this sequence. | Enter **Whirlwind Dance** and hit the two front foes with Whirlwind Slash to mark both. |
-| 2 · Recitavtive | Switch to **Defensive Spin** for +1 AC. Reduce the first physical damage that foe deals to you by 1. | Enter **Whirlwind Dance** again. Hit a marked foe and the third foe with the same slash to spread the opening to the third. |
+| 2 · Recitative | Switch to **Defensive Spin** for +1 AC. Reduce the first physical damage that foe deals to you by 1. | Enter **Whirlwind Dance** again. Hit a marked foe and the third foe with the same slash to spread the opening to the third. |
 | 3 · Aria | Enter **Defensive Spin** again. If that foe misses you in melee while within your reach, attempt to disarm it. | Switch to **Linebreaker Dance** and use Breaking Strike on the third foe. If you hit and the bull rush succeeds, it loses its attacks of opportunity for one round. |
 | 4 · Finale | Switch to **Offensive Spin**. Your first melee hit against the marked foe rolls an extra set of base weapon dice. | Enter **Flowing Dance** and target a different marked foe with Flowing Step. With a clear path and enough movement, you can close and strike without first landing a hit. |
 
@@ -4376,7 +4323,7 @@ While transformed, **the base blast burn of a blast made solely of your first el
 
 ### At a glance
 
-The **0.22.0-beta development build** adds the Blue Mage, a Wisdom-based druid who learns from enemies in combat. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
+In the **0.22.9-beta development build**, the Blue Mage is a Wisdom-based druid who starts learning enemy techniques when you first reach Defender’s Heart in Act I, where Hilor can recruit mercenaries. Hiring a mercenary is optional. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
 
 **Wisdom** is the casting ability for both books. The base save DC for blue magic is **10 + spell level + Wisdom modifier**. With Wisdom 18, a level-3 technique has a base DC of 17 before other modifiers. Techniques such as Acid Spit and Scorching Ray also require ranged touch attack rolls.
 
@@ -4414,7 +4361,7 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 
 ### Learning and preparing techniques
 
-1. **Witness the cast in the main campaign.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
+1. **Witness the cast after your first arrival at Defender’s Heart.** Your Blue Mage must be conscious, in combat and able to see the enemy use the technique. Blindness and total concealment prevent observation. Any party member can be the target or deliver the finishing blow.
 2. **Win the encounter.** For ordinary enemies, defeat the creature you observed and finish combat. Boss entries belong to the encounters below. A different caster’s Prismatic Spray cannot fill the quasit entry. Witness the second form cast it, then defeat the final form. You can record a high-level technique before you can prepare it.
 3. **Open the Blue Magic Grimoire, prepare and rest.** Druid levels 1, 3, 5, 7, 9, 11, 13, 15 and 17 unlock the nine tiers. Fill two slots with different techniques or prepare the same technique twice. Rest to activate your preparations. Each cast spends its own slot.
 
@@ -4422,21 +4369,23 @@ Even levels add no new tier. At levels 17–20 you have two slots at each of nin
 
 **Main campaign location and boss spoilers follow.** Find your current act, then look for the area and enemy. The number beside each technique is its spell level. For example, if you see the Market Square vrock use level-5 Stunning Screech in Act I and win the fight, you can record it then and prepare it from druid level 9.
 
-Each technique has one example encounter here. Other enemies can teach ordinary techniques in other acts. A **Boss** entry requires the named opponent to use it. Difficulty and combat conditions affect which actions enemies take.
+Each technique has one example encounter here. Other enemies can teach ordinary techniques in other acts. A **Boss** or **Specific encounter** entry requires the named opponent to use it. Difficulty and combat conditions affect which actions enemies take.
 
-#### Prologue
+#### Prologue and first Gray Garrison visit
 
-| Area | Enemy | Technique (spell level) |
-|---|---|---|
-| Underground Caves of Kenabres | Spitting Giant Centipede | Acid Spit (1) |
-| Shield Maze | Neophyte Wizard | Magic Missile (1), Burning Hands (1) |
-| Shield Maze | Neophyte Cleric | Cause Fear (1) |
-| Shield Maze | Hosilla | **Boss** Judgment of Protection (1) |
+You can learn **0 techniques** before reaching Defender’s Heart. Casts seen in the underground caves, the Shield Maze or the opening Gray Garrison visit earn no credit on arrival. Your ordinary druid spells and nature bond (animal companion or domain) carry you through this stretch.
 
-#### Act I
+#### Act I · From your first arrival at Defender’s Heart
+
+Learning opens before the tavern defense. The encounters below cover **13 distinct techniques**, including **all five level-1 techniques**. Four level-1 techniques come from monsters in Market Square. Acid Spit comes from a random fissure encounter in Kenabres.
 
 | Area | Enemy | Technique (spell level) |
 |---|---|---|
+| Kenabres streets, random fissure encounter | Spitting giant centipede | Acid Spit (1) |
+| Market Square | Rat swarm using its swarm attack | Swarm Gnaw (1) |
+| Market Square | Dretch releasing its stinking cloud | Dretch Stench (1) |
+| Market Square | Abrikandilu attempting to sunder armor | Abrikandilu Armor Rend (1) |
+| Market Square | Shadow demon attacking with its frost claw | **Specific encounter** Shadow Demon's Frost Claw (1) |
 | Market Square | Brimorak | Fiery Breath (2) |
 | Market Square | Vrock (optional encounter) | Mirror Image (2), Spores (3), Stunning Screech (5) |
 | Market Square | Nabasu on a return visit after the Defender’s Heart battle | Enervation (4) |
@@ -4510,17 +4459,17 @@ These enemies can appear while travelling on the world map. Look for the variant
 
 ### Where to learn each technique and what it does
 
-Ordinary entries name an example enemy. You must see it actually use the technique. The **boss** entry at the end of each table requires the named encounter. The action column is the cost to cast the learned technique.
+Ordinary entries name an example enemy. You must see it actually use the technique. The last entry in each table requires the named opponent. The action column is the cost to cast the learned technique.
 
 #### Spell level 1 · druid level 1
 
 | Technique | Main campaign source | Action | What it does |
 |---|---|---|---|
-| **Acid Spit** | Giant centipede | Standard | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
-| **Magic Missile** | Cultist wizard | Standard | Each missile deals 1d4+1 force without an attack roll. Gain another at caster levels 3, 5, 7 and 9. |
-| **Cause Fear** | Dretch | Standard | Frightens a creature with fewer than 6 Hit Dice. A successful Will save leaves it shaken for one round. |
-| **Burning Hands** | Neophyte wizard | Standard | A short cone deals 1d4 fire per caster level, up to 5d4. Catch several enemies in front of you. |
-| **Judgment of Protection** | **Boss** · Hosilla, Shield Maze | Swift | Gain +1 sacred AC for one minute. Activate it before taking the first attack. |
+| **Acid Spit** | Spitting giant centipede in a Kenabres fissure encounter | Standard | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
+| **Swarm Gnaw** | Rat swarm’s swarm attack | Standard | Deal 1d6 piercing damage to each enemy within 5 feet of you, without an attack roll. |
+| **Dretch Stench** | A dretch releasing its stinking cloud | Standard | Enemies within 10 feet of you must save against Fortitude or become sickened for one round (–2 to attacks, weapon damage, saves and skill checks). |
+| **Abrikandilu Armor Rend** | An abrikandilu attempting Sunder Armor | Standard | Attempt to sunder an adjacent foe’s armor using caster level and Wisdom. Success removes its armor bonus for one round, plus one round per 5 by which the check exceeds its CMD. |
+| **Shadow Demon's Frost Claw** | **Specific encounter** · Shadow demon in Market Square | Standard | A melee touch hit deals 1d4 slashing and 1d4 cold damage. To learn it, witness a claw attack, even a miss. Its bite does not count. |
 
 #### Spell level 2 · druid level 3
 
@@ -4606,10 +4555,12 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 | Situation | Preparation and outcome |
 |---|---|
-| Facing Hosilla in the Shield Maze | Let an ally engage while your Blue Mage sees her use Judgment of Protection. Victory records it at level 1. Prepare it before your next rest to gain +1 AC as a swift action and keep your standard action. |
+| Facing the shadow demon in Market Square | Your Blue Mage can watch from behind an ally. Witness the claw attack, defeat the demon, then prepare Frost Claw before resting for a melee touch attack against a foe vulnerable to cold. |
 | Entering a dungeon with two level-5 slots | Prepare **Stunning Screech and Liquid Leap** if you expect to be surrounded. After one screech you still have one escape. If you need two large fire attacks, prepare **Devarra’s Fiery Breath in both slots**. |
 | Fighting a nightcrawler at druid level 15 | Witness Burrow and win, then prepare it in a level-8 slot. When enemies focus on you, spend a round underground. You also give up your own attacks and casting during that round. |
 | Recording a technique above your current tier | Victory writes it into the grimoire immediately. A level-7 entry becomes available to prepare at druid level 13. For a multiclass character, use druid level in the progression table. |
+
+**Existing grimoires.** Previously learned Magic Missile becomes Swarm Gnaw, Cause Fear becomes Dretch Stench, Burning Hands becomes Armor Rend, and Judgment of Protection becomes Frost Claw. Prepared slots keep their ready or spent state.
 
 **Campaign changes.** In standalone DLC campaigns 1, 2, 3 and 5, a new high-level character or an imported druid receives entries up to the tiers already open. Reloading the area never duplicates them. Visiting the Midnight Isles from the main campaign still requires observation.
 

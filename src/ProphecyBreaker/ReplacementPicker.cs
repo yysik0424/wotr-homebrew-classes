@@ -24,7 +24,6 @@ namespace ProphecyBreaker
         static readonly AccessTools.FieldRef<MessageModalVM, Action<MessageModalBase.ButtonType>> closeHandler =
             AccessTools.FieldRefAccess<MessageModalVM, Action<MessageModalBase.ButtonType>>(
                 typeof(MessageModalVM).GetField("m_OnClose", BindingFlags.Instance | BindingFlags.NonPublic));
-        readonly BlueprintAbility incoming;
         readonly BlueprintAbility[] choices;
         readonly Func<bool> active;
         readonly string title;
@@ -32,28 +31,25 @@ namespace ProphecyBreaker
         ResearchPickerInput input;
         int selected;
 
-        ReplacementPicker(BlueprintAbility spell, BlueprintAbility[] choices, Func<bool> active,
+        ReplacementPicker(BlueprintAbility[] choices, Func<bool> active,
             Action<BlueprintAbility> confirm, string title)
         {
-            incoming = spell;
             this.choices = choices;
             this.active = active;
             this.confirm = confirm;
             this.title = title;
         }
 
-        internal static bool Pending(BlueprintAbility spell) => current != null && current.incoming == spell;
-
-        internal static void Open(int tier, BlueprintAbility spell, BlueprintAbility[] choices,
+        internal static void Open(int tier, BlueprintAbility[] choices,
             Func<bool> active, Action<BlueprintAbility> confirm)
         {
             if (choices.Length == 0 || !active()) return;
             current?.input?.DeclineIfBound();
-            var title = string.Format(Strings.Resolve(ModContext.StringPrefix + "Replace"), tier, PlainName(spell.Name));
-            var picker = new ReplacementPicker(spell, choices, active, confirm, title);
+            var title = string.Format(Strings.Resolve(ModContext.StringPrefix + "ChooseMissing"), tier);
+            var picker = new ReplacementPicker(choices, active, confirm, title);
             current = picker;
             UIUtility.ShowMessageBox(picker.Body(), MessageModalBase.ModalType.Dialog, picker.Closed,
-                picker.Clicked, yesLabel: Strings.Resolve(ModContext.StringPrefix + "ConfirmReplacement"),
+                picker.Clicked, yesLabel: Strings.Resolve(ModContext.StringPrefix + "Learn"),
                 noLabel: Strings.Resolve(ModContext.StringPrefix + "Cancel"));
         }
 
@@ -62,7 +58,7 @@ namespace ProphecyBreaker
         string Body()
         {
             var text = new StringBuilder(title).AppendLine().AppendLine();
-            // Ordinary tiers hold four spells. Older or modded books can contain more.
+            // Display the spell candidates in pages of four.
             int start = selected / Rules.Capacity * Rules.Capacity;
             int end = Math.Min(choices.Length, start + Rules.Capacity);
             for (int i = start; i < end; i++)
@@ -111,9 +107,9 @@ namespace ProphecyBreaker
         void Closed(MessageModalBase.ButtonType result)
         {
             var commit = result == MessageModalBase.ButtonType.Yes && Valid ? confirm : null;
-            var outgoing = choices[selected];
+            var learned = choices[selected];
             Release();
-            commit?.Invoke(outgoing);
+            commit?.Invoke(learned);
         }
 
         void Release()

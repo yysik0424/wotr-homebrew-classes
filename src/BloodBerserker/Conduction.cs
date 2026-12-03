@@ -16,6 +16,9 @@ namespace BloodBerserker
 {
     public class ChargeSpell : AbilityApplyEffect, IAbilityCasterRestriction
     {
+        public bool IsActionBarSelectionActive(AbilityData ability) =>
+            ability.Caster.Unit.Buffs.HasFact(Vampiric ? Blueprints.VampBuff : Blueprints.ShockBuff);
+
         public bool Vampiric;
         // The engine's impact step runs the original target's immunities, spell resistance and effects.
         // Using this step lets the chain's actual hit replace the touch delivery without another cast or slot.

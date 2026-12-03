@@ -43,6 +43,8 @@ namespace PhantomBlade
         public static BlueprintAbilityResource PoolResource, LegacyFullAttackResource;
         // Guardian techniques share the resource granted by the level-five Ghost Slash feature.
         public static BlueprintAbilityResource GhostSlashResource;
+        public static BlueprintBuff TouchBuff;
+        public static BlueprintAbility TouchAbility;
         public static BlueprintUnitProperty PoolProperty, ChaMin1Property;
         public static BlueprintBuff StandBuff, FullAttackBuff;
         public static BlueprintActivatableAbility StandToggle;
@@ -215,6 +217,7 @@ namespace PhantomBlade
 
             BuildRushTriggers();
             BuildGhostSlash(standIcon);
+            BuildIndependentTouch(standIcon);
 
             // --- 레벨표(설계 §4.5). 레벨은 StandRules 상수·러시 표(규칙 함수와 같은 원장). ---
             Archetype.AddAt(StandRules.StandLevel, StandFeature);
@@ -692,6 +695,51 @@ namespace PhantomBlade
             // Apply 공개 메서드로 되읽기: 음수는 1 로, 양수는 그대로(최대 제한 없음).
             if (s.Apply(-3) != 1 || s.Apply(0) != 1 || s.Apply(4) != 4 || s.Apply(1000) != 1000) throw new InvalidOperationException("PhantomBlade: PropertySettings Min=1 readback failed");
             return s;
+        }
+
+        static void BuildIndependentTouch(Sprite icon)
+        {
+            var pool = MakeResource("PhantomBladeTouchPool", Guids.TouchPool, "Touch.Name", "Touch.Description", icon);
+            var maximum = GetF(pool, "m_MaxAmount");
+            SetField(maximum, "BaseValue", 1);
+            SetField(maximum, "IncreasedByStat", true);
+            SetField(maximum, "ResourceBonusStat", StatType.Charisma);
+            SetField(pool, "m_MaxAmount", maximum);
+            SetField(pool, "m_Min", 1);
+            TouchBuff = Create<BlueprintBuff>("PhantomBladeTouchBuff", Guids.TouchBuff, b => {
+                Names(b, "Touch.Name", "Touch.Description", icon);
+                b.Stacking = StackingType.Replace;
+                b.IsClassFeature = true;
+                b.FxOnStart = new PrefabLink();
+                EmptyFxOnRemove(b);
+            });
+            TouchAbility = Create<BlueprintAbility>("PhantomBladeTouchAbility", Guids.TouchAbility, a => {
+                Names(a, "Touch.Name", "Touch.Description", icon);
+                a.Type = AbilityType.Special;
+                a.ActionType = UnitCommand.CommandType.Swift;
+                a.Range = AbilityRange.Personal;
+                a.CanTargetSelf = true;
+                a.LocalizedDuration = Strings.L("Touch.Duration");
+                a.LocalizedSavingThrow = Strings.L("SavingThrow.None");
+            });
+            var rounds = new ContextValue { ValueType = ContextValueType.CasterCustomProperty };
+            SetField(rounds, "m_CustomProperty", Ref<BlueprintUnitPropertyReference>(Guids.ChaMin1Property));
+            var apply = new ContextActionApplyBuff { ToCaster = true, DurationValue = new ContextDurationValue {
+                Rate = DurationRate.Rounds, DiceType = DiceType.Zero, DiceCountValue = new ContextValue(), BonusValue = rounds } };
+            SetField(apply, "m_Buff", Ref<BlueprintBuffReference>(Guids.TouchBuff));
+            Own(apply, TouchAbility, 0);
+            var cost = new AbilityResourceLogic { Amount = 1 };
+            SetField(cost, "m_RequiredResource", Ref<BlueprintAbilityResourceReference>(Guids.TouchPool));
+            SetField(cost, "m_IsSpendResource", true);
+            var stand = new AbilityCasterHasFacts { NeedsAll = true };
+            SetField(stand, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(Guids.StandBuff) });
+            AddComponents(TouchAbility, stand, cost, new AbilityEffectRunAction { Actions = new ActionList { Actions = new GameAction[] { apply } } });
+            var grant = Resources(pool);
+            grant.RestoreOnLevelUp = false;
+            var feature = MakeFeature("PhantomBladeTouchFeature", Guids.TouchFeature, "Touch.Name", "Touch.Description", icon);
+            feature.HideInUI = true;
+            AddComponents(feature, grant, Facts(TouchAbility));
+            AddComponents(GhostSlash10, Facts(feature));
         }
 
         static BlueprintAbilityResource MakeResource(string name, string guid, string nameKey, string descKey, Sprite icon)

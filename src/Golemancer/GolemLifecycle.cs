@@ -42,19 +42,17 @@ namespace Golemancer
         public readonly int GolemLevel, MasterLevel;
         public readonly string MaterialKey;
         public readonly bool Conflict;
-        public readonly FusionState Fusion;
         public readonly PetLife GolemLife;
-        public Obs(string golemId, bool golemIsOurs, int golemLevel, int masterLevel, string materialKey, bool conflict, FusionState fusion, PetLife golemLife)
+        public Obs(string golemId, bool golemIsOurs, int golemLevel, int masterLevel, string materialKey, bool conflict, PetLife golemLife)
         {
             if (!Enum.IsDefined(typeof(PetLife), golemLife)) throw new ArgumentException("Obs: undefined pet life " + (int)golemLife);
             if ((golemId == null) != (golemLife == PetLife.None)) throw new ArgumentException("Obs: pet life " + golemLife + " with golem id " + (golemId ?? "null") + " (None exactly when no pet is observed)");
             if (golemId != null && golemId.Length == 0) throw new ArgumentException("Obs: empty golem id (use null for 'no pet')");
             if (materialKey != null && materialKey.Length == 0) throw new ArgumentException("Obs: empty material key (use null for 'not exactly one material')");
             if (golemLevel < 0 || masterLevel < 0) throw new ArgumentOutOfRangeException("Obs: negative level (pet " + golemLevel + ", master " + masterLevel + ")");
-            if (!Enum.IsDefined(typeof(FusionState), fusion)) throw new ArgumentException("Obs: undefined fusion state " + (int)fusion);
-            GolemId = golemId; GolemIsOurs = golemIsOurs; GolemLevel = golemLevel; MasterLevel = masterLevel; MaterialKey = materialKey; Conflict = conflict; Fusion = fusion; GolemLife = golemLife;
+            GolemId = golemId; GolemIsOurs = golemIsOurs; GolemLevel = golemLevel; MasterLevel = masterLevel; MaterialKey = materialKey; Conflict = conflict; GolemLife = golemLife;
         }
-        public override string ToString() { return "{" + (GolemId ?? "null") + (GolemIsOurs ? "" : "!ours") + (GolemLife == PetLife.Dead ? ",dead" : "") + "," + GolemLevel + "," + MasterLevel + "," + (MaterialKey ?? "null") + (Conflict ? ",conflict" : "") + "," + Fusion + "}"; }
+        public override string ToString() { return "{" + (GolemId ?? "null") + (GolemIsOurs ? "" : "!ours") + (GolemLife == PetLife.Dead ? ",dead" : "") + "," + GolemLevel + "," + MasterLevel + "," + (MaterialKey ?? "null") + (Conflict ? ",conflict" : "") + "}"; }
     }
 
     public sealed class LifeEvent
@@ -277,7 +275,7 @@ namespace Golemancer
                     BoundId = o.GolemId;
                     State = LifecycleState.BoundPending;
                     // Bind 가 먼저(선례 WSS Fusion.cs:218 — ID 선기록), 도발 기대 = 적용 뒤 상태 Ready 기준(R3-02).
-                    var ap = Cmd.Apply(o.GolemId, o.GolemLevel, o.MaterialKey, TauntPlan.Expected(o.Fusion, LifecycleState.Ready));
+                    var ap = Cmd.Apply(o.GolemId, o.GolemLevel, o.MaterialKey, TauntSource.Golem);
                     InFlight = ap;
                     return new[] { Cmd.Bind(o.GolemId), ap };
                 }
@@ -292,7 +290,7 @@ namespace Golemancer
                     var why = WhyNotReady(o);
                     if (why != null) return NotYet(k, why);
                     // 여기 오면 o.GolemId == BoundId(다른 ID 는 위에서 Detached). Bind 없이 같은 ID 재시도만.
-                    var ap = Cmd.Apply(BoundId, o.GolemLevel, o.MaterialKey, TauntPlan.Expected(o.Fusion, LifecycleState.Ready));
+                    var ap = Cmd.Apply(BoundId, o.GolemLevel, o.MaterialKey, TauntSource.Golem);
                     InFlight = ap;
                     return One(ap);
                 }
@@ -335,7 +333,7 @@ namespace Golemancer
                     if (o.GolemLife == PetLife.Stowed) return One(Cmd.Wait(StowedWait));
                     if (o.MasterLevel < 1 || o.GolemLevel != o.MasterLevel) return One(Cmd.Wait("pet level " + o.GolemLevel + " != master level " + o.MasterLevel));
                     if (o.MaterialKey == null) return One(Cmd.Wait("material key unknown (not exactly one material)"));
-                    var ap = Cmd.Apply(BoundId, o.GolemLevel, o.MaterialKey, TauntPlan.Expected(o.Fusion, LifecycleState.Ready));
+                    var ap = Cmd.Apply(BoundId, o.GolemLevel, o.MaterialKey, TauntSource.Golem);
                     InFlight = ap;
                     return One(ap);
                 }

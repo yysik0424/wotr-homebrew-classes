@@ -51,6 +51,7 @@ namespace Deathdealer
             var toggle = Make<BlueprintActivatableAbility>(key + "Toggle", a => {
                 Name(a,key,icon); a.ActivationType = AbilityActivationType.Immediately;
                 a.Group = ActivatableAbilityGroup.None; a.IsOnByDefault = true;
+                a.DeactivateImmediately = true;
                 a.DeactivateIfCombatEnded = false; a.DeactivateIfOwnerDisabled = false;
                 SetField(a,"m_Buff",Ref<BlueprintBuffReference>(buff.AssetGuid.ToString()));
             });

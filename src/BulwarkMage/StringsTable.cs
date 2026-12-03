@@ -53,8 +53,8 @@ namespace BulwarkMage
              
             ["rebuke.name"] = ("방패 반격", "Shield Rebuke"),
             ["rebuke.desc"] = (
-                "1·5·10·15·20레벨에 반격 효과를 하나씩 배운다. 배운 것 중 하나를 켜 두면, 보조손에 타워실드를 든 채 근접 무기 공격에 맞았을 때 공격자에게 그 효과가 들어간다(자기 라운드당 1회, 하루 3 + 지능 수정치 회, 최소 1). 효과가 들어가지 못해도 횟수는 쓴다.",
-                "Learn one rebuke at levels 1, 5, 10, 15 and 20. Keep one active: when a melee weapon attack hits you while you hold a tower shield in your off hand, the attacker suffers it (once per your round, 3 + Int modifier times per day, minimum 1). A use is spent even if it has no effect."),
+                "1·5·10·15·20레벨에 반격 효과를 하나씩 배운다. 배운 것 중 하나를 켜 두면, 보조손에 타워실드를 든 채 근접 무기의 공격 대상이 되면 지능 기반 근접 접촉 공격으로 반격한다. 반격이 명중하면 선택한 효과가 들어간다(자기 라운드당 1회, 하루 3 + 지능 수정치 회, 최소 1). 효과가 들어가지 못해도 횟수는 쓴다.",
+                "Learn one rebuke at levels 1, 5, 10, 15 and 20. Keep one active: while holding a tower shield in your off hand, answer a melee weapon attack, hit or miss, with an Intelligence-based melee touch attack. On a hit, apply the active effect (once per your round, 3 + Int modifier times per day, minimum 1). A use is spent even if it has no effect."),
             ["rebuke.selection"] = ("방패 반격 배우기", "Learn Shield Rebuke"),
             ["e1.name"] = ("역장 반격", "Force Rebuke"),
             ["e1.desc"] = ("공격자에게 위저드 레벨 2당 1d6(올림) 역장 피해.", "The attacker takes 1d6 force damage per two wizard levels (round up)."),
@@ -227,8 +227,8 @@ namespace BulwarkMage
 
             // ---- 모든 반격 공통 줄
             P dc = F("DC {0} + 위저드 레벨의 절반(내림) + 지능 수정치", "DC {0} + half your wizard level (rounded down) + your Intelligence modifier", BulwarkRules.Dials.SaveDcBase);
-            P trigger = F("발동: 이 효과를 켜 둔 채 보조 손에 타워 실드를 들고 근접 무기 공격에 명중당했을 때. 자기 라운드마다 {0}번, 하루에 {1} + 지능 수정치번(최소 {2}번)이며, 효과가 들어가지 않아도 횟수는 쓴다.",
-                          "Trigger: while this is on and you hold a tower shield in your off hand, when a melee weapon attack hits you. {0} per round of yours and {1} + your Intelligence modifier per day (minimum {2}); a use is spent even when it has no effect.",
+            P trigger = F("발동: 이 효과를 켜 둔 채 보조 손에 타워 실드를 들고 근접 무기 공격을 받으면 명중 여부와 관계없이 지능 기반 근접 접촉 공격으로 반격한다. 반격 명중 시 효과 적용. 자기 라운드마다 {0}번, 하루에 {1} + 지능 수정치번(최소 {2}번)이며, 효과가 들어가지 않아도 횟수는 쓴다.",
+                          "Trigger: while this is on and you hold a tower shield in your off hand, after a melee weapon attack against you, hit or miss. Roll an Intelligence-based melee touch attack to apply the effect. {0} per round of yours and {1} + your Intelligence modifier per day (minimum {2}); a use is spent even when it has no effect.",
                           BulwarkRules.Dials.RebukesPerRound, BulwarkRules.Dials.RebukeDailyBase, BulwarkRules.Dials.RebukeDailyMin);
             P oneOn = new P("반격 효과는 한 번에 하나만 켜 둘 수 있다.", "Only one rebuke can be on at a time.");
             P noCrit = new P("이 피해는 공격자의 치명타로 늘지 않는다.", "This damage is not increased by the attacker's critical hit.");
@@ -249,8 +249,8 @@ namespace BulwarkMage
                   List(BulwarkRules.Levels.RebukeLearnLevels, "RebukeLearnLevels"), BulwarkRules.Levels.RebukeLearnLevels.Count, RebukeTable.Effects.Count),
                 new P("배운 효과는 켜고 끄는 능력이 된다. 한 번에 한 효과만 켜 둘 수 있고, 켜고 끄는 데 행동을 쓰지 않으며, 휴식해도 꺼지지 않는다.",
                       "A learned rebuke is an ability you switch on and off. Only one rebuke can be on at a time; switching takes no action and it stays on through rest."),
-                new P("발동: 효과를 켜 둔 채 보조 손에 타워 실드를 들고 있을 때 근접 무기 공격에 명중당하면, 공격자에게 그 효과가 들어간다.",
-                      "Trigger: while a rebuke is on and you hold a tower shield in your off hand, an attacker who hits you with a melee weapon attack suffers that rebuke."),
+                new P("발동: 효과를 켜 둔 채 보조 손에 타워 실드를 들고 있을 때 근접 무기 공격을 받으면 지능 기반 근접 접촉 공격으로 반격한다. 반격에 명중하면 효과를 적용한다.",
+                      "Trigger: while a rebuke is on and you hold a tower shield in your off hand, make an Intelligence-based melee touch attack against a melee attacker, even if their attack missed. Apply the rebuke on a hit."),
                 F("횟수: 자기 라운드마다 {0}번, 하루에 {1} + 지능 수정치번(최소 {2}번). 효과가 들어가지 않아도(내성 굴림 성공·면역 등) 횟수는 쓴다.",
                   "Uses: {0} per round of yours and {1} + your Intelligence modifier per day (minimum {2}). A use is spent even when the rebuke has no effect (successful save, immunity and so on).",
                   BulwarkRules.Dials.RebukesPerRound, BulwarkRules.Dials.RebukeDailyBase, BulwarkRules.Dials.RebukeDailyMin),

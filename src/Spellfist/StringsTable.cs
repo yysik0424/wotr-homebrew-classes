@@ -21,11 +21,11 @@ namespace Spellfist
             {
                 ["Archetype.Name"] = ("주문 격투가", "Spellfist"),
                 ["Archetype.Description"] = (
-                    "주문 격투가는 주먹과 비전 주문을 한 몸에 담은 브롤러다.\n1레벨에 비전 학파 셋을 골라 그 학파의 메이거스 주문만 아르카니스트처럼 배우고 준비하며, 16레벨에 6레벨 주문에 이른다. 주문 능력치는 지능이다.\n하나의 비전 저수지로 주문을 신속 시전하고 아르카니스트 익스플로잇을 쓰며, 2레벨부터는 접촉 주문을 맨주먹 공격에 실어 터뜨린다.\n대신 기동 훈련, 녹아웃, 어썸 블로우와 개선된 어썸 블로우를 잃는다.\n브롤러 모드의 다른 아키타입과 함께 고를 수 없다.",
-                    "The Spellfist is a brawler who carries arcane spells in the same body as the fists.\nAt level 1 you choose three arcane schools and learn and prepare only magus spells of those schools, arcanist-style, reaching 6th-level spells at level 16. Intelligence is the casting ability.\nOne arcane reservoir pays for quickened spells and arcanist exploits, and from level 2 you discharge touch spells through your unarmed attacks.\nIn exchange you lose maneuver training, Knockout, Awesome Blow and Improved Awesome Blow.\nIt cannot be combined with the brawler mod's other archetypes."),
+                    "주문 격투가는 주먹과 비전 주문을 한 몸에 담은 브롤러다.\n1레벨에 비전 학파 셋을 골라 그 학파의 메이거스 주문만 아르카니스트처럼 배우고 준비하며, 16레벨에 6레벨 주문에 이른다. 주문 능력치는 지능이다.\n하나의 비전 저수지로 주문을 신속 시전하며, 2레벨부터는 접촉 주문을 맨주먹 공격에 실어 터뜨린다.\n대신 기동 훈련, 녹아웃, 어썸 블로우와 개선된 어썸 블로우를 잃는다.\n브롤러 모드의 다른 아키타입과 함께 고를 수 없다.",
+                    "The Spellfist is a brawler who carries arcane spells in the same body as the fists.\nAt level 1 you choose three arcane schools and learn and prepare only magus spells of those schools, arcanist-style, reaching 6th-level spells at level 16. Intelligence is the casting ability.\nOne arcane reservoir pays for quickened spells, and from level 2 you discharge touch spells through your unarmed attacks.\nIn exchange you lose maneuver training, Knockout, Awesome Blow and Improved Awesome Blow.\nIt cannot be combined with the brawler mod's other archetypes."),
                 ["Archetype.DescriptionShort"] = (
-                    "학파 셋의 비전 주문을 배우고, 저수지로 신속 시전·익스플로잇을 쓰며, 접촉 주문을 주먹에 싣는다. 기동 훈련·녹아웃·어썸 블로우를 잃는다.",
-                    "Learns arcane spells from three schools, spends a reservoir on quickened spells and exploits, and delivers touch spells through the fists. Loses maneuver training, Knockout and Awesome Blow."),
+                    "학파 셋의 비전 주문을 배우고, 저수지로 주문을 신속 시전하며, 접촉 주문을 주먹에 싣는다. 기동 훈련·녹아웃·어썸 블로우를 잃는다.",
+                    "Learns arcane spells from three schools, spends a reservoir on quickened spells, and delivers touch spells through the fists. Loses maneuver training, Knockout and Awesome Blow."),
 
                 ["SchoolSelection.Name"] = ("비전 학파", "Arcane School"),
                 ["SchoolAbjuration.Name"] = ("방호학파", "Abjuration"),
@@ -41,8 +41,8 @@ namespace Spellfist
 
                 ["Reservoir.Name"] = ("비전 저수지", "Arcane Reservoir"),
                 ["Reservoir.Description"] = (
-                    "주문 격투가는 비전 에너지를 담는 저수지를 가진다. 최대치는 3 + 브롤러 레벨의 절반(내림) + 지능 수정치이며, 휴식하면 가득 찬다. 이 저수지로 주문을 신속 시전하고 익스플로잇을 쓴다.",
-                    "The Spellfist holds arcane energy in a reservoir. Its maximum is 3 + half your brawler level (rounded down) + your Intelligence modifier, and it refills fully when you rest. It pays for quickened spells and for exploits."),
+                    "주문 격투가는 비전 에너지를 담는 저수지를 가진다. 최대치는 3 + 브롤러 레벨의 절반(내림) + 지능 수정치이며, 휴식하면 가득 찬다. 이 저수지로 주문을 신속 시전한다.",
+                    "The Spellfist holds arcane energy in a reservoir. Its maximum is 3 + half your brawler level (rounded down) + your Intelligence modifier, and it refills fully when you rest. It pays for quickened spells."),
 
                 ["Quicken.Name"] = ("저수지 신속 시전", "Reservoir Quicken"),
                 ["Quicken.Description"] = (

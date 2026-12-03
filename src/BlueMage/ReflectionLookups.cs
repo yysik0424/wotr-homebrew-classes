@@ -8,6 +8,11 @@ namespace BlueMage
             new ReflectionLookup("Assembly-CSharp", type, member, LookupKind.Field, LookupMode.Walk);
 
         public static readonly ReflectionLookup[] All = {
+            F("Kingmaker.UnitLogic.SpellSlot", "Spell"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Radius"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_TargetType"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityTargetsAround", "m_Condition"),
+            F("Kingmaker.UnitLogic.Abilities.Components.AbilityDeliverTouch", "m_TouchWeapon"),
             F("Kingmaker.Blueprints.Classes.BlueprintCharacterClass", "m_Archetypes"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype", "m_ParentClass"),
             F("Kingmaker.Blueprints.Classes.BlueprintArchetype", "m_ReplaceSpellbook"),

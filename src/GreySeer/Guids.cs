@@ -30,6 +30,10 @@ namespace GreySeer
         internal const string Cantrips = "5ad7c9fb13ecb52489a89824f0e3db08";
         internal const string Reservoir = "cac948cbbe79b55459459dd6a8fe44ce";
         internal const string Exploit = "b8bf3d5023f2d8c428fdf6438cecaea7";
+        // Classes/Arcanist in the installed blueprints.zip.
+        internal const string GreaterExploits = "c7536b93f17c70d4fa3a8cf9aa76bfb7";
+        internal const string MagicalSupremacy = "261270d064148224fb982590b7a65414";
+        internal const string ReservoirMenu = "91295893ae9fdfb4b8936a93eff019df";
         internal const string Longsword = "62e27ffd9d53e14479f73da29760f64e";
         internal const string TwoWeapon = "ac8aaf29054f5b74eb18f2af950e752d";
         internal const string Improved = "9af88f3ed8a017b45a6837eab7437629";

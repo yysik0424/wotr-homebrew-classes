@@ -183,6 +183,13 @@ namespace SorrowInquisitor
 
     public sealed class PerformRite : AbilityApplyEffect
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            if (Kind != Rite.Blade) return false;
+            var part = ability.Caster.Unit.Get<SorrowPart>();
+            return part?.Armed?.Length > 0 && (CombatController.IsInTurnBasedCombat() || Afflictions.Now < part.ArmedUntil);
+        }
+
         public Rite Kind;
         public override void Apply(AbilityExecutionContext context, TargetWrapper target)
         {

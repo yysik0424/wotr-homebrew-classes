@@ -6,7 +6,7 @@ namespace SingingSword
     {
         internal static readonly string[] Ko = { "공격적 검무", "방어적 검무", "선풍의 검무", "유수의 검무", "반격의 검무", "파진의 검무" };
         internal static readonly string[] En = { "Offensive Spin", "Defensive Spin", "Whirlwind Dance", "Flowing Dance", "Riposte Dance", "Linebreaker Dance" };
-        internal static readonly string[] Stage = { "Prelude", "Recitavtive", "Aria", "Finale" };
+        internal static readonly string[] Stage = { nameof(Movement.Prelude), nameof(Movement.Recitative), nameof(Movement.Aria), nameof(Movement.Finale) };
         static readonly string[] basicsKo = {
             "이동 속도에 +20피트 강화 보너스, 근접 명중·피해 +2, 전력 공격 추가 타격 1회, 근접 무기 기본 피해 극대화. 가속과 함께 쓸 수 있습니다. 이동 보너스는 높은 값만 적용하며 가속과 검무의 추가 공격은 합쳐서 1회입니다.",
             "제자리에서 방어도에 스칼드 레벨만큼 회피 보너스를 받습니다(최대 +10).",
@@ -40,7 +40,7 @@ namespace SingingSword
         {
             var t = new Dictionary<string,(string,string)>();
             void Add(string k,string a,string b,string c,string d) { t.Add(k+".name",(a,b)); t.Add(k+".desc",(c,d)); }
-            Add("Archetype","노래하는 검","Singing Sword",$"전투 중 라운드마다 한 번 신속 행동으로 검무를 켭니다. 같은 검무를 다시 켜도 Prelude → Recitavtive → Aria → Finale 순으로 진행합니다. Prelude에서만 하루 연계 1회를 씁니다. 1레벨에 하루 1회, 이후 5·9·13·17레벨에 각 1회 늘어납니다. 각 악절은 {Rules.Duration}라운드 동안 지속됩니다. 그 안에 검무를 다시 켜면 다음 악절로 넘어갑니다. 시간이 다 되거나 전투가 끝나면 연계가 끝납니다.",$"Once per combat round, use a swift action to enter any learned dance, including your current dance. Each entry advances Prelude → Recitavtive → Aria → Finale. Only Prelude spends a daily use. You gain one use at level 1 and one more at levels 5, 9, 13 and 17. Each movement lasts {Rules.Duration} rounds. Enter a dance before it expires to advance. The sequence ends when the movement expires or combat ends.");
+            Add("Archetype","노래하는 검","Singing Sword",$"전투 중 라운드마다 한 번 신속 행동으로 검무를 켭니다. 같은 검무를 다시 켜도 {string.Join(" → ", Stage)} 순으로 진행합니다. Prelude에서만 하루 연계 1회를 씁니다. 1레벨에 하루 1회, 이후 5·9·13·17레벨에 각 1회 늘어납니다. 각 악절은 {Rules.Duration}라운드 동안 지속됩니다. 그 안에 검무를 다시 켜면 다음 악절로 넘어갑니다. 시간이 다 되거나 전투가 끝나면 연계가 끝납니다.",$"Once per combat round, use a swift action to enter any learned dance, including your current dance. Each entry advances {string.Join(" → ", Stage)}. Only Prelude spends a daily use. You gain one use at level 1 and one more at levels 5, 9, 13 and 17. Each movement lasts {Rules.Duration} rounds. Enter a dance before it expires to advance. The sequence ends when the movement expires or combat ends.");
             Add("FinesseTraining","기교 훈련","Finesse Training","스칼드 3·11·19레벨에 로그의 기교 훈련 목록에서 무기 종류를 하나씩 선택합니다. 선택한 무기의 근접 피해에 힘 대신 민첩 수정치를 적용합니다.","At skald levels 3, 11 and 19, choose one weapon type from the rogue’s Finesse Training list. Use Dexterity instead of Strength for melee damage with each chosen weapon type.");
             Add("FinesseProficiencies","기교 무기 숙련","Finesse Weapon Proficiencies","무기 기교가 적용되는 모든 장비 무기에 숙련됩니다. 알도리 결투검, 에스톡, 엘프 곡도, 톱날 세이버와 경방패 타격도 포함합니다.","Gain proficiency with all wieldable Weapon Finesse weapons, including dueling swords, estocs, elven curve blades, sawtooth sabres and light shield bashes.");
             Add("LinkedDances","이어지는 검무","Linked Dances","스칼드 10레벨부터 같은 연계에서 다른 검무로 넘어가면 직전 검무의 기본 효과가 2라운드 더 지속됩니다. 이전 악절의 특수 효과는 끝납니다. 다시 다른 검무로 전환하면 직전 검무만 이어집니다.","From skald level 10, switching to a different dance in a sequence keeps the previous dance’s basic effects for two rounds. Its movement-specific effects end. Switching again carries only the dance you just left.");

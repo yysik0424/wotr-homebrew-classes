@@ -73,6 +73,14 @@ namespace BlueMage
                 throw new InvalidOperationException("Invalid Blue Mage catalogue.");
             foreach (var t in collection)
             {
+                if (t.LegacySource != null) {
+                    t.Spell = MarketTechniques.Build(t);
+                    var previous = Get<Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility>(t.LegacySource);
+                    // The old Protection imprint and buff must resolve while an existing save is being deserialized.
+                    t.LegacySpell = t.LegacySource == MarketTechniques.OldJudgment
+                        ? Imprints.Build(new Technique(1,t.LegacySource,"보호의 심판","Judgment of Protection"),previous) : previous;
+                    continue;
+                }
                 var source = Get<Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbility>(t.Source);
                 if (native.SpellList.GetLevel(source) >= 0) throw new InvalidOperationException("Druid spell in catalogue: " + source.name);
                 t.Spell = Imprints.Build(t,source);

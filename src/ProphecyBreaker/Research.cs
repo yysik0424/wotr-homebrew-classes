@@ -20,53 +20,10 @@ namespace ProphecyBreaker
         internal static BlueprintAbility[] Entries(Spellbook b,int tier) => b.GetKnownSpells(tier)
             .Where(s => !s.IsTemporary).Select(s => s.Blueprint).Distinct().ToArray();
 
-        internal static bool CanInscribe(Spellbook b,int tier,BlueprintAbility spell,BlueprintAbility old)
-        {
-            if (b == null || !Own(b.Blueprint) || !Open(b,tier) || spell == null ||
-                !b.Blueprint.SpellList.SpellsByLevel[tier].Spells.Contains(spell) || b.IsKnownOnLevel(spell,tier)) return false;
-            var entries = Entries(b,tier);
-            return old == null ? entries.Length < Rules.Capacity : entries.Length == Rules.Capacity && entries.Contains(old);
-        }
-
-        // The permission belongs to exactly one synchronous AddKnown call. Reentrant callbacks
-        // cannot use it for another spell, book or tier.
-        [ThreadStatic] static Spellbook permittedBook;
-        [ThreadStatic] static BlueprintAbility permittedSpell;
-        [ThreadStatic] static int permittedTier;
-        internal static bool MayAdd(Spellbook book,int tier,BlueprintAbility spell)
-        {
-            if (ReferenceEquals(book,permittedBook) && spell == permittedSpell && tier == permittedTier) {
-                permittedBook = null; return true;
-            }
-            return Open(book,tier) && (book.IsKnownOnLevel(spell,tier) || Entries(book,tier).Length < Rules.Capacity);
-        }
-
-        internal static AbilityData Inscribe(Spellbook book,int tier,BlueprintAbility spell,BlueprintAbility old)
-        {
-            if (!CanInscribe(book,tier,spell,old)) return null;
-            AbilityData learned;
-            permittedBook = book; permittedTier = tier; permittedSpell = spell;
-            try { learned = book.AddKnown(tier,spell); }
-            finally { permittedBook = null; permittedSpell = null; }
-            if (learned != null && old != null) Erase(book,tier,old);
-            return learned;
-        }
-
-        static readonly Action<Spellbook,BlueprintAbility,int> removeLevel =
-            AccessTools.MethodDelegate<Action<Spellbook,BlueprintAbility,int>>(AccessTools.Method(typeof(Spellbook),"RemoveKnownSpellLevel"));
-        internal static void Erase(Spellbook book,int tier,BlueprintAbility old)
-        {
-            bool otherTier = Enumerable.Range(0,Rules.HighestTier+1).Any(i => i != tier && book.IsKnownOnLevel(old,i));
-            bool Affected(AbilityData s,int slotTier) => s != null && s.Blueprint == old &&
-                (!otherTier || slotTier - (s.MetamagicData?.SpellLevelCost ?? 0) == tier);
-            for (int i=0;i<=Rules.HighestTier;i++) {
-                foreach (var slot in book.GetMemorizedSpellSlots(i).Concat(book.GetHiddenCommonSpells(i)))
-                    if (Affected(slot.SpellShell,i)) slot.Clear();
-                foreach (var custom in book.GetCustomSpells(i).Where(s => Affected(s,i)).ToArray()) book.RemoveCustomSpell(custom);
-            }
-            book.GetKnownSpells(tier).RemoveAll(s => s.Blueprint == old && !s.IsTemporary);
-            if (!book.GetKnownSpells(tier).Any(s => s.Blueprint == old)) removeLevel(book,old,tier);
-        }
+        internal static bool CanLearn(Spellbook book, int tier, BlueprintAbility spell) =>
+            book != null && Own(book.Blueprint) && Open(book,tier) && spell != null &&
+            !book.IsKnownOnLevel(spell,tier) && Entries(book,tier).Length < Rules.Capacity &&
+            book.Blueprint.SpellList.SpellsByLevel[tier].Spells.Contains(spell);
     }
 
     public sealed class ResearchParameters : UnitFactComponentDelegate,IInitiatorRulebookHandler<RuleCalculateAbilityParams>
@@ -126,13 +83,6 @@ namespace ProphecyBreaker
         }
     }
 
-    [HarmonyPatch(typeof(Spellbook),"GetSpellSlotsCount")]
-    internal static class PreparationSlots
-    {
-        static bool Prefix(Spellbook __instance,int __0,ref int __result) =>
-            DailyPool.FixedSlots(__instance,__0,ref __result);
-    }
-
     [HarmonyPatch(typeof(Spellbook),"GetMaxSpellLevel")]
     internal static class MaxResearchTier
     {
@@ -147,7 +97,7 @@ namespace ProphecyBreaker
     internal static class InscriptionLimit
     {
         static bool Prefix(Spellbook __instance,int __0,BlueprintAbility __1) =>
-            !Study.Own(__instance.Blueprint) || Study.MayAdd(__instance,__0,__1);
+            !Study.Own(__instance.Blueprint) || (__1 != null && __instance.IsKnownOnLevel(__1,__0)) || Study.CanLearn(__instance,__0,__1);
     }
 
     [HarmonyPatch(typeof(ApplySpellbook),"Apply")]
@@ -170,7 +120,11 @@ namespace ProphecyBreaker
                 var divine = __1.GetSpellbook(Blueprints.Divine);
                 if (divine != null) DivineSlotMigration.ClampRemaining(divine, highest);
             }
-            __0.DemandSpellSelection(book.Blueprint,book.Blueprint.SpellList).SetExtraSpells(book.Blueprint.SpellsPerLevel, highest);
+            for (int tier = 1; tier <= highest; tier++) {
+                int missing = Rules.Capacity - Study.Entries(book,tier).Length;
+                if (missing > 0)
+                    __0.DemandSpellSelection(book.Blueprint,book.Blueprint.SpellList).SetLevelSpells(tier, missing);
+            }
         }
     }
 }

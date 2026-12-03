@@ -151,13 +151,18 @@ namespace Spiritsteel
             }
         }
 
-        internal const int MaxElements = 2;
+        internal const int ElementUpgradeLevel = 10;
         internal const int DamageTiers = 4;
         internal static int AdditionalBonus(int weapon, int character) { return Math.Max(0, weapon - character); }
-        internal static bool CanAddElement(int knownOthers) { return knownOthers < MaxElements; }
+        internal int TierAt(int level)
+        {
+            if (level < MinLevel) return 0;
+            return Element ? (level < ElementUpgradeLevel ? 1 : 2) : DamageTier(level);
+        }
         internal int NextLevel(int level)
         {
             if (level < MinLevel) return MinLevel;
+            if (Element) return level < ElementUpgradeLevel ? ElementUpgradeLevel : 0;
             if (level < 8) return 8;
             if (level < 14) return 14;
             return level < 20 ? 20 : 0;
@@ -165,7 +170,7 @@ namespace Spiritsteel
 
         internal string ValueAt(int level)
         {
-            int tier = DamageTier(level);
+            int tier = TierAt(level);
             if (level < MinLevel) return "0";
             return Element ? tier + "d6" : "+" + (tier + 1);
         }
@@ -182,11 +187,10 @@ namespace Spiritsteel
         internal static void AddStrings(Dictionary<string, (string ko, string en)> table)
         {
             table.Add("weaponfeat.selection.name", ("무기 피트", "Weapon Feat"));
-            table.Add("weaponfeat.selection.desc", ("짝수 스피릿스틸 레벨마다 결속 무기에 영구 특성 하나를 붙입니다. 원소는 두 종류까지 익히며 함께 발동합니다.", "At each even Spiritsteel level, teach your bound weapon one permanent trait. Up to two elements can be learned and both apply on a hit."));
+            table.Add("weaponfeat.selection.desc", ("짝수 스피릿스틸 레벨마다 결속 무기에 영구 특성 하나를 붙입니다. 익힌 원소는 명중할 때 모두 함께 발동합니다.", "At each even Spiritsteel level, teach your bound weapon one permanent trait. All learned elements apply together on a hit."));
             table.Add("weaponfeat.melee.requirement", ("결속 근접 무기", "Bound melee weapon"));
             table.Add("weaponfeat.CloseShot.requirement", ("결속 원거리 또는 투척 무기", "Bound ranged or thrown weapon"));
             table.Add("weaponfeat.Spellcleave.spent", ("전투 중 한 번 선언할 수 있습니다.", "Can be declared once per combat."));
-            table.Add("weaponfeat.element.limit", ("배운 원소가 두 종류 미만", "Fewer than two elements learned"));
             table.Add("weaponfeat.next", ("현재 {0} · 바바리안 {1}레벨에 {2}", "Current {0} · At barbarian level {1}: {2}"));
             table.Add("weaponfeat.final", ("현재 {0} (최종 단계)", "Current {0} (maximum)"));
             table.Add("weaponfeat.Agile.requirement", ("무기 기교 및 기교 가능한 결속 근접 무기", "Weapon Finesse and a finesse-compatible melee bound weapon"));
@@ -197,14 +201,14 @@ namespace Spiritsteel
             table.Add("weaponfeat.Shield.requirement", ("결속 방패 가시", "Bound shield spikes"));
             foreach (var row in All)
             {
-                string ko = row.Element ? "결속 무기 명중 시 " + row.KoreanEffect + " 피해를 추가합니다. 바바리안 2·8·14·20레벨에 각각 1d6·2d6·3d6·4d6입니다. 치명타 시 한 번 적용됩니다." : row.KoreanEffect;
-                string en = row.Element ? "On a bound-weapon hit, deal extra " + row.EnglishEffect + " damage: 1d6/2d6/3d6/4d6 at barbarian levels 2/8/14/20. The dice apply once on a critical hit." : row.EnglishEffect;
+                string ko = row.Element ? "결속 무기 명중 시 " + row.KoreanEffect + " 피해를 추가합니다. 바바리안 9레벨까지 1d6, 10레벨부터 2d6입니다. 치명타 시 한 번 적용됩니다." : row.KoreanEffect;
+                string en = row.Element ? "On a bound-weapon hit, deal extra " + row.EnglishEffect + " damage: 1d6 through barbarian level 9 and 2d6 from level 10. The dice apply once on a critical hit." : row.EnglishEffect;
                 table.Add(row.Key("name"), (row.Korean, row.English));
                 table.Add(row.Key("desc"), (ko, en));
                 if (row.Element || row.Kind == WeaponFeatKind.Specialization)
                     for (int tier = 1; tier <= DamageTiers; tier++)
                     {
-                        string value = row.Element ? tier + "d6" : "+" + (tier + 1);
+                        string value = row.Element ? Math.Min(tier, 2) + "d6" : "+" + (tier + 1);
                         table.Add(row.Key("tier" + tier), (row.Korean + " " + value, row.English + " " + value));
                     }
             }

@@ -57,7 +57,7 @@ namespace Golemancer
         public static void Build()
         {
             if (Feature != null) throw new InvalidOperationException("Golemancer: Overdrive.Build() called twice");
-            if (Fusion.Feature == null || GolemMaster.Feature == null) throw new InvalidOperationException("Golemancer: Overdrive.Build() before GolemMaster/Fusion");
+            if (GolemMaster.Feature == null) throw new InvalidOperationException("Golemancer: Overdrive.Build() before GolemMaster");
             // 엔진 학파 열거형의 모든 값이 여덟 학파 또는 「학파 없음」 목록에 속해야 한다(새 값이 생기면 여기서 던진다 — 조용히 어느 학파로 떨어지지 않게).
             foreach (var n in Enum.GetNames(typeof(Kingmaker.Blueprints.Classes.Spells.SpellSchool))) OverdriveRules.SchoolOf(n);
             foreach (var s in OverdriveRules.Schools.Concat(OverdriveRules.NoSchoolNames))
@@ -331,7 +331,6 @@ namespace Golemancer
             x.GolemBound = Try(() => GolemPresence.IsPresentForAbility(master, part, pet) && part.GolemId != null && pet.UniqueId == part.GolemId && GolemMaster.IsOurGolem(pet));
             x.Broken = part.Broken;
             if (x.GolemBound == true) x.GolemDead = Try(() => pet.State.IsDead);
-            x.Fusion = Try(() => GolemMaster.CurrentFusion(master));
             x.SpendableSlots = Try(() => ExtractSlots.CountSpendable(master, slotLevel, school)); // 학파를 읽을 수 없는 추출물이 섞여 있으면 던진다 → null → Unknown
             return x;
         }
@@ -396,7 +395,7 @@ namespace Golemancer
             if (buff == null || buff.IsPermanent || !IsActive(master))
                 throw new InvalidOperationException("Golemancer: overdrive buff readback failed on " + master.CharacterName + " (" + (buff == null ? "AddBuff returned null" : buff.IsPermanent ? "permanent" : "not on the unit") + ") after spending " + spent);
             var row = OverdriveRules.EffectOrNull(school);
-            part.Info("golem overdrive L" + slotLevel + " " + school + ": spent " + spent + ", " + rounds + " rounds, slams " + SlamRules.OverdriveSlams(SlamLimbs.AlchemistLevel(master)) + ", school effect " + (row == null ? "none" : row.ToString()) + ", fusion " + GolemMaster.CurrentFusion(master));
+            part.Info("golem overdrive L" + slotLevel + " " + school + ": spent " + spent + ", " + rounds + " rounds, slams " + SlamRules.OverdriveSlams(SlamLimbs.AlchemistLevel(master)) + ", school effect " + (row == null ? "none" : row.ToString()));
             return true;
         }
 
@@ -440,19 +439,14 @@ namespace Golemancer
                     if (record == null || record.School == null) throw new InvalidOperationException("overdrive without a record of the spent extract");
                     school = record.School;
                 }
-                bool hasForm = Fusion.FormsOn(master).Count > 0;
                 var pet = master.GetPet(PetType.AnimalCompanion);
                 if (pet != null && part.GolemId != null && pet.UniqueId == part.GolemId && GolemMaster.IsOurGolem(pet))
                 {
                     string want = SlamLimbs.WantedForGolem(pet, level, overdrive);
                     if (!SlamLimbs.Reconcile(pet, want)) part.Info("overdrive sync (" + why + "): golem is dead — limb buffs removed, " + (want ?? "none") + " is re-applied by the lifecycle after repair");
-                    ReconcileEffect(pet, OverdriveRules.WantedEffect(overdrive, school, false, hasForm));
+                    ReconcileEffect(pet, OverdriveRules.WantedEffect(overdrive, school));
                 }
                 else part.Warn("overdrive sync (" + why + "): no bound golem in the pet slot — golem limbs / school effect not touched");
-                SlamLimbs.Reconcile(master, SlamLimbs.WantedForMaster(master, level, overdrive));
-                ReconcileEffect(master, OverdriveRules.WantedEffect(overdrive, school, true, hasForm));
-                var activeRecord = master.Get<UnitPartGolemOverdrive>();
-                if (activeRecord != null) activeRecord.FormSyncPending = false;
             }
             catch (Exception ex)
             {
@@ -511,18 +505,11 @@ namespace Golemancer
     {
         [JsonProperty] public string School;
         [JsonProperty] public int ExtractLevel;
-        internal bool FormSyncPending;
 
-        internal void FinishFormSync()
-        {
-            if (!FormSyncPending) return;
-            FormSyncPending = false;
-            if (Overdrive.IsActive(Owner)) Overdrive.Sync(Owner, true, "fusion form changed");
-        }
     }
 
     // 폭주 버프에 붙는다(주인 소유). 블루프린트 컴포넌트는 모든 주인이 공유한다 → 인스턴스 필드 없음.
-    public class GolemancerOverdriveComponent : UnitBuffComponentDelegate, ITickEachRound, IUnitBuffHandler, IGlobalSubscriber
+    public class GolemancerOverdriveComponent : UnitBuffComponentDelegate, ITickEachRound
     {
         protected override void OnActivate() { Overdrive.Sync(Owner, true, "overdrive on"); }
 
@@ -536,22 +523,19 @@ namespace Golemancer
         }
 
         // 합체 형태 버프가 본체에 붙거나 떨어질 때: 본체 쪽 추가 사지·학파 효과를 맞춘다(합체 = max(2, 폭주 값) + 효과, 풀면 본체에서 빠지고 골렘 쪽에 이어진다).
-        public void HandleBuffDidAdded(Buff buff) { OnForm(buff); }
-        public void HandleBuffDidRemoved(Buff buff) { OnForm(buff); }
 
-        void OnForm(Buff buff)
-        {
-            if (buff?.Owner == null || !ReferenceEquals(buff.Owner.Unit, Owner) || !Fusion.IsForm(buff.Blueprint)) return;
-            // The engine publishes removal before detaching the form. Reconciling limb or school
-            // buffs here mutates EventBus subscriptions during that same notification.
-            var record = Owner.Get<UnitPartGolemOverdrive>();
-            if (record != null) record.FormSyncPending = true;
-        }
     }
 
     // 사유마다 하나씩 단다: 판정 결과가 이 사유면 막는다(엔진이 이 컴포넌트의 문구를 보여 준다).
     public class GolemancerOverdriveRestriction : BlueprintComponent, IAbilityCasterRestriction
     {
+        public bool IsActionBarSelectionActive(Kingmaker.UnitLogic.Abilities.AbilityData ability)
+        {
+            var owner = ability.Caster.Unit;
+            var record = owner.Get<UnitPartGolemOverdrive>();
+            return record != null && record.ExtractLevel == SlotLevel && record.School == School && owner.Buffs.HasFact(Overdrive.Buff);
+        }
+
         public int SlotLevel;
         public string School;
         public OverdriveBlock Reason;

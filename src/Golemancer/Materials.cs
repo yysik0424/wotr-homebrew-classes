@@ -28,6 +28,7 @@ using Kingmaker.UnitLogic.Mechanics.Actions;
 using Kingmaker.UnitLogic.Mechanics.Components;
 using Kingmaker.UnitLogic.Mechanics.Conditions;
 using Kingmaker.Utility;
+using PolymorphTransitionSettings = Kingmaker.Visual.PolymorphTransitionSettings;
 using WotrClassMod.Common;
 using static WotrClassMod.Common.BlueprintUtil;
 
@@ -57,7 +58,6 @@ namespace Golemancer
         const ModifierDescriptor SizeHpDescriptor = ModifierDescriptor.UntypedStackable;
         const ModifierDescriptor SpeedDescriptor = ModifierDescriptor.UntypedStackable;
 
-        public enum StatSet { Pet, Fusion }
 
 
 
@@ -84,8 +84,8 @@ namespace Golemancer
             BuildOwnFeatures();
             BuildClones();
             BuildSlowAura();
-            // 재질 변신 FX(2026-11-15 승인): 합체와 같은 본편 원소 신체 외부 전환 에셋(FusionFxTable — 없거나 비면 Fusion.ElementalTransition 이 던진다).
-            var transition = Fusion.ElementalTransition();
+            // 재질 변신 FX(2026-11-15 승인): 합체와 같은 본편 원소 신체 외부 전환 에셋(MaterialFxTable — 없거나 비면 Materials.ElementalTransition 이 던진다).
+            var transition = ElementalTransition();
             foreach (var key in MaterialCatalog.Keys)
             {
                 var m = MaterialCatalog.MaterialOfKey(key);
@@ -413,62 +413,23 @@ namespace Golemancer
             return c;
         }
 
-         
-        // 자연 방어 + DR + 힘(FusionStrBonus = 골렘 힘 수정치, 설계 §12 Q1). HP 보정·이동 없음. 직업 = 연금술사(본체 레벨 = 골렘 레벨), 재적용 안 함(레벨 갱신은 Fusion.ReconcileMaster 가 전부 회수 뒤 1개).
-        // 축 ↔ 순위: 자연 방어 Default · 힘 StatBonus · DR DamageDice(펫과 같은 칸 배치, 힘 축만 FusionStrBonus).
-        static readonly Dictionary<string, BlueprintFeature> fusionStats = new Dictionary<string, BlueprintFeature>();
-        static readonly KeyValuePair<AbilityRankType, StatAxis>[] FusionAxes =
+        internal static PolymorphTransitionSettings ElementalTransition()
         {
-            new KeyValuePair<AbilityRankType, StatAxis>(AbilityRankType.Default, StatAxis.NaturalArmor),
-            new KeyValuePair<AbilityRankType, StatAxis>(AbilityRankType.StatBonus, StatAxis.FusionStrBonus),
-            new KeyValuePair<AbilityRankType, StatAxis>(AbilityRankType.DamageDice, StatAxis.Dr),
-        };
-
-        public static BlueprintFeature FusionStatOf(string buffKey) { BlueprintFeature f; if (!fusionStats.TryGetValue(buffKey, out f)) throw new KeyNotFoundException("Golemancer: no fusion stat feature for key " + buffKey + " (Fusion.Build not run?)"); return f; }
-
-        internal static void BuildFusionStats()
-        {
-            RequireBuilt();
-            if (fusionStats.Count != 0) throw new InvalidOperationException("Golemancer: Materials.BuildFusionStats() called twice");
-            foreach (var key in MaterialCatalog.Keys)
-            {
-                var m = MaterialCatalog.MaterialOfKey(key);
-                var f = Create<BlueprintFeature>("GolemancerFusionStats_" + key.Replace("@", "_"), MaterialCatalog.FusionStatFeature(key), x =>
-                {
-                    x.HideInUI = true;
-                    x.HideInCharacterSheetAndLevelUp = true;
-                    x.Ranks = 1;
-                    x.ReapplyOnLevelUp = false;
-                    Taunt.NoNames(x); // 2026-11-16: 숨은 수치 특성 — 문구 없음을 명시(null 금지)
-                });
-                AddComponents(f,
-                    new AddContextStatBonus { Stat = StatType.AC, Descriptor = NaturalArmorDescriptor, Multiplier = 1, Value = RankValue(AbilityRankType.Default) },
-                    RankConfigFor(AbilityRankType.Default, m, StatAxis.NaturalArmor, Guids.Game.AlchemistClass),
-                    new AddContextStatBonus { Stat = StatType.Strength, Descriptor = StrengthDescriptor, Multiplier = 1, Value = RankValue(AbilityRankType.StatBonus) },
-                    RankConfigFor(AbilityRankType.StatBonus, m, StatAxis.FusionStrBonus, Guids.Game.AlchemistClass),
-                    new AddDamageResistancePhysical { Value = RankValue(AbilityRankType.DamageDice), BypassedByMaterial = m.DrBypassAdamantine, Material = PhysicalDamageMaterial.Adamantite, Pool = new ContextValue() },
-                    RankConfigFor(AbilityRankType.DamageDice, m, StatAxis.Dr, Guids.Game.AlchemistClass));
-                // 되읽기: 순위 3칸 = FusionAxes, 진행표 = StatRecipe.Progression(m, 축), 직업 = 연금술사, HP·이동 보정 없음, 재적용 false.
-                var alchemist = Get<BlueprintCharacterClass>(Guids.Game.AlchemistClass);
-                var rcs = f.ComponentsArray.OfType<ContextRankConfig>().ToArray();
-                if (rcs.Length != FusionAxes.Length || f.ComponentsArray.Length != 6 || f.ComponentsArray.OfType<AddStatBonus>().Any() || f.ReapplyOnLevelUp)
-                    throw new InvalidOperationException("Golemancer: " + f.name + " component readback failed");
-                foreach (var rc in rcs)
-                {
-                    var r = (AbilityRankType)FindField(typeof(ContextRankConfig), "m_Type").GetValue(rc);
-                    var hit = FusionAxes.Where(a => a.Key == r).ToArray();
-                    if (hit.Length != 1) throw new InvalidOperationException("Golemancer: " + f.name + " rank " + r + " is not a fusion axis");
-                    var items = ProgressionOf(rc);
-                    var want = StatRecipe.Progression(m, hit[0].Value);
-                    var cls = (BlueprintCharacterClassReference[])FindField(typeof(ContextRankConfig), "m_Class").GetValue(rc);
-                    if (items.Length != want.Length || items.Where((it, i) => it.Key != want[i].Level || it.Value != want[i].Value).Any() || cls.Length != 1 || !ReferenceEquals(cls[0].Get(), alchemist))
-                        throw new InvalidOperationException("Golemancer: " + f.name + " " + hit[0].Value + " progression / class readback failed");
-                }
-                fusionStats.Add(key, f);
-            }
+            var src = Get<BlueprintBuff>(MaterialFxTable.SourceGuid);
+            if (src.name != MaterialFxTable.SourceName) throw new InvalidOperationException("Golemancer: material FX source " + MaterialFxTable.SourceGuid + " is '" + src.name + "', expected " + MaterialFxTable.SourceName);
+            var polys = src.ComponentsArray.OfType<Polymorph>().ToArray();
+            if (polys.Length != 1) throw new InvalidOperationException("Golemancer: material FX source " + src.name + " has " + polys.Length + " Polymorph component(s), expected 1");
+            var f = FindField(typeof(Polymorph), MaterialFxTable.TransitionField);
+            if (f == null || f.FieldType != typeof(PolymorphTransitionSettings)) throw new InvalidOperationException("Golemancer: Polymorph." + MaterialFxTable.TransitionField + " missing or not PolymorphTransitionSettings (game update?)");
+            var ext = f.GetValue(polys[0]) as PolymorphTransitionSettings;
+            if (!ext) throw new InvalidOperationException("Golemancer: material FX source " + src.name + " has no " + MaterialFxTable.TransitionField + " (expected asset " + MaterialFxTable.ExternalAssetGuid + ") — no elemental transformation FX");
+            if (ext.EnterTransition == null || ext.ExitTransition == null) throw new InvalidOperationException("Golemancer: elemental transition asset '" + ext.name + "' has a null " + (ext.EnterTransition == null ? "EnterTransition" : "ExitTransition"));
+            var ids = new[] { ext.EnterTransition.OldPrefabFX, ext.EnterTransition.NewPrefabFX, ext.ExitTransition.OldPrefabFX, ext.ExitTransition.NewPrefabFX }.Select(l => l == null ? null : l.AssetId).ToArray(); // RequiredInside 순서
+            var problems = MaterialFxTable.InsideProblems(ids);
+            if (problems.Count != 0) throw new InvalidOperationException("Golemancer: elemental transition asset '" + ext.name + "' (from " + src.name + "): " + string.Join(" | ", problems.ToArray()));
+            return ext;
         }
 
-        // ---------------- 재질 버프 13 ----------------
         static BlueprintBuff BuildBuff(string key, Material m, Kingmaker.Visual.PolymorphTransitionSettings transition)
         {
             if (!transition) throw new ArgumentNullException("transition", "Golemancer: material buff " + key + " needs the elemental transition asset");
@@ -496,11 +457,11 @@ namespace Golemancer
             SetField(poly, "m_Facts", facts.Select(g => Ref<BlueprintUnitFactReference>(g)).ToArray());
             SetField(poly, "m_EnterTransition", new Polymorph.VisualTransitionSettings());
             SetField(poly, "m_ExitTransition", new Polymorph.VisualTransitionSettings());
-            // 엔진은 외부 전환이 있으면 인라인 전환(위 두 줄) 대신 이것을 쓴다(FusionFxTable 머리말). 재질 버프가 살아 있는 View 에서 켜지고 꺼질 때만 재생 — 로드·생성 경로는 즉시(immediate) 교체라 FX 없음(Polymorph.HandleUnitSpawned @0014 ldc.i4.1).
-            SetField(poly, FusionFxTable.TransitionField, transition);
+            // 엔진은 외부 전환이 있으면 인라인 전환(위 두 줄) 대신 이것을 쓴다(MaterialFxTable 머리말). 재질 버프가 살아 있는 View 에서 켜지고 꺼질 때만 재생 — 로드·생성 경로는 즉시(immediate) 교체라 FX 없음(Polymorph.HandleUnitSpawned @0014 ldc.i4.1).
+            SetField(poly, MaterialFxTable.TransitionField, transition);
             AddComponents(b, poly, new SlamWeaponSets { MaterialKey = key });
             var back = b.GetComponent<Polymorph>();
-            if (!ReferenceEquals(FindField(typeof(Polymorph), FusionFxTable.TransitionField).GetValue(back), transition))
+            if (!ReferenceEquals(FindField(typeof(Polymorph), MaterialFxTable.TransitionField).GetValue(back), transition))
                 throw new InvalidOperationException("Golemancer: material buff " + b.name + " transition FX readback failed");
             var backFacts = ((BlueprintUnitFactReference[])FindField(typeof(Polymorph), "m_Facts").GetValue(back)).Select(r => r.Guid.ToString()).ToArray();
             if (back.Size.ToString() != m.Size || ((UnitViewLink)FindField(typeof(Polymorph), "m_Prefab").GetValue(back)).AssetId != MaterialCatalog.PrefabOf(m)
@@ -628,11 +589,10 @@ namespace Golemancer
         }
 
          
-        public static EntityFact AddStat(UnitEntityData unit, StatSet set, string buffKey)
+        public static EntityFact AddStat(UnitEntityData unit, string buffKey)
         {
             if (unit == null) throw new ArgumentNullException("unit");
-            if (!Enum.IsDefined(typeof(StatSet), set)) throw new ArgumentException("Golemancer: undefined stat set " + (int)set);
-            string guid = set == StatSet.Pet ? MaterialCatalog.PetStatFeature(buffKey) : MaterialCatalog.FusionStatFeature(buffKey);
+            string guid = MaterialCatalog.PetStatFeature(buffKey);
             var bp = Get<BlueprintFeature>(guid); // 합체 수치 특성은 T5 가 만든다 — 그 전에 부르면 「blueprint not found」로 던진다
             var fact = unit.Descriptor.AddFact(bp);
             if (fact == null || fact.MaybeContext == null || !ReferenceEquals(fact.MaybeContext.MaybeCaster, unit))
@@ -692,7 +652,7 @@ namespace Golemancer
 
              
             foreach (var f in stats) RemoveStat(golem, f);
-            AddStat(golem, StatSet.Pet, buffKey);
+            AddStat(golem, buffKey);
 
             // 추가 슬램 사지(소유자 결정 2026-11-16): 표(Dials.SlamCounts)의 그 레벨 값 − 주 손 1 만큼. 평소 2회(11레벨부터)가 이 경로로 붙고 떨어진다(레벨업·재질 교체·휴식/수리 뒤 재적용·레벨 하락).
             // 폭주 중이면 폭주 값(재질 버프를 다시 걸어도 유지). Apply 는 살아 있는 골렘에만 온다 — 죽은 골렘이면(false) 던진다.

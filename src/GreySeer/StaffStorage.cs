@@ -40,7 +40,7 @@ namespace GreySeer
             Menu = Ability("StaffMenu", Guids.StaffMenu, UnitCommand.CommandType.Standard, icon);
             var variants = new AbilityVariants();
             SetField(variants, "m_Variants", new[] { Ref<BlueprintAbilityReference>(Guids.StoreStandard), Ref<BlueprintAbilityReference>(Guids.StoreSwift) });
-            AddComponents(Menu, variants);
+            AddComponents(Menu, variants, new StaffChargeIndicator());
             Loaded = Create<BlueprintBuff>("GreySeerLoadedStaff", Guids.LoadedStaff, buff => {
                 Blueprints.Name(buff, "staffLoaded", icon);
                 buff.Stacking = StackingType.Ignore;
@@ -275,5 +275,12 @@ namespace GreySeer
                 }
             }
         }
+    }
+
+    // While charged the menu offers no new spells. Mark the parent until the stored charge is discharged.
+    public sealed class StaffChargeIndicator : BlueprintComponent
+    {
+        public bool IsActionBarSelectionActive(AbilityData ability) =>
+            ability.Caster.Unit.Buffs.HasFact(StaffStorage.Loaded);
     }
 }

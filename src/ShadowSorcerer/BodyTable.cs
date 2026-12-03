@@ -15,7 +15,7 @@ namespace ShadowSorcerer
         {
             var levels = ShadowRules.RemovedFeatSelectionLevels;
             if (levels == null || levels.Count == 0) throw new InvalidOperationException("ShadowSorcerer: ShadowRules.RemovedFeatSelectionLevels is empty");
-            return levels.Select(l => (l, Guids.Game.SorcererFeatSelection)).ToArray();
+            return new[] { (1, Guids.Game.SorcererBloodlineSelection) }.Concat(levels.Select(l => (l, Guids.Game.SorcererFeatSelection))).ToArray();
         }
     }
 }

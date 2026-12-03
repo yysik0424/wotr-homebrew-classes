@@ -111,7 +111,7 @@ namespace ManaShifter
                 SetField(branch.Actions.OfType<ContextActionApplyBuff>().Single(), "m_Buff", Reference<BlueprintBuffReference>(destination));
             BindTree(ability, replace.Actions);
             BindTree(ability, run.Actions);
-            AddComponents(ability, cost, check, replace, run, CopyComponent(template.ComponentsArray.OfType<SpellDescriptorComponent>().Single()));
+            AddComponents(ability, new MajorFormIndicator { Form = destination }, cost, check, replace, run, CopyComponent(template.ComponentsArray.OfType<SpellDescriptorComponent>().Single()));
             return ability;
         }
 
@@ -143,5 +143,11 @@ namespace ManaShifter
         // Master Shapeshifter and the level-20 aspect both make a use free. Native cost
         // subtracts each fact separately, so holding both must not produce a negative charge.
         public override int CalculateCost(AbilityData ability) => Math.Max(0, base.CalculateCost(ability));
+    }
+
+    public sealed class MajorFormIndicator : BlueprintComponent
+    {
+        internal BlueprintBuff Form;
+        public bool IsActionBarSelectionActive(AbilityData ability) => ability.Caster.Unit.Buffs.HasFact(Form);
     }
 }

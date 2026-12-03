@@ -31,6 +31,16 @@ namespace DivineVessel
 
     public sealed class ChangeChannelFocus : AbilityApplyEffect
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            var owner = ability.Caster.Unit;
+            var state = owner.Get<ChannelState>();
+            if (PrepareSwift) return owner.IsInCombat && state?.SwiftReady == true;
+            if (state?.AreaId == null || Game.Instance?.CurrentlyLoadedArea?.AssetGuid.ToString() != state.AreaId) return false;
+            return state.Ground.HasValue || (state.TargetId != null &&
+                VesselChannel.MarkedTarget(owner, state.TargetId) != null);
+        }
+
         public bool PrepareSwift;
         public override void Apply(AbilityExecutionContext context, TargetWrapper target)
         {
@@ -65,6 +75,9 @@ namespace DivineVessel
         internal static bool IsVesselChannel(AbilityData data)
             => IsChannel(data) && SpellbookGuards.Vessel(data.Caster?.Unit);
 
+        internal static UnitEntityData MarkedTarget(UnitEntityData caster, string id) =>
+            Game.Instance.State.Units.FirstOrDefault(u => u.UniqueId == id && u.IsInGame && (!u.State.IsDead || caster.IsAlly(u)));
+
         internal static TargetWrapper Focus(UnitEntityData caster, bool allied = false)
         {
             var state = caster.Get<ChannelState>();
@@ -72,7 +85,7 @@ namespace DivineVessel
             {
                 if (state.TargetId != null)
                 {
-                    var marked = Game.Instance.State.Units.FirstOrDefault(u => u.UniqueId == state.TargetId && u.IsInGame && (!u.State.IsDead || caster.IsAlly(u)));
+                    var marked = MarkedTarget(caster, state.TargetId);
                     if (marked != null) return new TargetWrapper(marked);
                     state.ClearTarget();
                 }
@@ -99,7 +112,7 @@ namespace DivineVessel
         public void CalculateMaxResourceAmount(BlueprintAbilityResource resource, ref int bonus)
         {
             if (resource != Blueprints.Pool) return;
-            int levelBonus = Owner.Progression.GetClassLevel(Blueprints.Cleric) / 2;
+            int levelBonus = Owner.Progression.GetClassLevel(Blueprints.Cleric);
             int baseUses = 3 + Owner.Stats.Charisma.BonusWithoutTemp;
             bonus += Math.Max(levelBonus, 1 - baseUses);
         }

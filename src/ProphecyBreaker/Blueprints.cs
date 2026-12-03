@@ -72,9 +72,19 @@ namespace ProphecyBreaker
                     tier == 0 ? new SpellLevelList(0) : wizard.SpellsByLevel.Single(e => e.SpellLevel == tier)).ToArray();
             });
             Divine = Book("Divine", Ids.OracleSpellbook, b => {});
+            var known = Make<BlueprintSpellsTable>("ResearchKnown", b => {
+                b.Levels = table.Levels.Select(row => new SpellsLevelEntry {
+                    Count = row.Count.Select(n => n == 0 ? 0 : Rules.Capacity).ToArray()
+                }).ToArray();
+            });
             Research = Book("Research", Ids.ArcanistSpellbook, b => {
+                b.Spontaneous = true;
+                b.IsArcanist = false;
+                b.CanCopyScrolls = false;
+                b.SpellsPerLevel = 0;
+                SetField(b, "m_SpellsKnown", Ref<BlueprintSpellsTableReference>(known.AssetGuid.ToString()));
                 SetField(b, "m_SpellsPerDay", Ref<BlueprintSpellsTableReference>(table.AssetGuid.ToString()));
-                SetField(b, "m_SpellSlots", Ref<BlueprintSpellsTableReference>(table.AssetGuid.ToString()));
+                SetField(b, "m_SpellSlots", null);
                 SetField(b, "m_SpellList", Ref<BlueprintSpellListReference>(list.AssetGuid.ToString()));
             });
 

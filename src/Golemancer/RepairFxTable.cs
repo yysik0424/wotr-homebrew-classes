@@ -34,8 +34,6 @@ namespace Golemancer
 
          
         public const string TargetGolem = "Golem";
-        public const string TargetMaster = "Master";
-        public static string TargetOf(bool fusionIdle) { return fusionIdle ? TargetGolem : TargetMaster; }
 
         static bool Hex32(string s) { return s != null && s.Length == 32 && s.All(c => c >= '0' && c <= '9' || c >= 'a' && c <= 'f'); }
 

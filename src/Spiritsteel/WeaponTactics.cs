@@ -49,6 +49,7 @@ namespace Spiritsteel
             var lunge = Make<BlueprintActivatableAbility>(WeaponFeatKind.Lunge, "toggle", a => {
                 SetField(a, "m_Buff", Ref<BlueprintBuffReference>(LungeStance.AssetGuid.ToString()));
                 a.ActivationType = AbilityActivationType.Immediately;
+                a.DeactivateImmediately = true;
                 a.OnlyInCombat = true; a.DeactivateIfCombatEnded = true; a.DeactivateIfOwnerUnconscious = true;
             });
             var declare = Make<BlueprintAbility>(WeaponFeatKind.Spellcleave, "declare", a => {
@@ -153,6 +154,9 @@ namespace Spiritsteel
 
     public sealed class DeclareSpellcleave : AbilityApplyEffect, IAbilityCasterRestriction
     {
+        public bool IsActionBarSelectionActive(Kingmaker.UnitLogic.Abilities.AbilityData ability) =>
+            ability.Caster.Unit.Buffs.HasFact(WeaponTactics.CleaveReady);
+
         public bool IsCasterRestrictionPassed(UnitEntityData caster) =>
             caster.IsInCombat && !caster.Buffs.HasFact(WeaponTactics.CleaveUsed);
         public string GetAbilityCasterRestrictionUIText() => Strings.L("weaponfeat.Spellcleave.spent").ToString();

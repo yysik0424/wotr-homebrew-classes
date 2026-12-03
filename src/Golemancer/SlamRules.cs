@@ -101,11 +101,9 @@ namespace Golemancer
         public static int GolemSlams(int level, bool overdrive) { return overdrive ? OverdriveSlams(level) : NormalSlams(level); }
 
         // 합체한 골렘술사의 한 라운드 슬램 횟수 = max(기존 합체 횟수, 표 값).
-        public static int FusedSlams(int level, bool overdrive) { return Math.Max(GolemRules.Dials.FusionHandSlams, GolemSlams(level, overdrive)); }
 
         // 추가 사지 수 = 횟수 − 이미 손에 든 슬램 수(골렘 = 주 손 1, 합체 본체 = 주 손 + 보조 손 2). 음수면 표·다이얼이 어긋난 것 → 던진다.
         public static int GolemExtraLimbs(int level, bool overdrive) { return Extra(GolemSlams(level, overdrive), GolemRules.Dials.GolemHandSlams, "golem", level); }
-        public static int MasterExtraLimbs(int level, bool overdrive) { return Extra(FusedSlams(level, overdrive), GolemRules.Dials.FusionHandSlams, "fused master", level); }
 
         static int Extra(int slams, int hands, string who, int level)
         {
@@ -136,11 +134,11 @@ namespace Golemancer
         }
 
         // 그 유닛이 지금 달고 있어야 하는 추가 사지 버프 id(null = 없음). level 은 그 재질의 합법 레벨이어야 한다(StatRecipe.BuffKey 가 던진다).
-        public static string WantedLimbId(Material m, int level, bool overdrive, bool fusedMaster)
+        public static string WantedLimbId(Material m, int level, bool overdrive)
         {
             if (m == null) throw new ArgumentNullException("m");
             MaterialCatalog.RequireLegal(m, level); // 추가 수가 0 이어도 (재질, 레벨) 이 합법인지 먼저 본다
-            int extra = fusedMaster ? MasterExtraLimbs(level, overdrive) : GolemExtraLimbs(level, overdrive);
+            int extra = GolemExtraLimbs(level, overdrive);
             return extra == 0 ? null : LimbId(StatRecipe.BuffKey(m, level), extra);
         }
 
@@ -164,7 +162,6 @@ namespace Golemancer
                     {
                         if (od && !HasOverdrive(level)) continue;
                         extras.Add(GolemExtraLimbs(level, od));
-                        extras.Add(MasterExtraLimbs(level, od));
                     }
                 }
                 extras.Remove(0);
@@ -246,7 +243,7 @@ namespace Golemancer
     }
 
     // 폭주를 못 쓰는 사유. Unknown = 관측 결측(판정 불가 — C1: 「불가」로 뭉개지 않는다. 막고 오류로 보고한다).
-    public enum OverdriveBlock { None, Unknown, AlreadyActive, NoGolem, GolemBroken, FusionBusy, NoSlot }
+    public enum OverdriveBlock { None, Unknown, AlreadyActive, NoGolem, GolemBroken, NoSlot }
 
     // 판정 입력. null = 관측 못 함. 기본값 없음 — 게임 어댑터가 모든 칸을 채운다(못 채우면 null).
     public sealed class OverdriveInputs
@@ -259,7 +256,6 @@ namespace Golemancer
         public bool? GolemBound;      // 펫 칸의 펫 == 결속 GolemId 이고 우리 골렘
         public bool? GolemDead;
         public bool? Broken;
-        public FusionState? Fusion;
         public int? SpendableSlots;   // 그 레벨·그 학파의 쓸 수 있는(준비·미사용·주 칸) 추출물 수
     }
 
@@ -475,8 +471,6 @@ namespace Golemancer
             if (!x.GolemBound.Value) return OverdriveBlock.NoGolem;
             if (!x.GolemDead.HasValue || !x.Broken.HasValue) return OverdriveBlock.Unknown;
             if (x.GolemDead.Value || x.Broken.Value) return OverdriveBlock.GolemBroken;
-            if (!x.Fusion.HasValue) return OverdriveBlock.Unknown;
-            if (x.Fusion.Value != FusionState.Idle && x.Fusion.Value != FusionState.Active) return OverdriveBlock.FusionBusy;
             if (!x.SpendableSlots.HasValue || x.SpendableSlots.Value < 0) return OverdriveBlock.Unknown;
             if (x.SpendableSlots.Value == 0) return OverdriveBlock.NoSlot;
             return OverdriveBlock.None;
@@ -503,12 +497,11 @@ namespace Golemancer
 
         // 학파 효과 버프가 있어야 하는 유닛: 폭주 중이 아니면 어디에도 없음. 폭주 중이면 골렘에 항상(거둔 골렘은 버프가 꺼져 있다), 본체에는 합체 형태일 때만.
         // 학파 없음 = 효과 없음(null). 반환 = 그 유닛이 달고 있어야 하는 효과의 학파(null = 없음).
-        public static string WantedEffect(bool overdrive, string school, bool fusedMaster, bool masterHasForm)
+        public static string WantedEffect(bool overdrive, string school)
         {
             if (!overdrive) return null;
             RequireChoice(school, "WantedEffect");
             if (EffectOrNull(school) == null) return null;
-            if (fusedMaster && !masterHasForm) return null;
             return school;
         }
 
@@ -605,9 +598,9 @@ namespace Golemancer
             var counts = OverdriveCountSummary;
             int per = GolemRules.Dials.OverdriveRoundsPerExtractLevel;
             string commonKo = "신속 행동으로 준비해 둔 추출물 하나를 골렘에게 주입한다. 추출물 레벨 × " + per + " 라운드 동안 학파 효과를 얻는다. 전력 공격의 슬램 횟수는 평소와 같다(연금술사 " + counts.Key
-                + "). 합체 중이면 골렘술사의 슬램이 그 횟수가 되고(최소 " + GolemRules.Dials.FusionHandSlams + "회) 학파 효과도 골렘술사가 받는다. 반대 학파 추출물도 1개로 센다. 이미 폭주 중이면 쓸 수 없고, 골렘이 부서지면 즉시 끝난다.";
+                + "). 골렘은 소모한 추출물의 학파 효과를 받는다. 반대 학파 추출물도 1개로 센다. 이미 폭주 중이면 쓸 수 없고, 골렘이 부서지면 즉시 끝난다.";
             string commonEn = "As a swift action, inject one prepared extract into the golem. For extract level x " + per + " rounds the golem gains the extract’s school effect. It uses its normal full-attack slam count (" + counts.Value
-                + " by alchemist level). While fused the Golemancer's slams use that number instead (minimum " + GolemRules.Dials.FusionHandSlams + ") and the Golemancer receives the school effect. An opposition-school extract still counts as one. Cannot be used while an overdrive is running; it ends at once if the golem is broken.";
+                + " by alchemist level). The golem receives the school effect. An opposition-school extract still counts as one. Cannot be used while an overdrive is running; it ends at once if the golem is broken.";
             var listKo = new List<string>(); var listEn = new List<string>();
             foreach (var s in SchoolChoices)
             {

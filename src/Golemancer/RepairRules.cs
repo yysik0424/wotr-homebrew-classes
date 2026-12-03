@@ -8,7 +8,7 @@ namespace Golemancer
     // 게임 형식 없음 → 콘솔 시험이 직접 실행한다(modinfo testSources). 게임 쪽(Repair.cs·Capstone.cs)은 관측값을 넣고 결과만 적용한다.
 
     // 응급 수리를 못 쓰는 사유. Unknown = 관측 결측(판정 불가 — C1: 결측을 「됨/안 됨」으로 읽지 않는다, 막는다).
-    public enum RepairBlock { None, Unknown, NoGolem, FusionBusy, NothingToRepair, NoSlot, NotAdjacent }
+    public enum RepairBlock { None, Unknown, NoGolem, NothingToRepair, NoSlot, NotAdjacent }
 
     // 추출물 슬롯 한 칸의 관측(엔진 SpellSlot: Available · SpellShell != null · IsMainSlot — 반대 학파 2칸 추출물은 주 칸 1개로 센다).
     public struct SlotView
@@ -26,7 +26,6 @@ namespace Golemancer
         public int SlotLevel;
         public LifecycleState? Life;
         public bool? GolemBound;      // 펫 칸의 펫 == 결속 GolemId 이고 우리 골렘
-        public FusionState? Fusion;
         public bool? GolemDead;
         public int? Damage, MaxHp;
         public bool? Broken;
@@ -115,66 +114,13 @@ namespace Golemancer
             if (x.Life.Value != LifecycleState.Ready && x.Life.Value != LifecycleState.Stale) return RepairBlock.NoGolem;
             if (!x.GolemBound.HasValue) return RepairBlock.Unknown;
             if (!x.GolemBound.Value) return RepairBlock.NoGolem;
-            if (!x.Fusion.HasValue) return RepairBlock.Unknown;
-            if (x.Fusion.Value != FusionState.Idle && x.Fusion.Value != FusionState.Active) return RepairBlock.FusionBusy;
             if (!x.GolemDead.HasValue || !x.Damage.HasValue || !x.MaxHp.HasValue || !x.Broken.HasValue) return RepairBlock.Unknown;
-            if (x.Fusion.Value == FusionState.Active && x.GolemDead.Value) return RepairBlock.Unknown; // 합체 중 죽은 골렘 = 모순 관측(PetDowned 가 합체를 끝냈어야 한다)
             if (!x.GolemDead.Value && x.Damage.Value <= 0 && !x.Broken.Value) return RepairBlock.NothingToRepair;
             if (!x.SpendableSlots.HasValue) return RepairBlock.Unknown;
             if (x.SpendableSlots.Value <= 0) return RepairBlock.NoSlot;
-            if (x.Fusion.Value == FusionState.Idle)
-            {
-                if (!x.Adjacent.HasValue) return RepairBlock.Unknown;
-                if (!x.Adjacent.Value) return RepairBlock.NotAdjacent;
-            }
+            if (!x.Adjacent.HasValue) return RepairBlock.Unknown;
+            if (!x.Adjacent.Value) return RepairBlock.NotAdjacent;
             return RepairBlock.None;
-        }
-    }
-
-     
-    public static class CapstoneRules
-    {
-        // 공유 목록 = 설계 §4.5 「추가 면역」 열 = 카탈로그 면역(ImmunityGuids) + 우리 면역형 특성(철 불로 수리 = 설계 §12 정정 7 「화염을 추가 면역 셈에」, 아다만틴 급소 면역 = 표의 「급소 공격」).
-        // 구조물 공통 면역(ConstructImmunities)은 들어가지 않는다 — 카탈로그 어느 칸에도 없다(시험 `exec: capstone shared list`가 확인).
-        public static string[] SharedImmunities(Material m)
-        {
-            if (m == null) throw new ArgumentNullException("m");
-            var l = m.ImmunityGuids.Concat(MaterialCatalog.OwnFeatureGuidsOf(m)).ToArray();
-            if (l.Distinct().Count() != l.Length) throw new InvalidOperationException("CapstoneRules: " + m.Id + " shared immunity list has a duplicate");
-            return l;
-        }
-
-        // 형태 키(재질@슬램단계)가 20레벨 형태인가: 그 단계의 합법 레벨이 전부 ≥ CapstoneLevel → true, 전부 < → false, 섞이면 던진다(다이얼이 어긋나면 빌드에서 시끄럽게).
-        public static bool FormGetsShared(string buffKey)
-        {
-            var m = MaterialCatalog.MaterialOfKey(buffKey);
-            int tier = int.Parse(buffKey.Substring(buffKey.IndexOf("@T", StringComparison.Ordinal) + 2));
-            var levels = MaterialCatalog.LegalLevels(m).Where(l => GolemRules.SlamTier(l) == tier).ToArray();
-            if (levels.Length == 0) throw new InvalidOperationException("CapstoneRules: key " + buffKey + " has no legal level");
-            int at = levels.Count(l => l >= GolemRules.Dials.CapstoneLevel);
-            if (at == levels.Length) return true;
-            if (at == 0) return false;
-            throw new InvalidOperationException("CapstoneRules: form key " + buffKey + " spans levels " + string.Join(",", levels) + " across CapstoneLevel " + GolemRules.Dials.CapstoneLevel + " — the slam tier boundary must match the capstone level");
-        }
-
-        public static string[] CapstoneKeys()
-        {
-            var keys = MaterialCatalog.Keys.Where(FormGetsShared).ToArray();
-            foreach (var k in keys)
-                if (SharedImmunities(MaterialCatalog.MaterialOfKey(k)).Length == 0) throw new InvalidOperationException("CapstoneRules: capstone form " + k + " has no additional immunity to share");
-            return keys;
-        }
-
-        // 부여 계획: 이미 가진 사실은 더하지도 지우지도 않는다(엔진 EntityFactsManager.Add 는 랭크 1 특성의 기존 사실을 되돌려 주고, 지울 때 그 기존 사실을 지운다 —
-        // FeatureCollection.PrepareFactForAttach @0057~0061 · Feature.AddRank @0011 · PrepareFactForDetach @000F~0018. 그대로 쓰면 본체가 원래 가진 회피 등을 잃는다).
-        public static KeyValuePair<string[], string[]> GrantPlan(IList<string> wanted, ICollection<string> alreadyOwned)
-        {
-            if (wanted == null) throw new ArgumentNullException("wanted");
-            if (alreadyOwned == null) throw new ArgumentNullException("alreadyOwned");
-            if (wanted.Distinct().Count() != wanted.Count) throw new ArgumentException("CapstoneRules.GrantPlan: duplicate wanted fact");
-            var add = wanted.Where(g => !alreadyOwned.Contains(g)).ToArray();
-            var skip = wanted.Where(alreadyOwned.Contains).ToArray();
-            return new KeyValuePair<string[], string[]>(add, skip);
         }
     }
 }

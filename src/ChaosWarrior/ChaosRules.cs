@@ -189,8 +189,8 @@ namespace ChaosWarrior
             public override string ToString() { return "L" + MinLevel + "-" + MaxLevel + ":" + MinCount + "~" + MaxCount; }
         }
 
-        // 출처: 개편 설계 §4 개수 표 [소유자: 최대 8 / 작성자: 구간별 값] · §12 머리(1~3 · 2~5 · 3~6 · 4~8)
-        public static readonly CountBand[] CountBands = { new CountBand(1, 5, 1, 3), new CountBand(6, 10, 2, 5), new CountBand(11, 15, 3, 6), new CountBand(16, 20, 4, 8) };
+        // 출처: 2026-12-02 소유자 지정. 분노를 시작할 때 워프리스트 레벨로 추첨한다.
+        public static readonly CountBand[] CountBands = { new CountBand(1, 5, 2, 5), new CountBand(6, 10, 3, 6), new CountBand(11, 15, 4, 8), new CountBand(16, 20, 5, 10) };
 
         // 출처: 개수 표의 최대값 — 순위형 표식의 Ranks 와 고통 합산식 최대값이 여기서 나온다(정찰 2026-11-16 §7.2). 파생 속성(숫자를 따로 적지 않는다).
         public static int MaxDraws { get { return CountBands.Max(b => b.MaxCount); } }

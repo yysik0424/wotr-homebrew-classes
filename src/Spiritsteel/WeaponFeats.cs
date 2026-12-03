@@ -139,7 +139,7 @@ namespace Spiritsteel
             if (row.Element)
             {
                 var energy = (DamageEnergyType)Enum.Parse(typeof(DamageEnergyType), row.Kind.ToString());
-                return new WeaponEnergyDamageDice { Element = energy, EnergyDamageDice = new DiceFormula(tier, DiceType.D6) };
+                return new WeaponEnergyDamageDice { Element = energy, EnergyDamageDice = new DiceFormula(Math.Min(tier, 2), DiceType.D6) };
             }
             switch (row.Kind)
             {
@@ -223,11 +223,12 @@ namespace Spiritsteel
         internal static void Synchronize(UnitEntityData owner, ItemEntityWeapon primary, ItemEntityWeapon second)
         {
             if (Selection == null || primary == null) return;
-            int tier = WeaponFeatRow.DamageTier(owner.Progression.GetClassLevel(Barbarian));
+            int level = owner.Progression.GetClassLevel(Barbarian);
             var firstEffects = new HashSet<BlueprintItemEnchantment>();
             var secondEffects = new HashSet<BlueprintItemEnchantment>();
             foreach (var row in WeaponFeatRow.All)
             {
+                int tier = row.TierAt(level);
                 if (!owner.Descriptor.HasFact(Features[row.Kind]) || tier == 0) continue;
                 var variants = Effects[row.Kind];
                 var bp = variants[variants.Length == 1 ? 0 : tier - 1];
@@ -277,13 +278,8 @@ namespace Spiritsteel
             var owner = unit.Unit;
             var category = BoundWeapons.SelectedCategory(owner);
             if (!category.HasValue) return false;
-            if (Kind <= WeaponFeatKind.Sonic)
-            {
-                int selected = WeaponFeatRow.All.Count(r => r.Element && r.Kind != Kind &&
-                    (unit.HasFact(WeaponFeats.Features[r.Kind]) || (state != null && state.Selections.Any(s => s != selection && s.IsSelectedInChildren(WeaponFeats.Features[r.Kind])))));
-                return WeaponFeatRow.CanAddElement(selected);
-            }
             var row = WeaponFeatRow.All.Single(r => r.Kind == Kind);
+            if (row.Element) return true;
             if (row.MeleeOnly) return BoundWeapons.BaseWeapon(category.Value).IsMelee;
             if (Kind == WeaponFeatKind.CloseShot) return BoundWeapons.BaseWeapon(category.Value).IsRanged;
             switch (Kind)
@@ -303,14 +299,14 @@ namespace Spiritsteel
         {
             var row = WeaponFeatRow.All.Single(r => r.Kind == Kind);
             string requirementKey = row.MeleeOnly ? "weaponfeat.melee.requirement" : Kind == WeaponFeatKind.GreaterFocus ? "weaponfeat.Specialization.requirement" : row.Key("requirement");
-            string requirement = Strings.L(row.Element ? "weaponfeat.element.limit" : requirementKey).ToString();
+            string requirement = row.Element ? string.Empty : Strings.L(requirementKey).ToString();
             if (unit == null || (!row.Element && Kind != WeaponFeatKind.Specialization)) return requirement;
             int level = unit.Progression.GetClassLevel(WeaponFeats.Barbarian);
             int next = row.NextLevel(level);
             string growth = next > 0
                 ? string.Format(Strings.L("weaponfeat.next").ToString(), row.ValueAt(level), next, row.ValueAt(next))
                 : string.Format(Strings.L("weaponfeat.final").ToString(), row.ValueAt(level));
-            return requirement + "\n" + growth;
+            return row.Element ? growth : requirement + "\n" + growth;
         }
     }
 }

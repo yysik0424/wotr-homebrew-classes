@@ -26,7 +26,6 @@ namespace Golemancer
             // 골렘 생명주기 폴링(계획 T3 「GolemMaster.Tick(ModEntry, float)(OnUpdate)」) — 점검 모드와 무관하게 항상.
             modEntry.OnUpdate += GolemMaster.Tick;
              
-            modEntry.OnUpdate += Fusion.Tick;
             return true;
         }
     }
@@ -58,8 +57,7 @@ namespace Golemancer
             GolemUnit.Build();
             GolemMaster.Build();
             Materials.Build();
-            Capstone.Build();
-            Fusion.Build();
+            LegacyGolemSave.Build();
             Repair.Build();
             // 소유자 결정 2026-11-16: 추가 슬램 사지 버프(평소 2회·폭주 공용) → 골렘 폭주(5레벨).
             SlamLimbs.Build();

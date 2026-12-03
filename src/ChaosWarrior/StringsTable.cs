@@ -276,7 +276,7 @@ namespace ChaosWarrior
                   "Each time you enter a chaos rage your body twists: mutations are drawn at random from {0} (natural attacks {1}, beneficial {2}, harmful {3}, two-sided {4}). They all end with the rage.",
                   Dl.MutationOptions, Dl.NaturalAttackMutations, Dl.BeneficialMutations, Dl.HarmfulMutations, Dl.TwoSidedMutations),
                 F("개수는 레벨 구간마다 고르게 정한다: {0}(최대 {1}개).", "The count is rolled uniformly by level: {0} (at most {1}).", CountRanges(), ChaosRules.MaxDraws),
-                new P("같은 변이가 다시 뽑힐 수 있고, 겹치면 효과가 쌓인다(각 변이 설명).", "The same mutation can be drawn again and then stacks (see each mutation)."),
+                new P("해로운 변이는 종류마다 한 분노에 한 번만 나온다. 서로 다른 해로운 변이는 함께 나올 수 있다. 중복 가능한 변이는 효과가 쌓인다.", "Each harmful mutation can appear once per rage. Different harmful mutations can occur together. Repeatable mutations stack."),
                 F("지금 효과가 없는 변이는 뽑지 않고 다른 것을 뽑는다: 자리가 찬 자연 공격(물기 {0} · 들이받기 {1} · 꼬리 {2} · 발톱과 집게 합쳐 {3} — 종족·다른 효과의 같은 공격도 센다), 이미 나온 굳은 살갗 · 끔찍한 형상 · 늘어난 사지.",
                   "A mutation that would do nothing now is skipped and another is drawn: a natural attack whose slots are full (bite {0}, gore {1}, tail {2}, claws and pincers together {3} — the same attacks from your race or other effects count), or Tough Hide, Horrific Form or Long Limbs already drawn.",
                   Cap("Bite"), Cap("Gore"), Cap("Tail"), clawCap),

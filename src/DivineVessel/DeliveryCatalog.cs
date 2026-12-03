@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Kingmaker.UnitLogic.Abilities.Components;
+using Kingmaker.UnitLogic.Mechanics.Actions;
 using Kingmaker.Blueprints;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 
@@ -20,8 +23,8 @@ namespace DivineVessel
             { BlueprintGuid.Parse("199d585bff173c74b86387856919242c"), DeliveryRoute.Allies }, // BestowGraceOfTheChampionCast
             { BlueprintGuid.Parse("90e59f4a4ada87243b7b3535a06d0638"), DeliveryRoute.Allies }, // Bless
             { BlueprintGuid.Parse("de954d4cbf995864ba8662e67a473f93"), DeliveryRoute.Allies }, // BlessWeaponCast
-            { BlueprintGuid.Parse("7792da00c85b9e042a0fdfc2b66ec9a8"), DeliveryRoute.Allies }, // BreakEnchantment
-            { BlueprintGuid.Parse("d5847cad0b0e54c4d82d6c59a3cda6b0"), DeliveryRoute.Allies }, // BreathOfLifeCast
+            { BlueprintGuid.Parse("7792da00c85b9e042a0fdfc2b66ec9a8"), DeliveryRoute.Restoration }, // BreakEnchantment
+            { BlueprintGuid.Parse("d5847cad0b0e54c4d82d6c59a3cda6b0"), DeliveryRoute.Restoration }, // BreathOfLifeCast
             { BlueprintGuid.Parse("a5c56f0f699daec44b7aedd8b273b08a"), DeliveryRoute.Allies }, // BrilliantInspiration
             { BlueprintGuid.Parse("4c3d08935262b6544ae97599b3a9556d"), DeliveryRoute.Allies }, // BullsStrength
             { BlueprintGuid.Parse("6a234c6dcde7ae94e94e9c36fd1163a7"), DeliveryRoute.Allies }, // BullsStrengthMass
@@ -32,7 +35,7 @@ namespace DivineVessel
             { BlueprintGuid.Parse("0e9d985bef4ee394f99b3c5fa0d4b6d2"), DeliveryRoute.Allies }, // CircleOfClarityTarget
             { BlueprintGuid.Parse("9155dbc8268da1c49a7fc4834fa1a4b1"), DeliveryRoute.Allies }, // CloakOfChaos
             { BlueprintGuid.Parse("7f71a70d822af94458dc1a235507e972"), DeliveryRoute.Allies }, // CloakofDreams
-            { BlueprintGuid.Parse("3361c5df793b4c8448756146a88026ad"), DeliveryRoute.Allies }, // CureSeriousWoundsCast
+            { BlueprintGuid.Parse("3361c5df793b4c8448756146a88026ad"), DeliveryRoute.Restoration }, // CureSeriousWoundsCast
             { BlueprintGuid.Parse("0413915f355a38146bc6ad40cdf27b3f"), DeliveryRoute.Allies }, // DeathWard
             { BlueprintGuid.Parse("e9cc9378fd6841f48ad59384e79e9953"), DeliveryRoute.Allies }, // DeathWardCast
             { BlueprintGuid.Parse("04e820e1ce3a66f47a50ad5074d3ae40"), DeliveryRoute.Allies }, // DelayPoisonCommunal
@@ -55,13 +58,13 @@ namespace DivineVessel
             { BlueprintGuid.Parse("0087fc2d64b6095478bc7b8d7d512caf"), DeliveryRoute.Allies }, // FreedomOfMovementCast
             { BlueprintGuid.Parse("e788b02f8d21014488067bdd3ba7b325"), DeliveryRoute.Allies }, // FrightfulAspect
             { BlueprintGuid.Parse("464a7193519429f48b4d190acb753cf0"), DeliveryRoute.Allies }, // Grace
-            { BlueprintGuid.Parse("5da172c4c89f9eb4cbb614f3a67357d3"), DeliveryRoute.Allies }, // HealCast
-            { BlueprintGuid.Parse("867524328b54f25488d371214eea0d90"), DeliveryRoute.Allies }, // HealMass
+            { BlueprintGuid.Parse("5da172c4c89f9eb4cbb614f3a67357d3"), DeliveryRoute.Restoration }, // HealCast
+            { BlueprintGuid.Parse("867524328b54f25488d371214eea0d90"), DeliveryRoute.Restoration }, // HealMass
             { BlueprintGuid.Parse("5ab0d42fb68c9e34abae4921822b9d63"), DeliveryRoute.Allies }, // Heroism
             { BlueprintGuid.Parse("e15e5e7045fda2244b98c8f010adfe31"), DeliveryRoute.Allies }, // HeroismGreater
             { BlueprintGuid.Parse("808ab74c12df8784ab4eeaf6a107dbea"), DeliveryRoute.Allies }, // HolyAura
             { BlueprintGuid.Parse("bea9deffd3ab6734c9534153ddc70bde"), DeliveryRoute.Allies }, // HolySword
-            { BlueprintGuid.Parse("788d72e7713cf90418ee1f38449416dc"), DeliveryRoute.Allies }, // InspiringRecovery
+            { BlueprintGuid.Parse("788d72e7713cf90418ee1f38449416dc"), DeliveryRoute.Restoration }, // InspiringRecovery
             { BlueprintGuid.Parse("89940cde01689fb46946b2f8cd7b66b7"), DeliveryRoute.Allies }, // Invisibility
             { BlueprintGuid.Parse("98310a099009bbd4dbdf66bcef58b4cd"), DeliveryRoute.Allies }, // InvisibilityMass
             { BlueprintGuid.Parse("198fcc43490993f49899ed086fe723c1"), DeliveryRoute.Allies }, // IronBody
@@ -82,7 +85,7 @@ namespace DivineVessel
             { BlueprintGuid.Parse("adcda176d1756eb45bd5ec9592073b09"), DeliveryRoute.Allies }, // MagicalVestmentShield
             { BlueprintGuid.Parse("df2a0ba6b6dcecf429cbb80a56fee5cf"), DeliveryRoute.Allies }, // MindBlank
             { BlueprintGuid.Parse("87a29febd010993419f2a4a9bee11cfc"), DeliveryRoute.Allies }, // MindBlankCommunal
-            { BlueprintGuid.Parse("e7240516af4241b42b2cd819929ea9da"), DeliveryRoute.Allies }, // NeutralizePoison
+            { BlueprintGuid.Parse("e7240516af4241b42b2cd819929ea9da"), DeliveryRoute.Restoration }, // NeutralizePoison
             { BlueprintGuid.Parse("3d77ee3fc4913c44b9df7c5bbcdc4906"), DeliveryRoute.Allies }, // ProtectionFromAcid
             { BlueprintGuid.Parse("de4e28c053d936d45b6c9e361f90acc2"), DeliveryRoute.Allies }, // ProtectionFromAcidCommunal
             { BlueprintGuid.Parse("433b1faf4d02cc34abb0ade5ceda47c4"), DeliveryRoute.Allies }, // ProtectionFromAlignment
@@ -109,9 +112,9 @@ namespace DivineVessel
             { BlueprintGuid.Parse("b065b2f0589225f4897fc8b345acbfb6"), DeliveryRoute.Allies }, // ProtectionFromSonicCommunal
             { BlueprintGuid.Parse("42aa71adc7343714fa92e471baa98d42"), DeliveryRoute.Allies }, // ProtectionFromSpells
             { BlueprintGuid.Parse("97b991256e43bb140b263c326f690ce2"), DeliveryRoute.Allies }, // Rage
-            { BlueprintGuid.Parse("b48674cef2bff5e478a007cf57d8345b"), DeliveryRoute.Allies }, // RemoveCurse
+            { BlueprintGuid.Parse("b48674cef2bff5e478a007cf57d8345b"), DeliveryRoute.Restoration }, // RemoveCurse
             { BlueprintGuid.Parse("55a037e514c0ee14a8e3ed14b47061de"), DeliveryRoute.Allies }, // RemoveFear
-            { BlueprintGuid.Parse("f8bce986adfc88544a42bf4ab7ae75b2"), DeliveryRoute.Allies }, // RemoveParalysis
+            { BlueprintGuid.Parse("f8bce986adfc88544a42bf4ab7ae75b2"), DeliveryRoute.Restoration }, // RemoveParalysis
             { BlueprintGuid.Parse("f6f95242abdfac346befd6f4f6222140"), DeliveryRoute.Allies }, // RemoveSickness
             { BlueprintGuid.Parse("cb55ae9517a444548d3457f91f829679"), DeliveryRoute.Allies }, // Repulsion
             { BlueprintGuid.Parse("fedc77de9b7aad54ebcc43b4daf8decd"), DeliveryRoute.Allies }, // ResistAcid
@@ -120,9 +123,9 @@ namespace DivineVessel
             { BlueprintGuid.Parse("21ffef7791ce73f468b6fca4d9371e8b"), DeliveryRoute.Allies }, // ResistEnergy
             { BlueprintGuid.Parse("ddfb4ac970225f34dbff98a10a4a8844"), DeliveryRoute.Allies }, // ResistFire
             { BlueprintGuid.Parse("8d3b10f92387c84429ced317b06ad001"), DeliveryRoute.Allies }, // ResistSonic
-            { BlueprintGuid.Parse("f2115ac1148256b4ba20788f7e966830"), DeliveryRoute.Allies }, // Restoration
-            { BlueprintGuid.Parse("fafd77c6bfa85c04ba31fdc1c962c914"), DeliveryRoute.Allies }, // RestorationGreater
-            { BlueprintGuid.Parse("e84fc922ccf952943b5240293669b171"), DeliveryRoute.Allies }, // RestorationLesser
+            { BlueprintGuid.Parse("f2115ac1148256b4ba20788f7e966830"), DeliveryRoute.Restoration }, // Restoration
+            { BlueprintGuid.Parse("fafd77c6bfa85c04ba31fdc1c962c914"), DeliveryRoute.Restoration }, // RestorationGreater
+            { BlueprintGuid.Parse("e84fc922ccf952943b5240293669b171"), DeliveryRoute.Restoration }, // RestorationLesser
             { BlueprintGuid.Parse("90810e5cf53bf854293cbd5ea1066252"), DeliveryRoute.Allies }, // RighteousMight
             { BlueprintGuid.Parse("7ef49f184922063499b8f1346fb7f521"), DeliveryRoute.Allies }, // Seamantle
             { BlueprintGuid.Parse("30e5dc243f937fc4b95d2f8f4e1b7ff3"), DeliveryRoute.Allies }, // SeeInvisibility
@@ -307,6 +310,17 @@ namespace DivineVessel
             { BlueprintGuid.Parse("2aab2a0c280ed3e408a09967ec6bb281"), DeliveryRoute.Summon }, // SummonNaturesAllyVId3
             { BlueprintGuid.Parse("7aefdbd7e0933b744b9c85566d16e504"), DeliveryRoute.Summon }, // SummonNaturesAllyVId4plus1
         };
+
+        internal static bool SharesBuff(BlueprintAbility spell)
+        {
+            if (Routes.TryGetValue(spell.AssetGuid, out var route) ||
+                spell.Parent != null && Routes.TryGetValue(spell.Parent.AssetGuid, out route))
+                return route == DeliveryRoute.Allies || route == DeliveryRoute.Prayer;
+            // For an additional domain, fan out only an identifiable friendly buff.
+            var effect = spell.StickyTouch?.TouchDeliveryAbility ?? spell;
+            return Route(spell) == DeliveryRoute.Allies && effect.GetComponent<AbilityEffectRunAction>() != null &&
+                effect.ElementsArray.OfType<ContextActionApplyBuff>().Any();
+        }
 
         internal static DeliveryRoute Route(BlueprintAbility spell)
         {

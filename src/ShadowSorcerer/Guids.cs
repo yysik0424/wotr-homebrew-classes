@@ -6,6 +6,7 @@ namespace ShadowSorcerer
     {
          
         public const string Archetype = "cb36f23480474120ac8a4f6e1cf5d660";
+        public const string ShadowPlaneBloodline = "f3d1d82b76ff44819c92d5c015b311be";
         public const string EchoFeature = "6d18e67971f04792a355c6eb557d85f6";
         public const string Doubles1 = "92868a6752ad4dfcbbd255385ed820ee";
         public const string Doubles2 = "f24346c80c354b0a9328a0488558c566";

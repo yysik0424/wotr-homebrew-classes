@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.9-beta
+
+그레이 시어의 익스플로잇과 저수지 사용처를 개편하고 네 직업의 토글 12개에서 해제 시점을 수정했습니다. 청마법사의 1막 습득 조건과 직업별 변경 내용은 [0.22.9-beta 소스 버전 안내](release-notes-0.22.9-beta.md)에 있습니다.
+
+Grey Seers have revised exploit and reservoir rules. Twelve toggles across four classes now end their effects immediately when switched off. The [0.22.9-beta source notes](release-notes-0.22.9-beta.md) also cover the Blue Mage’s Act 1 learning conditions.
+
 ## 0.22.3-beta
 
 The Golemancer’s golem gains a slam from the next weapon set at alchemist levels 10, 15 and 20. Each set combines both hands’ standard properties and applies its highest enhancement bonus once. The installer contains all 27 classes.

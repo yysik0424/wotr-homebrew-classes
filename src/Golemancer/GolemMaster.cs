@@ -156,27 +156,15 @@ namespace Golemancer
             if (PetClass.Class == null) throw new InvalidOperationException("Golemancer: PetClass.Build() has not run");
             var pet = master.GetPet(PetType.AnimalCompanion);
             int masterLevel = master.Progression.GetClassLevel(Get<BlueprintCharacterClass>(Guids.Game.AlchemistClass));
-            if (pet == null) return new Obs(null, false, 0, masterLevel, ObservedMaterialKey(master), ObserveConflict(master), CurrentFusion(master), PetLife.None);
+            if (pet == null) return new Obs(null, false, 0, masterLevel, ObservedMaterialKey(master), ObserveConflict(master), PetLife.None);
             var part = master.Get<UnitPartGolemMaster>();
             bool stowed = part != null && part.Called == false && part.GolemId == pet.UniqueId;
-            return new Obs(pet.UniqueId, IsOurGolem(pet), pet.Progression.GetClassLevel(PetClass.Class), masterLevel, ObservedMaterialKey(master), ObserveConflict(master), CurrentFusion(master),
+            return new Obs(pet.UniqueId, IsOurGolem(pet), pet.Progression.GetClassLevel(PetClass.Class), masterLevel, ObservedMaterialKey(master), ObserveConflict(master),
                 pet.State.IsDead ? PetLife.Dead : stowed ? PetLife.Stowed : PetLife.Alive);
         }
 
          
         // 파트 없음 → 합체 특성이 없으면 Idle(10레벨 미만), 있으면 StartPhase.Classify(사건 밖) 가 NoFusion/PendingStart/RejectedStart 면 Idle, 고아면 throw.
-        public static FusionState CurrentFusion(UnitEntityData master)
-        {
-            if (master == null) throw new ArgumentNullException("master");
-            if (Fusion.Feature == null) throw new InvalidOperationException("Golemancer: CurrentFusion before Fusion.Build()");
-            if (Fusion.IsPreview(master)) return FusionState.Idle;
-            var part = master.Get<UnitPartGolemFusion>();
-            if (part != null) return part.Runtime.Gate.State;
-            if (!master.Descriptor.HasFact(Fusion.Feature)) return FusionState.Idle;
-            var ph = StartPhase.Classify(Fusion.Observe(master), false);
-            if (ph.Phase == FusionPhase.NoFusion || ph.Phase == FusionPhase.PendingStart || ph.Phase == FusionPhase.RejectedStart) return FusionState.Idle;
-            throw new InvalidOperationException("Golemancer: " + master.CharacterName + " has fusion artefacts without a fusion part (" + ph + ")");
-        }
 
         // 옛 골렘 파괴 판정(원장 판정 Step 0 ④·T3 fix I3): 두 풀의 (UniqueId, Destroyed) 를 순수 판정 GolemLifecycle.OldGolemDestroyedIn 에 넘기기만 한다.
         public static bool OldGolemDestroyed(string oldId)
@@ -306,7 +294,6 @@ namespace Golemancer
                 var applied = MaterialsStep(master, golem, level, key);
                 if (applied != key) throw new InvalidOperationException("Golemancer: material step applied " + applied + ", expected " + key);
                  
-                if (CurrentFusion(master) == FusionState.Active) Fusion.ReconcileMaster(master, StatRecipe.BuffKey(MaterialCatalog.Get(key), level));
             }
             public void Taunt(UnitEntityData golem, TauntSource expected) { Golemancer.Taunt.Reconcile(master, golem, expected); }
             public void Readback(UnitEntityData golem, int level, string key, TauntSource expected)
@@ -318,7 +305,6 @@ namespace Golemancer
                 var src = Golemancer.Taunt.SourceOf(master);
                 if (src != expected) throw new InvalidOperationException("Golemancer: readback taunt source " + src + ", expected " + expected);
                 // T5: 합체 중이면 본체 형태 키·수치 1·formOk·크기·슬램·도발 원천을 되읽는다(실패 = ApplyFailed).
-                if (CurrentFusion(master) == FusionState.Active) Fusion.ReadbackMaster(master, StatRecipe.BuffKey(MaterialCatalog.Get(key), level));
             }
         }
 
@@ -352,36 +338,10 @@ namespace Golemancer
             part.Info("rest interrupted -> Broken=" + part.Broken);
         }
 
-        // 성공한 휴식(F07, 설계 §4.7 「휴식 시 전부 수리」, 결정 ③ 처리기 단독): (죽었으면 사망 관측 → 되살림) → 피해 0 → Broken 해제 → 생명주기 RestSucceeded → 되읽기.
-        // 도발 복구 = 생명주기 Apply(T3 fix I1: 사망 관측으로 Stale → 되살아난 뒤 RestSucceeded 경계에서 Apply 가 도발을 다시 붙인다 — 비적용 Reconcile 없음).
+        // Rest refreshes extracts. Only Emergency Repair can rebuild a broken golem.
         public static void OnRestSucceeded(UnitEntityData master)
         {
-            var part = PartOf(master);
-            var state = part.Life.State;
-            var pet = master.GetPet(PetType.AnimalCompanion);
-            // T3 fix I2: 결속 골렘이 펫 칸에 없으면(미결속·외부 파괴 뒤·다른 펫·충돌) 수리할 대상이 없다 — GolemOf 로 던지지 않고 그 관측을 생명주기에 그대로 넣는다
-            // (외부 파괴 뒤 Ready 면 코어 규칙 ④ Ready → Detached WARN, R3-04 「외부 파괴 경로 ERROR 0」).
-            if (part.GolemId == null || state == LifecycleState.Detached || state == LifecycleState.Conflict || pet == null || pet.UniqueId != part.GolemId)
-            {
-                if (state == LifecycleState.Detached) part.Warn("rest: bound golem " + part.Life.BoundId + " is detached — nothing to repair");
-                part.Broken = BreakRules.Next(part.Break, BreakEvent.RestSucceeded) == BreakState.Broken;
-                Feed(master, LifeEventKind.RestSucceeded);
-                return;
-            }
-            var golem = GolemOf(master, part.GolemId);
-            string id = golem.UniqueId;
-            if (golem.State.IsDead)
-            {
-                // 되살리기 전에 사망을 관측시킨다(Ready → Stale, ⑦) — 사망 사건은 생명주기에 들어가지 않으므로(설계 §4.7) 여기서 한 번 본다.
-                Feed(master, LifeEventKind.Poll);
-                golem.Descriptor.Resurrect(null, 1f, true);  
-                if (golem.State.IsDead || golem.UniqueId != id) throw new InvalidOperationException("Golemancer: golem " + id + " still dead (or replaced) after Resurrect");
-            }
-            golem.Descriptor.Damage = 0;
-            part.Broken = BreakRules.Next(part.Break, BreakEvent.RestSucceeded) == BreakState.Broken;
             Feed(master, LifeEventKind.RestSucceeded);
-            if (golem.HPLeft != golem.MaxHP) throw new InvalidOperationException("Golemancer: golem HP " + golem.HPLeft + "/" + golem.MaxHP + " after rest repair");
-            part.Info("rest repaired golem " + id + " HP " + golem.HPLeft + "/" + golem.MaxHP + " Broken=" + part.Broken + " lifecycle " + part.Life.State);
         }
 
         // ---------------- 틱 ----------------
@@ -407,6 +367,7 @@ namespace Golemancer
                     if (u == null || u.Destroyed) continue;
                     var part = u.Get<UnitPartGolemMaster>();
                     if (part == null || !u.Descriptor.HasFact(Feature)) continue; // 정당한 무동작: 골렘술사 아님
+                    if (!part.LegacyRecoveryComplete) LegacyGolemSave.Restore(u, part);
                     var life = part.Life;
                     if (part.Called == false && (life.State == LifecycleState.BoundPending || life.State == LifecycleState.Stale)) continue;
                     bool poll = life.NeedsPoll || (life.State == LifecycleState.Detached && u.GetPet(PetType.AnimalCompanion) != null);
@@ -431,6 +392,7 @@ namespace Golemancer
         [JsonProperty] public string GolemId;
         // Null identifies a save made before manual call/dismiss was introduced.
         [JsonProperty] public bool? Called;
+        [JsonProperty] public bool LegacyRecoveryComplete;
         [JsonProperty] public int AppliedLevel;
         [JsonProperty] public string AppliedKey;
 
@@ -502,7 +464,7 @@ namespace Golemancer
         protected override void OnDeactivate()
         {
             // AddPet releases its companion when this fact is removed. A new grant must bind its own golem.
-            if (!IsReapplying && !Fusion.IsPreview(Owner)) Owner.Remove<UnitPartGolemMaster>();
+            if (!IsReapplying && !!string.IsNullOrEmpty(Owner.PreviewOf.Id)) Owner.Remove<UnitPartGolemMaster>();
         }
 
         public void HandleAddPet(UnitEntityData master, UnitEntityData pet)

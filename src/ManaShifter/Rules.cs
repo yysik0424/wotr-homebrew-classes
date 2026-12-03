@@ -20,6 +20,7 @@ namespace ManaShifter
         internal const string PenetratingClaws = "28991899db1948d9bdd5f958b4add2d8";
         // The native level-13 wrapper withdraws this fact at level 17.
         internal const string RetainedClaws = "22e1ef0d336f42d0bc3132af882b8bd6";
+        internal const int MajorFormLevel = 10;
         internal static readonly int[] FormLevels = { 1, 5, 10, 15, 20 };
         internal static readonly int[] MutationLevels = { 1, 6, 11, 16 };
 

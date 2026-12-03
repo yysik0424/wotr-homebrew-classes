@@ -124,14 +124,12 @@ namespace Golemancer
             x.Life = Try(() => part.Life.State);
             var pet = master.GetPet(PetType.AnimalCompanion);
             x.GolemBound = Try(() => GolemPresence.IsPresentForAbility(master, part, pet) && part.GolemId != null && pet.UniqueId == part.GolemId && GolemMaster.IsOurGolem(pet));
-            x.Fusion = Try(() => GolemMaster.CurrentFusion(master));
             x.Broken = part.Broken;
             if (x.GolemBound == true)
             {
                 x.GolemDead = Try(() => pet.State.IsDead);
                 x.Damage = Try(() => pet.Descriptor.Damage);
                 x.MaxHp = Try(() => pet.MaxHP);
-                if (x.Fusion == FusionState.Idle)
                     x.Adjacent = Try(() =>
                     {
                         if (master.View == null || pet.View == null) throw new InvalidOperationException("no view"); // Corpulence 는 View 가 없으면 0.5 를 지어낸다(get_Corpulence @000D) — 그 값을 쓰지 않는다
@@ -177,19 +175,22 @@ namespace Golemancer
             var spent = ExtractSlots.SpendOne(master, slotLevel, "repair"); // 고를 칸·소모·되읽기(−1) = 공용 경로(2026-11-16, 동작 변화 없음)
             int before = spent.Before, after = spent.After;
             string id = golem.UniqueId;
-            if (outcome.Resurrect)
+            using (new GolemRecovery(golem.Descriptor, true))
             {
-                GolemMaster.Feed(master, LifeEventKind.Poll); // 되살리기 전 사망 관측(Ready → Stale, GolemMaster.OnRestSucceeded 와 같은 순서)
-                golem.Descriptor.Resurrect(null, 1f, true);
-                if (golem.State.IsDead || golem.UniqueId != id) throw new InvalidOperationException("Golemancer: golem " + id + " still dead (or replaced) after repair Resurrect");
-                if (golem.MaxHP != maxHp) throw new InvalidOperationException("Golemancer: golem MaxHP " + maxHp + " -> " + golem.MaxHP + " across Resurrect");
+                if (outcome.Resurrect)
+                {
+                    GolemMaster.Feed(master, LifeEventKind.Poll); // 되살리기 전 사망 관측(Ready → Stale, GolemMaster.OnRestSucceeded 와 같은 순서)
+                    golem.Descriptor.Resurrect(null, 1f, true);
+                    if (golem.State.IsDead || golem.UniqueId != id) throw new InvalidOperationException("Golemancer: golem " + id + " still dead (or replaced) after repair Resurrect");
+                    if (golem.MaxHP != maxHp) throw new InvalidOperationException("Golemancer: golem MaxHP " + maxHp + " -> " + golem.MaxHP + " across Resurrect");
+                }
+                golem.Descriptor.Damage = outcome.NewDamage;
             }
-            golem.Descriptor.Damage = outcome.NewDamage;
             if (golem.Descriptor.Damage != outcome.NewDamage) throw new InvalidOperationException("Golemancer: golem damage readback " + golem.Descriptor.Damage + " != " + outcome.NewDamage);
             bool wasBroken = part.Broken;
             part.Broken = BreakRules.Next(part.Break, BreakEvent.Repaired) == BreakState.Broken;
             if (outcome.Resurrect) GolemMaster.Feed(master, LifeEventKind.Poll); // 되살아난 골렘 = 안정 경계 → Apply(재질·도발)
-            part.Info("emergency repair L" + slotLevel + ": golem " + id + " HP " + (dead ? "dead" : hpBefore.ToString()) + " -> " + golem.HPLeft + "/" + golem.MaxHP + " (" + outcome + "), slots " + before + " -> " + after + ", Broken " + wasBroken + " -> " + part.Broken + ", fusion " + GolemMaster.CurrentFusion(master));
+            part.Info("emergency repair L" + slotLevel + ": golem " + id + " HP " + (dead ? "dead" : hpBefore.ToString()) + " -> " + golem.HPLeft + "/" + golem.MaxHP + " (" + outcome + "), slots " + before + " -> " + after + ", Broken " + wasBroken + " -> " + part.Broken);
             return outcome;
         }
     }

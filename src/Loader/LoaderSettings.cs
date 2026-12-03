@@ -9,6 +9,13 @@ namespace HomebrewClasses.Loader
         // Number of quarters of a party member's XP. Missing in older settings means off.
         public int ReserveExperienceQuarters;
 
+        public bool PreviewHit = true;
+        public bool PreviewEffects = true;
+        public bool PreviewDefenses = true;
+        public bool PreviewFollowUps;
+        public bool PreviewResults;
+        public bool PreviewTooltips = true;
+
         internal bool IsEnabled(string id) { return !DisabledClasses.Contains(id); }
         internal void SetEnabled(string id, bool enabled)
         {

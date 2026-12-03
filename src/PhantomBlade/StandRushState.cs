@@ -61,7 +61,7 @@ namespace PhantomBlade
             bool inCombat = owner.IsInCombat;
             float standardCooldown = combat.Cooldown.StandardAction;
             bool eventPending = StandRules.RoundEventPending(turnBased, inCombat, standardCooldown);
-            var plan = StandRules.PlanStrike(box.Used, box.FirstUsedAt, now, RoundLength, turnBased, eventPending, level, fullAttackRound, ownerHit);
+            var plan = StandRules.PlanStrike(box.Used, box.FirstUsedAt, now, RoundLength, turnBased, eventPending, level, fullAttackRound, ownerHit, owner.Descriptor.HasFact(StandBlueprints.TouchBuff));
             box.Used = plan.UsedAfter;
             box.FirstUsedAt = plan.FirstUsedAtAfter;
             return plan;

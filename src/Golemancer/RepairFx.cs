@@ -48,14 +48,8 @@ namespace Golemancer
             var part = GolemMaster.PartOf(master);
             try
             {
-                var fusion = GolemMaster.CurrentFusion(master);
-                // 합체 중(골렘을 거둠) = 골렘을 입은 주인에게(2026-11-15 판정, RepairFxTable.TargetOf). 모르는 값은 던진다 → 아래 catch 가 WARN.
-                string target = RepairFxTable.TargetOf(fusion == FusionState.Idle);
-                UnitEntityData unit;
-                if (target == RepairFxTable.TargetGolem) unit = GolemMaster.GolemOf(master, part.GolemId);
-                else if (target == RepairFxTable.TargetMaster) unit = master;
-                else throw new InvalidOperationException("RepairFxTable.TargetOf returned '" + target + "'");
-                string who = target + " " + unit.UniqueId + " (fusion " + fusion + ")";
+                var unit = GolemMaster.GolemOf(master, part.GolemId);
+                string who = "golem " + unit.UniqueId;
                 if (unit.Destroyed) { part.Warn("emergency repair FX skipped: " + who + " is destroyed"); return false; }
                 var view = unit.View;
                 if (view == null) { part.Warn("emergency repair FX skipped: " + who + " has no view"); return false; }

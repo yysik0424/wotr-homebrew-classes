@@ -137,6 +137,12 @@ namespace SingingSword
 
     public sealed class DanceCommand : AbilityApplyEffect,IAbilityCasterRestriction,IAbilityTargetRestriction,IAbilityVisibilityProvider
     {
+        public bool IsActionBarSelectionActive(AbilityData ability)
+        {
+            var state = ability.Caster.Unit.Get<Performance>();
+            return Use == ActionKind.Enter && state?.Playing == true && state.Dance == Dance;
+        }
+
         public Dance Dance;
         public ActionKind Use;
         public bool IsAbilityVisible(AbilityData ability)

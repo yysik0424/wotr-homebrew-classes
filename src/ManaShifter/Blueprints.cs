@@ -36,7 +36,7 @@ namespace ManaShifter
             Remove(19, Rules.PenetratingClaws);
             Remove(20, Rules.Final);
             Add(1, Mutations.Elemental, Forms.MinorPool);
-            Add(4, Forms.MajorUnlock);
+            Add(Rules.MajorFormLevel, Forms.MajorUnlock);
             Add(9, Forms.CombineTwo);
             Add(14, Forms.CombineThree);
             Add(17, Get<BlueprintFeature>(Rules.RetainedClaws), Mutations.Crystal);

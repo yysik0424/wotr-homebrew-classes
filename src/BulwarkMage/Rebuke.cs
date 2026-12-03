@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Classes.Selection;
@@ -41,6 +42,9 @@ namespace BulwarkMage
         public static BlueprintFeature BaseFeature;
         public static BlueprintFeatureSelection Selection;
         static readonly Dictionary<string, BlueprintScriptableObject> built = new Dictionary<string, BlueprintScriptableObject>();
+
+        internal static bool OwnsToggle(BlueprintActivatableAbility ability) =>
+            ability.Group == ActivatableAbilityGroup.WizardDivinationAura && built.ContainsKey(ability.AssetGuid.ToString());
 
 
 
@@ -236,7 +240,7 @@ namespace BulwarkMage
                         if (rank != null) comps.Add(RankConfig(rank));
                         var trig = Comp(new AddTargetAttackWithWeaponTrigger
                         {
-                            TriggerBeforeAttack = false, WaitForAttackResolve = true, OnlyHit = true, CriticalHit = false, OnlyOnFirstAttack = false, OnAttackOfOpportunity = false,
+                            TriggerBeforeAttack = false, WaitForAttackResolve = true, OnlyHit = false, CriticalHit = false, OnlyOnFirstAttack = false, OnAttackOfOpportunity = false,
                             OnlyMelee = true, OnlyRanged = false, NotReach = false, OnlySneakAttack = false, NotSneakAttack = false, CheckCategory = false,
                             DoNotPassAttackRoll = true,   // 계획 I06: 공격자의 명중 굴림(치명)을 반격 피해 문맥에 넘기지 않는다(IgnoreCritical 과 이중)
                             Not = false, Categories = new WeaponCategory[0],
@@ -634,6 +638,18 @@ namespace BulwarkMage
             var f = FindField(o.GetType(), name);
             if (f == null) throw new MissingFieldException("BulwarkMage: " + o.GetType().Name + "." + name + " not found");
             return f.GetValue(o);
+        }
+    }
+
+    // The native immediate flag also stops a selected rebuke when its owner attacks at zero uses.
+    // Stop only after the switch itself is turned off, including a switch to another rebuke.
+    [HarmonyPatch(typeof(ActivatableAbility), "OnDidTurnOff")]
+    internal static class RebukeSwitchOff
+    {
+        static void Postfix(ActivatableAbility __instance)
+        {
+            if (__instance.IsStarted && Rebuke.OwnsToggle(__instance.Blueprint))
+                __instance.Stop(false);
         }
     }
 }

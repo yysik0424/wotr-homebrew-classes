@@ -7,15 +7,15 @@ namespace Golemancer
     // 펫 수치 특성과 합체 수치 특성이 이 하나를 쓴다(계획 C4 ⑤). 반올림 = GolemRules.Scale/StrMod(…, AwayFromZero).
     public sealed class Target
     {
-        public readonly int NaturalArmor, Dr, StrengthDelta, FusionStrBonus, SlamRolls, SlamDie, SizeHpDelta;
-        public Target(int naturalArmor, int dr, int strengthDelta, int fusionStrBonus, int slamRolls, int slamDie, int sizeHpDelta)
+        public readonly int NaturalArmor, Dr, StrengthDelta, SlamRolls, SlamDie, SizeHpDelta;
+        public Target(int naturalArmor, int dr, int strengthDelta, int slamRolls, int slamDie, int sizeHpDelta)
         {
-            NaturalArmor = naturalArmor; Dr = dr; StrengthDelta = strengthDelta; FusionStrBonus = fusionStrBonus; SlamRolls = slamRolls; SlamDie = slamDie; SizeHpDelta = sizeHpDelta;
+            NaturalArmor = naturalArmor; Dr = dr; StrengthDelta = strengthDelta; SlamRolls = slamRolls; SlamDie = slamDie; SizeHpDelta = sizeHpDelta;
         }
     }
 
     // ContextRankConfig Custom 진행표의 축(T4 수치 특성 = NaturalArmor·Dr·StrengthDelta, T5 합체 = FusionStrBonus).
-    public enum StatAxis { NaturalArmor, Dr, StrengthDelta, FusionStrBonus }
+    public enum StatAxis { NaturalArmor, Dr, StrengthDelta }
 
     public sealed class ProgressionEntry
     {
@@ -37,7 +37,6 @@ namespace Golemancer
                 GolemRules.Scale(row.NaturalArmor, ratio.NaturalArmor, MidpointRounding.AwayFromZero),
                 GolemRules.Scale(row.Dr, ratio.Dr, MidpointRounding.AwayFromZero),
                 str - GolemRules.BaseStrength,
-                GolemRules.StrMod(str, MidpointRounding.AwayFromZero),
                 slam.Rolls, slam.Die,
                 GolemRules.SizeHpDelta(m.Size));
         }
@@ -50,7 +49,6 @@ namespace Golemancer
                 case StatAxis.NaturalArmor: return t.NaturalArmor;
                 case StatAxis.Dr: return t.Dr;
                 case StatAxis.StrengthDelta: return t.StrengthDelta;
-                case StatAxis.FusionStrBonus: return t.FusionStrBonus;
             }
             throw new ArgumentException("StatRecipe.Value: undefined axis " + (int)axis);
         }
