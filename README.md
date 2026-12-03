@@ -4322,7 +4322,7 @@ While transformed, **the base blast burn of a blast made solely of your first el
 
 ### At a glance
 
-In the **0.22.9-beta development build**, the Blue Mage is a Wisdom-based druid who starts learning enemy techniques when you first reach Defender’s Heart in Act I, where Hilor can recruit mercenaries. Hiring a mercenary is optional. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
+In the **0.22.11-beta development build**, the Blue Mage is a Wisdom-based druid who starts learning enemy techniques when you first reach Defender’s Heart in Act I, where Hilor can recruit mercenaries. Hiring a mercenary is optional. Every technique you learn stays in your grimoire. Before an expedition, prepare two slots at each unlocked spell level.
 
 **Wisdom** is the casting ability for both books. The base save DC for blue magic is **10 + spell level + Wisdom modifier**. With Wisdom 18, a level-3 technique has a base DC of 17 before other modifiers. Techniques such as Acid Spit and Scorching Ray also require ranged touch attack rolls.
 
@@ -4347,14 +4347,14 @@ In the **0.22.9-beta development build**, the Blue Mage is a Wisdom-based druid 
 | Druid level | Newly unlocked spell level | Total blue preparation slots after rest | Total techniques known in standalone DLC |
 |---:|---:|---:|---:|
 | 1 | 1 | 2 | 5 |
-| 3 | 2 | 4 | 10 |
-| 5 | 3 | 6 | 15 |
-| 7 | 4 | 8 | 20 |
-| 9 | 5 | 10 | 25 |
-| 11 | 6 | 12 | 30 |
-| 13 | 7 | 14 | 35 |
-| 15 | 8 | 16 | 40 |
-| 17 | 9 | 18 | 45 |
+| 3 | 2 | 4 | 11 |
+| 5 | 3 | 6 | 16 |
+| 7 | 4 | 8 | 22 |
+| 9 | 5 | 10 | 29 |
+| 11 | 6 | 12 | 37 |
+| 13 | 7 | 14 | 42 |
+| 15 | 8 | 16 | 49 |
+| 17 | 9 | 18 | 55 |
 
 Even levels add no new tier. At levels 17–20 you have two slots at each of nine spell levels, 18 in total. In the main campaign your known total depends on the encounters you have observed and won.
 
@@ -4456,15 +4456,17 @@ These enemies can appear while travelling on the world map. Look for the variant
 | World map | Omox (leaping variant) | Liquid Leap (5) |
 | World map | Coloxus Defiler | Droning Wings (7) |
 
-**Standalone DLC 1, 2, 3 and 5** teach all five techniques of a spell level when you unlock it. Visiting the Midnight Isles during the main campaign uses the usual witness-and-win rules.
+**Standalone DLC 1, 2, 3 and 5** teach all techniques of a spell level when you unlock it. Visiting the Midnight Isles during the main campaign uses the usual witness-and-win rules.
 
 ### Where to learn each technique and what it does
+
+The **0.22.11-beta development build** has **55 techniques**. The tables name creatures that carry each technique. Which encounters are available depends on your campaign and content.
 
 Ordinary entries name an example enemy. You must see it actually use the technique. The last entry in each table requires the named opponent. The action column is the cost to cast the learned technique.
 
 #### Spell level 1 · druid level 1
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
 | **Acid Spit** | Spitting giant centipede in a Kenabres fissure encounter | Standard | A ranged touch hit deals 1d4 acid. An early attack against fire-resistant targets. |
 | **Swarm Gnaw** | Rat swarm’s swarm attack | Standard | Deal 1d6 piercing damage to each enemy within 5 feet of you, without an attack roll. |
@@ -4474,8 +4476,9 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 2 · druid level 3
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Adhesive Entanglement** | Chest mimic, when its hit triggers the adhesive save | Standard | Entangle an enemy within touch range for up to one minute. A Reflex save avoids the effect and the target saves again each round to escape. |
 | **Fiery Breath** | Brimorak | Standard | Deal 5d6 fire in a 20-foot line. Aim down a narrow approach. |
 | **Abandon Flesh** | Vermlek | Swift | Heal yourself for 2d6+3. Your prepared slot pays for the healing without a vermlek’s flesh armor. |
 | **Mirror Image** | Vrock | Standard | Create 1d4 images plus one per three caster levels, up to eight. An attack roll can strike an image. |
@@ -4484,7 +4487,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 3 · druid level 5
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
 | **Frightful Moan** | Ghost | Standard | Enemies within 30 feet that fail a Will save suffer a fear effect for 2d4 rounds. |
 | **Spores** | Vrock | Swift | Infect nearby enemies with spores that deal immediate and recurring damage. Bless removes the spores. |
@@ -4494,8 +4497,9 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 4 · druid level 7
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Clinging Corrosion** | Rift drake | Standard | Enemies within 15 feet of the chosen point take 5d10 acid and are slowed for 1d4 rounds. A Reflex save halves damage and prevents the slow. |
 | **Chain Spear** | Painajai | Standard | Hurl a chained spear. On a hit, attempt a trip maneuver against the target. |
 | **Natural Invisibility** | Will-o’-wisp | Move | Turn invisible for one minute or until you attack. Its move action leaves your standard action available. |
 | **Drone** | Derakni | Move | Non-demon enemies within 30 feet must save against confusion for 1d4 rounds (Will). |
@@ -4504,8 +4508,10 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 5 · druid level 9
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Stunning Glance** | Nymph | Standard | One enemy at close range must save against Fortitude or be stunned for 2d4 rounds. |
+| **Crystal Ray** | Wild Hunt scout | Swift | A ranged touch hit deals 3d6 force damage. A failed Fortitude save blinds the target until combat ends. |
 | **Stunning Screech** | Vrock | Standard | Non-demon enemies within 30 feet that fail Fortitude are stunned for one round. |
 | **Liquid Leap** | Omox | Swift | Reposition with a swift Dimension Door. You can leave danger and still use your standard action. |
 | **Slime** | Omox | Standard | Deal 1d6 bludgeoning and 3d6 acid on a hit. For 1d6 rounds the victim is nauseated on a failed Fortitude save, sickened on a success. |
@@ -4514,8 +4520,11 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 6 · druid level 11
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Temporal Strike** | Bythos | Standard | An enemy within touch range that fails a Fortitude save is frozen in time for 1d4 rounds. It cannot act or be targeted. |
+| **Subsonic Hum** | Carnivorous crystal, when its aura triggers a Fortitude save | Standard | Pulse once. Enemies within 60 feet must save against Fortitude or be stunned for one round. Success grants immunity to this caster’s hum for 24 hours. |
+| **Mandragora Swarm** | Mandragora swarm | Standard | Enemies within 5 feet take 5d6 slashing and 1d6 Strength damage. They save separately against nausea and mandragora poison (Fortitude). |
 | **Petrifying Ray** | Retriever | Swift | Petrify the target on a failed Fortitude save. The retriever’s other eye rays do not teach this technique. |
 | **Enslave Soul** | Kalavakus | Swift | On a failed Will save the target takes –6 to attacks and saves against you. Deal the killing damage to the marked target to heal 120 HP. |
 | **Unholy Nimbus** | Nalfeshnee | Free | Form a nimbus around yourself. One round later, non-demon enemies within 60 feet must save against being dazed for 1d10 rounds (Will). |
@@ -4524,7 +4533,7 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 7 · druid level 13
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
 | **Droning Wings** | Coloxus | Standard | Can slow enemies within 30 feet and grant the caster sonic immunity for six rounds. |
 | **Waves of Exhaustion** | Ghostly guard spellcaster | Standard | Exhaust living creatures in a cone. The condition does not stack on an already exhausted target. |
@@ -4534,8 +4543,10 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 8 · druid level 15
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Body Takeover** | Gluttonous bhoga swarm taking over a corpse | Standard | Enter a temporary copy of a fallen enemy. The allied summon fights in your place until destroyed or until one round per caster level has elapsed. |
+| **Empower Corruption** | Savamelekh | Standard | For one round per caster level, allies within 60 feet gain +4 profane to all ability scores, +4 natural armor, DR 10/– and immunity to exhaustion. |
 | **Rain of Blood** | Gallu | Standard | Wounded enemies within 30 feet take 3d6 damage. Failed Fortitude saves add bleeding and stagger, making this effective against an injured group. |
 | **Burrow** | Nightcrawler | Standard | Become untargetable for one round. You cannot move, act or make attacks of opportunity. Emerge automatically in the same space. |
 | **Horrid Wilting** | Thanadaemon | Standard | Desiccate living creatures in an area for up to 20d6 damage, or up to 20d8 against plants and water elementals. |
@@ -4544,8 +4555,9 @@ Ordinary entries name an example enemy. You must see it actually use the techniq
 
 #### Spell level 9 · druid level 17
 
-| Technique | Main campaign source | Action | What it does |
+| Technique | Example source | Action | What it does |
 |---|---|---|---|
+| **Thundering Rage** | Khorramzadeh | Swift | After a one-round delay, your electricity bypasses resistance and immunity for 2d2 rounds. Electricity spells and spell-like abilities gain Selective Spell. |
 | **Soul-Rending Breath** | Vavakia | Standard | A cone of soulfire deals 20d6 damage. Living creatures that fail the saves can also suffer Wisdom drain. |
 | **Dominate Monster** | Lilitu | Standard | Dominate one target on a failed Will save. The target can be a creature other than a humanoid. |
 | **Mass Hold Monster** | Gallu | Standard | Hold living enemies within 30 feet of the target. Creatures that fail Will are paralyzed. |
