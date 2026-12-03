@@ -104,6 +104,8 @@ In Windows PowerShell, set `WOTR_MANAGED_DIR` to the game’s `Wrath_Data/Manage
 
 Open the Unity Mod Manager window in game (Ctrl+F10). Every class has its own on/off switch. All are on by default; changes apply after a restart.
 
+From development build **0.22.19-beta**, switching this mod on in the Unity Mod Manager window after the game has started does not enable it, because its classes can no longer be built; the Unity Mod Manager log shows an error asking you to restart the game. From the same build, if `Settings.xml` cannot be read, the original is kept as `Settings.xml.broken` in the same folder, the mod starts with default settings, and the settings window says so at the top.
+
 **Reserve companion XP** is available in development build **0.17.54-beta**. Enable the game’s active-companions-only XP setting, then choose **25%, 50%, or 75%** in the mod settings. The default is **Off**. If each adventuring member earns 120 base XP from a party reward, each recruited companion on standby earns 60 at 50%. Fractions carry over per companion. Changes apply from the next reward. The game keeps its usual rules for full-party awards at headquarters and individual-only skill checks.
 
 In the PC class picker, click a category to expand it and click again to collapse it. Starting with development build **0.17.53-beta**, look under **Other** (formerly Alternate) for mod-added regular classes such as the Brawler during character creation and level-up. Mod-added prestige classes appear under **Prestige**, and archetypes appear under their parent class.
@@ -252,6 +254,7 @@ An auxiliary must reach the target with its own melee weapon before it can join 
 - **Swift Aspect**: the pack gains 10 feet of movement speed regardless of your Wisdom.
 - **Indomitable Aspect**: the pack adds your Wisdom modifier to Fortitude, Reflex and Will saving throws.
 - For the aspects that scale with Wisdom, a modifier of 0 or lower gives a bonus of 0. It never becomes a penalty.
+- From development build 0.22.19-beta, the Fierce, Keen, Tough and Indomitable bonuses are no longer fixed at the value when the aspect was switched on; they are recalculated whenever your Wisdom modifier changes. The Tough Aspect's temporary hit points are still granted once, when an auxiliary appears.
 - The bonuses are untyped and stack.
 - You yourself gain nothing from these aspects.
 - Through hunter level 14 only one aspect can be active; turning one on turns the other off. Dual Aspects at hunter level 15 lets you run any two. Activating a third switches off the oldest active aspect.
@@ -335,6 +338,7 @@ You gain the Tandem Executioner’s base feature at level 4 and choose technique
 - **When a pack empowerment is disabled**: if a spell's game data is not in a shape this mod knows (a game patch or another mod has changed that spell), only that pack empowerment is removed from the selection list, and a character who already chose it cannot use it (a message gives the reason, and the mod log has a detailed line). If so many are disabled that a selection level would have nothing to pick, the whole archetype does not appear in character creation. **(Development build 0.17.49-beta)** A spell with a missing icon uses the animal focus icon and remains available to learn and cast.
 - **Pre-order bonus animals**: the pre-order bonus variants of the Horse, Smilodon and Triceratops are part of the selection list.
 - **Multiclassing and prestige classes**: the number and level of auxiliaries, the Tough Aspect's temporary hit points, and the selection levels, caster level and durations of Pack Empowerment all use Hunter class levels only. With no spellbook, Hunter levels contribute nothing to the requirements or spell progression of caster prestige classes.
+- **An animal companion gained from another class first** (development build 0.22.19-beta): a character who already has an animal companion outside the Pack Warden list (Leopard, Monitor, Velociraptor, or one added by another mod) from a class such as Druid gets an empty pack companion choice. Their auxiliaries are then the same species as that companion. If the species cannot be determined (the feature that gave the companion cannot be narrowed to one, or no auxiliary can be built for that species), the mod log gets one error line and no auxiliaries are called.
 - **Two Pack Wardens in one party** each keep their own pack and their own aspects.
 - **Known limitations**
   - Auxiliaries exist only during combat. Outside combat you travel with the main companion alone.
@@ -443,6 +447,7 @@ A fighter's number of attacks grows at about the same levels as the limit does, 
 - Switching the phantom off and on does not give back follow-ups already used that round.
 - In a round where you use Full Assault (level 15), the limit is gone and each attack gets 2 blows. That is the only case where one attack produces more than one blow.
 - Dismissing and re-manifesting the phantom does not give back blows already used that round.
+- From development build 0.22.19-beta, in turn-based combat, if you use up the Rush limit and pass your turn with the phantom switched off, the limit still resets for the new round when your next turn starts. It also resets when combat ends while the phantom is off. Previously every Rush was refused on the turn you switched it back on.
 
 | Fighter level | Blows per round | Fist dice | Mode |
 |---|---|---|---|
@@ -509,6 +514,7 @@ None
 | Resource | Maximum | Restored |
 |---|---|---|
 | Guardian technique uses (Ghost Slash and Guardian Phantom Full Assault) | Charisma modifier (minimum 1) in total, one per activation of either technique | On rest and on level-up |
+| Independent Phantom Strike uses (level 10+) | 1 + Charisma modifier (minimum 1), one per activation. Counted separately from guardian technique uses | On rest (not on level-up) |
 
 With a +5 Charisma modifier, two Ghost Slashes leave three Full Assaults.
 
@@ -522,6 +528,7 @@ The Guardian Phantom’s lower-body smoke uses a separate fade on particle mater
 - **TabletopTweaks-Base**: if its Advanced Armor Training option has rearranged the fighter progression, the Phantom Blade recognises that layout and removes everything that sits in those slots. If it meets a fighter progression that is neither the base game's nor TabletopTweaks' (another mod has moved or removed armor training at levels 3, 7, 11 or 15, bravery, or armor mastery), the archetype is not registered and will not appear in the archetype list.
 - **Multiclassing and prestige classes**: The Rush limit, fist dice, Ghost Slash and Ranged Guard all look at **fighter levels** only. Levels in other classes help only through base attack bonus, which the phantom uses for its attack rolls.
 Existing Phantom Blades discard the retired absorption resource on area load.
+- **Duplicate phantom toggle from older saves**: if loading a save made with an older build left you with two Manifest Guardian Phantom toggles, development build 0.22.19-beta keeps one and removes the rest when an area loads. The toggle that remains is newly created, so on that first load its on/off state may return to the default (on). If its action bar slot is now empty, place the toggle there again.
 - **Beyond level 20**: if your fighter level somehow exceeds 20, Rush, fist dice and Ghost Slash stay at their level-20 values.
 - **Other stat-replacement effects**: at levels 3–9 the Rush fist adds Charisma to damage, but if you have another effect that swaps in a higher ability score for weapon damage, the engine may apply that one instead, as it would for any attack.
 - **Turn-based mode**: a "round" for Rush is your own action cycle in real time, and begins at the start of your turn in turn-based mode.
@@ -923,7 +930,7 @@ Bomb damage dice, mutagens (including Persistent Mutagen), the extract slot tabl
 - **Gained**: level 1, automatically. The golem is a companion unit that occupies the animal companion slot and levels up with you (Hit Dice = alchemist level).
 - **Type**: construct. It has the common construct immunities (sleep, paralysis, fear, mind-affecting effects, poison and so on). Alchemical healing does not mend it. It does not have the base game wood golem's blanket spell immunity.
 - **Chassis**: d10 Hit Dice and full base attack bonus, like base game constructs. The golem does not pick feats.
-**0.22.3-beta.** On a full attack, slam one draws from weapon set one, slam two from set two, and so on. Each set combines standard weapon properties from both hands once and uses the higher enhancement bonus. A flaming +3 weapon paired with a frost +2 weapon adds flaming, frost and +3 to that slam. An empty set still makes its ordinary material slam. Changing the selected set or weapon type preserves the order and the slam damage dice. Unique triggered effects require individual verification.
+**0.22.3-beta.** On a full attack, slam one draws from weapon set one, slam two from set two, and so on. Each set combines standard weapon properties from both hands once and uses the higher enhancement bonus. A flaming +3 weapon paired with a frost +2 weapon adds flaming, frost and +3 to that slam. An empty set still makes its ordinary material slam. Changing the selected set or weapon type preserves the order and the slam damage dice. Each set makes exactly one slam, so effects that grant extra attacks, such as haste, do not add slams. Unique triggered effects require individual verification.
 
 | Alchemist level | Slams on a full attack | Matching weapon sets |
 |---|---|---|
@@ -1482,7 +1489,7 @@ Rules:
 #### Spirit Possession
 
 - Use: swift action, supernatural ability, targets yourself. Costs one possession use.
-- Requirements: the Weapon Spirit must be alive, visible and within 30 feet.
+- Requirements: the Weapon Spirit must be alive, conscious, visible and within 30 feet. From development build 0.22.19-beta, a Weapon Spirit knocked unconscious at 0 hit points or below cannot be used (conditions such as paralysis or stun do not block it).
 - Effect: the power of the Weapon Spirit's spare sets is placed on your primary weapon under the mirror's rules (count B, one enhancement, one triggered effect, ghost touch). If your main hand is empty, it goes to your unarmed strike.
   - Unlike the mirror, you also receive wielder-dependent effects and equipment effects for the wearer (stats, features). A triggered effect must suit your weapon's type and range.
   - Effects tied to the original weapon blueprint, features for an animal companion, effects with side effects on removal, and spellbook grants are not taken.
@@ -1504,13 +1511,13 @@ Level 18. A separate ability from possession, with its own use (1/day) rather th
 
 - Use: swift action, supernatural ability, targets one enemy. Costs one Spirit Barrage use.
 - Requirements:
-  - The Weapon Spirit must be alive, visible and within 30 feet of the shaman.
+  - The Weapon Spirit must be alive, conscious (from development build 0.22.19-beta), visible and within 30 feet of the shaman.
   - At least one of the Weapon Spirit's spare slots must hold a melee weapon.
   - The target must be within the melee reach of at least one of those spare melee weapons. Reach is measured from the Weapon Spirit's position. The distance and line of sight between the shaman and the target do not matter.
 - Effect: the Weapon Spirit attacks the target once with each melee weapon in its spare weapon sets (the three sets not currently in use, up to six slots). At most 6 attacks, taken in weapon set order and, within a set, main hand before off hand.
   - Each attack is rolled separately, and all of them use the Weapon Spirit's highest attack bonus.
   - Damage comes from that spare weapon's own dice, enhancement and special properties. The magic that Spirit Mirror places on the currently wielded weapon is not added.
-  - If an earlier attack drops the target, the remaining weapons do not attack.
+  - If an earlier attack drops the target, the remaining weapons do not attack. From development build 0.22.19-beta, a target counts as down as soon as its hit points reach 0 or below, and no remaining weapon is rolled against it.
   - The Weapon Spirit's normal attacks and actions are unaffected. Its weapon sets and equipment layout do not change either.
 - Slots that do not take part: empty slots, ranged weapons, shields, non-weapons, weapons carrying a temporary enchantment, weapons that cannot reach the target, and weapons that leave a trace when wielded (a weapon that leaves an effect on the Weapon Spirit merely by being picked up and put down).
 - Usable during a possession.
@@ -1677,6 +1684,8 @@ Vortex pulls each enemy toward an open space beside you. Obstacles or occupied s
 - Save DC = 10 + half your wizard level (rounded down) + Intelligence modifier.
 - Rebuke damage is never multiplied on a critical hit.
 - Damage dice: one die per two wizard levels, rounded up — 1 die at level 1, 5 at level 10, 10 at level 20.
+- From development build 0.22.19-beta, attacks by units that are not your enemies (such as a confused ally) do not trigger a rebuke and spend no daily use. An ally who has been dominated into an enemy does trigger it.
+- From development build 0.22.19-beta, the save DC and the number of damage dice are recalculated from your Intelligence modifier and wizard level at the moment the rebuke fires. If ability boosts or ability damage changed your Intelligence, the new value is used.
 
 The seven rebukes are listed under Choices below.
 
@@ -1870,7 +1879,7 @@ As of development version 0.19.13-beta, the target saves every 6 pain stacks. Fr
   1. That chaos warrior's pain is removed from the target, whether or not the save succeeds.
   2. The target makes a Will save. DC = 10 + half warpriest level (rounded down) + Wisdom modifier.
   3. On a failure it is confused for 1d2 rounds (the base game's confusion condition).
-- Creatures immune to mind-affecting effects: pain still builds but stops at 8 stacks. There is no save, no confusion and the pain is not removed (the -5 penalty lasts under the normal 3-round rule).
+- Creatures immune to mind-affecting effects: pain still builds but stops at 8 stacks. There is no save, no confusion and the pain is not removed (the -5 penalty lasts under the normal 3-round rule). The spread counter also stops at 8, so hitting an immune enemy never triggers Spreading Madness.
 - Dispel magic removes only the penalty; the stack count stays, and the next hit restores the penalty to match it.
 - The target's buff tooltip does not show the stack count.
 
@@ -1878,6 +1887,8 @@ As of development version 0.19.13-beta, the target saves every 6 pain stacks. Fr
 
 - Automatic from 10th level. When the separate spread counter for this caster and target reaches 8 stacks, every **other enemy** within 15 ft of the target (alive and not immune to mind-affecting effects) makes a Will save against the same DC. Each one that fails is confused for 1d2 rounds.
 - Allies are never affected. Nearby enemies do not need any pain stacks of their own.
+- The 15 ft is measured between the centers of the main target and the nearby enemy. A large enemy whose body reaches into the area is left out if its center is more than 15 ft away.
+- If the main target is immune to mind-affecting effects, its spread counter stays at 8 and nothing spreads, even to nearby enemies that are not immune.
 
 ### Choices
 
@@ -2123,7 +2134,7 @@ Added in development build 0.17.46-beta. These four options share the regular mu
 
 | Mutation | Base effect | While the chimeric mutagen is active |
 |---|---|---|
-| Hooked Tendons | Your first unarmed or natural melee hit on your turn prevents the target from taking a 5-foot step for 1 round. | Also halves its movement speed. |
+| Hooked Tendons | Your first unarmed or natural melee hit on your turn prevents the target from taking a 5-foot step for 1 round. The 5-foot step exists only in turn-based combat, so this base effect is not noticeable in real-time combat. | Also halves its movement speed (in both turn-based and real-time combat). This stacks multiplicatively with other slowing effects such as staggered, entangled or difficult terrain. |
 | Echo Organ | Standard action, 3/day. Reveal hidden enemies in a 30-foot cone and suppress their concealment from invisibility for all allies for 1 round. | Lasts 2 rounds. |
 | Shock-Absorbing Cartilage | Once per round, reduce the physical damage from the first weapon, natural or unarmed hit that deals physical damage by your monk level. | Add your positive Wisdom modifier to the reduction. |
 | Glandular Burst | Standard action, 3/day. Enemies within 10 feet must save against Fortitude DC 10 + half your monk level + Wisdom modifier or be sickened for 2 rounds. | Radius increases to 15 feet. A successful save still sickens for 1 round. |
@@ -2473,7 +2484,7 @@ In development build 0.22.9-beta, loading an existing Shadow Sorcerer removes el
   - If it targets a single creature, that creature is your enemy at the moment of casting. A spell cast on an ally does not echo.
   - You have not already echoed a spell this round.
 - **Echo count** stays at one from Sorcerer level 1 through 20. If you cast a quickened spell and a standard spell in the same round, the first qualifying cast receives the echo.
-- **One spell per round**: only one spell can be echoed each round. In turn-based combat this goes by round number; in real-time combat and outside combat, 6 seconds must have passed since the last echoed spell. A new combat makes it available again.
+- **One spell per round**: only one spell can be echoed each round. In turn-based combat this goes by round number; in real-time combat and outside combat, it is a new round once 6 seconds have passed since the last echoed spell finished casting, or, from development build 0.22.19-beta, once the current spell started casting at least 6 seconds after that spell started (the basis the game uses to time real-time actions). A new combat makes it available again.
 - **Timing** is 0.5 seconds of game time after the original spell effect finishes, whether or not the shadow can appear.
 - **Where the echoes land**
   - Single-target spells: on the same target.
@@ -2495,7 +2506,7 @@ In development build 0.22.9-beta, loading an existing Shadow Sorcerer removes el
 |---|---|
 | target already down | all remaining echoes |
 | target no longer valid | all remaining echoes |
-| caster down | all remaining echoes |
+| caster died or left the area (shown as "caster down" before development build 0.22.19-beta) | all remaining echoes |
 | original spell did not finish (more than 12 seconds of game time) | all remaining echoes |
 | echo cast failed | that one echo |
 | reloaded | all pending echoes |
@@ -3051,10 +3062,10 @@ Choose from the 50 weapon feats below at or above their minimum barbarian level.
 | 4 | Ghost Touch | The bound weapon can strike incorporeal targets as a ghost touch weapon. |
 | 4 | Agile | With Weapon Finesse, use a higher Dexterity modifier for damage with a finesse-compatible melee bound weapon. |
 | 4 | Weapon Specialization | Add +2/+3/+4/+5 to bound weapon damage at barbarian levels 4/8/14/20. Requires bound Weapon Focus or Weapon Focus for this category. Use the higher bonus with ordinary Weapon Specialization. |
-| 4 | Combat Mobility | While wielding the bound weapon, gain +4 AC against attacks of opportunity provoked by movement. Requires Dodge from the weapon or the wielder. |
+| 4 | Combat Mobility | While wielding the bound weapon, gain +4 AC against attacks of opportunity provoked by movement. Requires Dodge from the weapon or the wielder. This overlaps with Mobility. |
 | 4 | Improved Initiative | Gain +4 on initiative rolls while wielding the bound weapon. This overlaps with Improved Initiative. |
 | 4 | Vanguard Charge | Gain a +2 insight bonus on charge attack rolls with the bound weapon. |
-| 6 | Trip | Gain +2 on trip checks with the bound weapon, including Spirit Rage’s trip. |
+| 6 | Trip | Gain +2 on trip checks with the bound weapon, including Spirit Rage’s trip. This overlaps with Improved Trip. |
 | 6 | Adamantine Inscription | Physical hits with the bound weapon count as adamantine for overcoming damage reduction. |
 | 6 | Opening Strike | Gain a +2 insight bonus on attacks of opportunity with the bound weapon. |
 | 6 | Strike in Darkness | Reroll a failed concealment check once when attacking with the bound melee weapon. This overlaps with Blind-Fight. |
@@ -3095,7 +3106,7 @@ Starting with development build **0.17.54-beta**, loading a save or reapplying t
 
 #### Pairing the weapon with its inscriptions
 
-- **Melee control.** Choose a fauchard and receive proficiency at level 1. Inscribe Dodge to hold the line, then Trip from level 6 to add +2 even to Spirit Trip. Both are weapon inscriptions, separate from your teamwork picks.
+- **Melee control.** Choose a fauchard and receive proficiency at level 1. Inscribe Dodge to hold the line, then Trip from level 6 to add +2 even to Spirit Trip (no extra bonus if you already have Improved Trip). Both are weapon inscriptions, separate from your teamwork picks.
 - **Elemental weapon.** A level 14 weapon with Corrosive and Frost adds 2d6 acid and 2d6 cold on a normal hit. Against an acid-resistant enemy, the cold portion still uses the foe's cold resistance.
 - **Archer or shield bearer.** A bow accepts ranged inscriptions, enhancement and elemental damage. Bound shield spikes can take Shield Focus. To flank with the spirit, wield a bound melee weapon that can threaten the foe.
 
@@ -3681,7 +3692,7 @@ The base animal companion progression adds +1 Strength, +1 Dexterity and +2 natu
 
 #### Damage from one apparition
 
-Each devil rolls **1d6 per three cavalier levels** and splits the result between fire and unholy damage. A Reflex save halves the total. Its DC is **10 + half cavalier level (rounded down) + Charisma modifier**. The nightmare's breath uses the same level progression with the mount's own Constitution modifier.
+Each devil rolls **1d6 per three cavalier levels** and splits the result between fire and unholy damage. A Reflex save halves the total. From development build 0.22.19-beta, as with native Reflex-half effects, a target with Evasion takes no damage on a successful save, and one with Improved Evasion takes half even on a failed save. Its DC is **10 + half cavalier level (rounded down) + Charisma modifier**. The nightmare's breath uses the same level progression with the mount's own Constitution modifier.
 
 #### How charge and standard assign devils
 
@@ -3958,6 +3969,9 @@ These are examples from the wizard list. Prepare the spells you want available b
 - For this book, light armor, bucklers, light shields and heavy shields enjoy the usual bard exemption from arcane spell failure. Other classes’ books follow their own armor rules.
 - You give up performances such as Inspire Courage, Fascinate and Dirge of Doom, as well as musical abilities and playing instruments. Bard talents and knowledge features continue to advance.
 - After taking Spellscribe, you cannot learn new metamagic feats through multiclassing or bonus feat selections. Previously learned metamagic feats cannot modify this grimoire’s spells. **Metamagic rods** work within their normal spell-level and charge limits.
+- From development build 0.22.19-beta, no Knowledge (Arcana) check is rolled when success could not change anything (the spell is already in your margin, or a replacement choice for it is already pending, for example).
+- Fixed in development build 0.22.19-beta: saving after right-clicking a Combat Transcription entry to set it for automatic casting made that save fail to load. Saves already affected now open, and the entry's automatic-casting setting is cleared.
+- From development build 0.22.19-beta, in a save that no longer has a mod that added spells, a margin still holding one of that mod's spells is cleared the next time it is read (when you expand the transcription entry or record a new spell), and the mod log gets one error line.
 
 </details>
 
@@ -4199,7 +4213,7 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 ### How to start and sustain a sequence
 
-**PC dance bar (development build 0.22.18-beta).** Select a Singing Sword to see all six dances above the main action bar. Open the spell, ability, or item list, or expand a pinned spell’s variants, and the dance bar hides. Close the list and the bar returns when there is room clear of the action bar controls.
+**PC dance bar (development build 0.22.18-beta, placement from 0.22.19-beta).** Select a Singing Sword to see all six dances in a row. In 0.22.18-beta the row sits above the main action bar; from 0.22.19-beta it sits beside the action bar, to the left of its slot row. In 0.22.19-beta the bar's bottom edge lines up with the bottom of the slots. If another button already sits there, the bar moves further left past it; if there is no room on the left, it appears above the action bar instead. Open the spell, ability, or item list, or expand a pinned spell’s variants, and the dance bar hides. Close the list and the bar returns when there is room clear of the action bar controls.
 
 In combat, click a learned dance to enter it as a swift action. Locked slots show their unlock level. The active slot marks your current dance, and the caption shows the current and next movements. **Uses 1/2** means you can start one more sequence out of two today. Only the opening movement, Prelude, spends a use.
 
