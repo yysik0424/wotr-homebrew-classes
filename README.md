@@ -4215,11 +4215,13 @@ Only the most recent previous dance carries over. Switching to a third dance rep
 | Dance | When and how to use it |
 |---|---|
 | Offensive Spin | Press a single foe. Gain +20 feet of combat movement speed, +2 on melee attack and damage rolls, one extra attack on a full attack, and maximized base melee weapon dice. A 1d8 longsword deals 8 on its base die, while its separate 1d6 fire die is still rolled. You can enter this spin while hasted. Use the larger movement bonus. Haste and the spin together grant one extra full-attack strike in total. |
-| Defensive Spin | Hold a position already within striking distance. You can attack while rooted and gain a dodge bonus to AC equal to your skald level, up to +10. That gives +6 AC at level 6 and +10 from level 10 onward. |
+| Defensive Spin | You can attack while rooted and gain a dodge bonus to AC equal to your skald level, up to +10. **From development build 0.22.16-beta**, make an Intelligence-based grapple check against each enemy within 5 feet. If your result meets or exceeds its combat maneuver defense (CMD), your blade pins it in place. |
 | Whirlwind Dance | Use **Whirlwind Slash** as a standard action. Attack every foe within melee reach once, starting with the foe you select. Roll separately for each target. |
 | Flowing Dance | After you land a melee hit on your turn, use **Flowing Step** as a free action. Pick a point or foe and move up to half your speed without provoking, once per round. With a speed of 30 feet, an ordinary step reaches 15 feet. An Aria overrun directed at a marked foe can reach 30 feet. |
 | Riposte Dance | When a foe within reach misses you in melee, expend one available attack of opportunity to strike back immediately, once per round. If you open with this dance in Prelude, the first riposte preserves your opportunity attack. |
 | Linebreaker Dance | Use **Breaking Strike** as a standard action. A melee hit deals weapon damage, then attempts a bull rush. Even if the push fails, the hit still deals its damage. |
+
+Defensive Spin checks enemies already beside you and enemies that enter its 5-foot radius. Allies move freely. A pinned enemy can still attack and cast spells in place. This physical maneuver allows no spell resistance or saving throw. Check each enemy once per round. A failed check releases the enemy, as does being pushed out of range or losing the spin’s basic effects. At level 10, Linked Dances can sustain these checks for two rounds after a switch.
 
 ### All 24 dance and movement effects
 
