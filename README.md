@@ -10,7 +10,7 @@ A collection of archetypes for *Pathfinder: Wrath of the Righteous* in one Unity
 
 ## The classes
 
-The table describes class rules in the 0.22.11-beta development build. The public installer linked above is 0.22.3-beta.
+The table describes class rules in the 0.22.12-beta development build. The public installer linked above is 0.22.3-beta.
 
 | No | Archetype | Base class | What it does | Needs |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ The table describes class rules in the 0.22.11-beta development build. The publi
 | 3 | [Blast Magus](#blast-magus) | Magus | Fire unlimited Intelligence-based ranged blasts. From level 4, spend three arcane pool points to load a blast onto your next melee weapon hit. | *KineticistElementsExpanded* (optional: 5 more elements) |
 | 4 | [Spellfist](#spellfist) | Brawler | Cast magus spells from three chosen schools. From level 2, deliver touch spells through an unarmed flurry. Spend reservoir points to quicken your own spells. | **BrawlerClassWrath** |
 | 5 | [Golemancer](#golemancer) | Alchemist | Call a golem to hold the front line. Its weapon sets feed two, three and four slams at levels 10, 15 and 20. Spend a prepared extract to repair a broken golem. | DLC 3 |
-| 6 | [Warlock](#warlock) | Witch | Unlimited patron blasts that build Overheat and call summons | — |
+| 6 | [Warlock](#warlock) | Witch | Patron rays build Heat for blast forms, substance infusions, and summons | — |
 | 7 | [Weapon-Spirit Shaman](#weapon-spirit-shaman) | Shaman | Your spirit weapon acts independently. From level 5, Spirit Possession lets you draw on its power. The action bar shows whether Possession is active. | — |
 | 8 | [Bulwark Mage](#bulwark-mage) | Wizard | Cast wizard spells through 9th level in heavy armor with a tower shield. Rebuke an incoming melee attack. From level 10, Storm deals a fixed 10d6 force damage per enemy and can push up to 9 feet. | — |
 | 9 | [Chaos Warrior](#chaos-warrior) | Warpriest | Roll mutations on entering rage. At levels 1, 6, 11 and 16 the number of rolls rises from 2–5 to 3–6, 4–8 and 5–10. Different harmful mutations can occur together. | — |
@@ -1219,6 +1219,19 @@ The patron you choose at level 1 decides your group (see the table under "Choice
 | Witch level | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Dice | 1d6 | 2d6 | 3d6 | 4d6 | 5d6 | 6d6 | 7d6 | 8d6 | 9d6 | 10d6 |
+
+#### Blast forms and substance infusions
+
+In development build 0.22.12-beta, choose one form or substance infusion at witch levels 1, 3, 5, 9, 11, 13, 17, and 19. Cast a learned form from the action bar. Toggle one learned substance to combine it with your ordinary ray, Double Blast, or a form. All patrons share the selection and retain their own blast damage type.
+
+| First available pick | Techniques and Heat cost per cast |
+|---|---|
+| 1 | Extended Range Blast 1, Fan Blast 1, Dazzling Infusion 1 |
+| 5 | Entangling Infusion 2, Magnetic Infusion 2 |
+| 9 | Torrent Blast 2, Synaptic Infusion 2, Flash Infusion 3 |
+| 11 | Unraveling Infusion 3 |
+
+At launch, pay the full combined base cost from **current Heat once per cast**, including on a miss or a spell resistance failure. Fan and Torrent allow a Reflex save for half damage. Rays with an attack roll generate Heat on hit. Double Blast still gains Heat for each hit and applies the substance at most once to the same target per cast. With the substance off, the basic ray and Double Blast cost zero Heat. Warlocks receive no Gather Power, cost reduction, or ability score increases from stored Heat. Existing warlocks can recover missed picks at their next level-up or through retraining.
 
 #### Double Blast
 
