@@ -42,8 +42,8 @@ namespace BulwarkMage
 
         public static class Dials
         {
-             
-            public static readonly int StormRadius = 20, PushFeet = 10;
+            // 출처: 2026-12-03 아케인 스톰 조정. 반경과 밀치기 거리는 피트, 피해는 고정 d6 개수.
+            public static readonly int StormRadius = 20, PushFeet = 9, StormDamageDice = 10;
              
             public static readonly int RebukesPerRound = 1;
              

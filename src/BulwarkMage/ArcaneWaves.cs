@@ -140,22 +140,29 @@ namespace BulwarkMage
             SetField(area, "m_Radius", new Feet(radius));
             SetField(area, "m_TargetType", TargetType.Enemy);
             SetField(area, "m_Condition", new ConditionsChecker { Conditions = new Condition[0] });
-            var rank = new ContextRankConfig();
-            SetField(rank, "m_BaseValueType", ContextRankBaseValueType.ClassLevel);
-            SetField(rank, "m_Class", new[] { Ref<BlueprintCharacterClassReference>(Guids.Game.WizardClass) });
-            SetField(rank, "m_Progression", pull ? ContextRankProgression.Div2 : ContextRankProgression.AsIs);
+            AddComponents(ability, spend, area);
+            ContextValue diceCount = BulwarkRules.Dials.StormDamageDice;
+            if (pull)
+            {
+                var rank = new ContextRankConfig();
+                SetField(rank, "m_BaseValueType", ContextRankBaseValueType.ClassLevel);
+                SetField(rank, "m_Class", new[] { Ref<BlueprintCharacterClassReference>(Guids.Game.WizardClass) });
+                SetField(rank, "m_Progression", ContextRankProgression.Div2);
+                AddComponents(ability, rank);
+                diceCount = new ContextValue { ValueType = ContextValueType.Rank, ValueRank = AbilityRankType.Default };
+            }
             var dc = new ContextCalculateAbilityParamsBasedOnClass { StatType = StatType.Intelligence };
             SetField(dc, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(Guids.Game.WizardClass));
             var damage = new ContextActionDealDamage
             {
                 DamageType = new DamageTypeDescription { Type = DamageType.Force },
                 IsAoE = true, HalfIfSaved = true, IgnoreCritical = true,
-                Value = new ContextDiceValue { DiceType = DiceType.D6, DiceCountValue = new ContextValue { ValueType = ContextValueType.Rank, ValueRank = AbilityRankType.Default }, BonusValue = 0 }
+                Value = new ContextDiceValue { DiceType = DiceType.D6, DiceCountValue = diceCount, BonusValue = 0 }
             };
             var movement = new ContextActionConditionalSaved { Succeed = Actions(), Failed = Actions(new ArcaneWaveMovement { Pull = pull }) };
             var save = new ContextActionSavingThrow { Type = SavingThrowType.Fortitude, Actions = Actions(damage, movement) };
             var run = new AbilityEffectRunAction { SavingThrowType = SavingThrowType.Unknown, Actions = Actions(save) };
-            AddComponents(ability, spend, area, rank, dc, run);
+            AddComponents(ability, dc, run);
             foreach (var element in new Element[] {damage, movement, movement.Failed.Actions[0], save}) element.Owner = ability;
             return ability;
         }
@@ -176,7 +183,7 @@ namespace BulwarkMage
             var outward = origin - caster.Position;
             outward.y = 0;
             if (outward.sqrMagnitude == 0) return;
-            Vector3 displacement = outward.normalized * new Feet(BulwarkRules.Dials.PushFeet).Meters;
+            Vector3 displacement;
             if (Pull)
             {
                 var obstacles = new List<Body>();
@@ -195,9 +202,13 @@ namespace BulwarkMage
                 }
                 displacement = PullDisplacement(outward, caster.Corpulence + unit.Corpulence, obstacles);
             }
+            else displacement = PushDisplacement(outward);
             if (displacement.sqrMagnitude > 0)
                 unit.Ensure<UnitPartForceMove>().Push(displacement.normalized, displacement.magnitude, false);
         }
+
+        internal static Vector3 PushDisplacement(Vector3 outward) =>
+            outward.normalized * new Feet(BulwarkRules.Dials.PushFeet).Meters;
 
         internal struct Body
         {

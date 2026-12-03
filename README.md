@@ -1602,7 +1602,7 @@ The wizard spellbook, spell learning and the wizard's weapon proficiencies are u
 | 5 | Arcane Vortex | Pulls enemies within 10 feet toward you and deals 1d6 force damage per two wizard levels (rounded down). Once per day |
 | 9 | Touch shield | The Tower Shield Specialist's level 9 feature, unchanged (your tower shield's shield bonus applies to touch AC) |
 | 10 | Learn Shield Rebuke (3rd) · Bonded Shield +2 | |
-| 10 | Improved Arcane Vortex · Arcane Storm | Vortex reaches 15 feet, twice per day. Storm deals 1d6 force damage per wizard level to enemies within 20 feet and pushes them 10 feet away. Once per day |
+| 10 | Improved Arcane Vortex · Arcane Storm | Vortex reaches 15 feet, twice per day. In development build 0.22.9-beta, Storm deals 10d6 force damage to each enemy within 20 feet and pushes them up to 9 feet away. Once per day |
 | 13 | Total cover | The Tower Shield Specialist's level 13 feature, unchanged |
 | 15 | Learn Shield Rebuke (4th) · Bonded Shield +3 | |
 | 15 | Improved Arcane Vortex and Storm | Vortex reaches 20 feet, three times per day. Storm increases to twice per day |
@@ -1631,7 +1631,7 @@ Levels 4, 8, 12, 17 and 19 grant nothing from the archetype beyond normal spell 
 
 Added in development build 0.17.46-beta. Each is a standard-action spell-like ability with its own daily uses and works with any equipment. Only enemies around the caster are affected. Spell resistance applies. Each enemy makes a Fortitude save against DC 10 + half your wizard level (rounded down) + your Intelligence modifier. A successful save halves the damage and prevents movement.
 
-Vortex pulls each enemy toward an open space beside you. Obstacles or occupied spaces can shorten the pull. Storm pushes each enemy up to 10 feet away. At wizard level 20, Vortex deals 10d6 and Storm deals 20d6 force damage per enemy.
+Vortex pulls each enemy toward an open space beside you. Obstacles or occupied spaces can shorten the pull. In development build 0.22.9-beta, Storm deals 10d6 force damage per enemy from level 10 onward and pushes them up to 9 feet away. In the base game's turn-based mode, an enemy touching you before the push ends up too close to charge you. An enemy that started farther away can charge back if it has a clear path and enough distance.
 
 #### Shield Rebuke
 
@@ -1650,7 +1650,6 @@ Vortex pulls each enemy toward an open space beside you. Obstacles or occupied s
 - Save DC = 10 + half your wizard level (rounded down) + Intelligence modifier.
 - Rebuke damage is never multiplied on a critical hit.
 - Damage dice: one die per two wizard levels, rounded up — 1 die at level 1, 5 at level 10, 10 at level 20.
-- Switching from one rebuke to another is not instant: the rebuke that was active stays in effect until your next round, and the new one starts after that.
 
 The seven rebukes are listed under Choices below.
 
