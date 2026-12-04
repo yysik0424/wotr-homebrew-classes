@@ -4151,7 +4151,8 @@ In development build 0.22.8-beta, the second movement is displayed in game as **
 | Base progression | d8 Hit Die, three-quarter base attack bonus, good Fortitude and Will saves. |
 | Ability scores | Dexterity can govern melee attack rolls with finesse weapons such as daggers and rapiers. Intelligence governs spell DCs, bonus spell slots and dance maneuvers. Aldori dueling swords qualify, and you start proficient with them. An ordinary longsword uses Strength to hit by default. |
 | At level 1 | From development build 0.22.1-beta you gain **Weapon Finesse** as a bonus feat and proficiency with all finesse weapons. Finesse Training later grants Dexterity to melee damage with your chosen weapon types. Offensive Spin and Defensive Spin can carry you through all four movements. |
-| Features you keep | Skald weapon and armor proficiencies, Bardic Knowledge, and skald talents. Your personal damage reduction improves at levels 9, 14, and 19. |
+| Features you keep | Skald weapon and armor proficiencies, Bardic Knowledge, and skald talents. |
+| Personal damage reduction | From development build 0.22.20-beta, the Singing Sword gives up the skald's damage reduction at levels 9, 14, and 19. Existing characters receive this change on their next load. |
 
 ### Finesse Training and Dexterity to damage
 
