@@ -4215,6 +4215,8 @@ Base spell save DC is **10 + spell level + Intelligence modifier**. Raising Inte
 
 **PC dance bar (development build 0.22.18-beta, placement from 0.22.19-beta).** Select a Singing Sword to see all six dances in a row. In 0.22.18-beta the row sits above the main action bar; from 0.22.19-beta it sits beside the action bar, to the left of its slot row. In 0.22.19-beta the bar's bottom edge lines up with the bottom of the slots. If another button already sits there, the bar moves further left past it; if there is no room on the left, it appears above the action bar instead. Open the spell, ability, or item list, or expand a pinned spell’s variants, and the dance bar hides. Close the list and the bar returns when there is room clear of the action bar controls.
 
+**In development after 0.22.19-beta.** In 0.22.19-beta, the game can freeze while positioning the dance bar if HUD scaling places an action bar button at a fractional coordinate. The fix passed offline tests using the game’s Mono runtime. In-game verification and release are pending.
+
 In combat, click a learned dance to enter it as a swift action. Locked slots show their unlock level. The active slot marks your current dance, and the caption shows the current and next movements. **Uses 1/2** means you can start one more sequence out of two today. Only the opening movement, Prelude, spends a use.
 
 1. **In combat, enter a dance as a swift action.** Whichever dance you pick, your first movement is Prelude. It spends one daily use. Your active buff shows both the dance and the movement.
