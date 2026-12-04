@@ -3552,6 +3552,8 @@ With Spellbook Merge 1.7.1, the Intelligence-based main spellbook follows normal
 
 Choose four distinct wizard spells as each new tier opens. Existing characters with vacancies in an unlocked tier can fill them from the research book. Choices are permanent and available to cast immediately. The book has no preparation, scroll copying or replacement step.
 
+From development build 0.22.23-beta, leveling up opens the research spell choices for any tiers with empty entries. For example, an oracle with four 1st-tier spells, four 2nd-tier spells and three 3rd-tier spells chooses one more 3rd-tier spell when advancing to level 7.
+
 | Oracle level | New tier | Permanent choices / casts per rest at that tier | Total spells known when full | Daily casts across all tiers |
 |---|---|---|---|---|
 | 1 | 1 | 4 / 2 | 4 | 2 |
