@@ -234,6 +234,7 @@ An auxiliary must reach the target with its own melee weapon before it can join 
 
 - While the main companion is conscious, the auxiliaries **do not attack on their own**. Normally they move to keep up with it.
 - While the main companion is fighting, the auxiliaries move up **beside its target**. The target is the enemy the main companion is currently ordered to attack, or, while you ride it, the enemy you are ordered to attack, or else an enemy the main companion attacked in melee within the last 6 seconds (one round), in that order of priority. They only close in; they still do not strike on their own. If there is no room around the target and they cannot reach it, they go back to following the main companion.
+  - Starting in 0.22.22-beta, auxiliaries in turn-based combat plan a path to a spot within their own weapon’s reach. Once there, they can join the main companion’s next melee attack.
 - Each time the main companion makes one melee weapon swing (natural weapons included), every living auxiliary makes **one attack against the same target**. These are real attacks with their own attack and damage rolls.
   - Requirements: the target is alive, the auxiliary can act, and the target is within the auxiliary's melee reach. An auxiliary that fails any of these skips that swing.
   - The auxiliary uses a natural weapon of the same type the main companion used, or its primary weapon if it has none of that type.
