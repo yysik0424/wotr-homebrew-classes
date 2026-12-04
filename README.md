@@ -3837,6 +3837,8 @@ The first bonus in each minor-form entry scales to +2/+4/+6 at levels 1/8/15. Fo
 
 ### The thirteen metamorphic techniques
 
+From development build 0.22.21-beta, the **Metamorphic Techniques** action-bar icon and its variants show remaining mana. Hover over an icon to see current and maximum mana. For example, with 2 mana you can select Cold for free, then activate both Rime and Persistent.
+
 The first column shows the **first level at which you have a selection available** for that technique. You can spend a later pick on an earlier option. One of Burning, Rime and Flaring can be active at a time. A matching elemental hit attempts its save once per target per round. Purple worm, venomous giant spider or any one of the three elemental riders qualifies you for Heightening and Persistent. The base DC is **10 + half shifter level (rounded down) + Wisdom modifier**.
 
 | First pick | Technique | Effect on your attacks |
